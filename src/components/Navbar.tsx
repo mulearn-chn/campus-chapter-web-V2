@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { chapter, navLinks } from "@/lib/data";
-import { MuSymbol, MulearnLogo } from "./Logo";
+import { MulearnLogo } from "./Logo";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -86,45 +86,35 @@ export function Navbar() {
         <div
           className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? "mt-3 max-w-[760px]"
+              ? "mt-3 max-w-[710px]"
               : "mt-5 max-w-[1400px]"
           }`}
         >
           <div
             className={`relative flex items-center justify-between gap-3 border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               scrolled
-                ? "rounded-full border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-xl shadow-[var(--shadow)] px-3 py-2.5"
+                ? "rounded-full border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-xl shadow-[var(--shadow)] px-5 py-2"
                 : "rounded-2xl border-transparent bg-transparent px-2 py-2"
             }`}
           >
             {/* Brand */}
             <a
               href="#home"
-              className="group relative z-10 flex items-center gap-2.5 shrink-0"
+              className={`group relative z-10 flex items-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                scrolled ? "gap-0" : "gap-2.5"
+              }`}
               onClick={() => handleNavClick("#home")}
               aria-label="µLearn CHN home"
             >
-              <span
-                className={`relative flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  scrolled
-                    ? "h-10 w-10"
-                    : "h-10 w-auto"
-                }`}
-              >
-                <span
-                  className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    scrolled ? "opacity-0 scale-75 absolute" : "opacity-100 scale-100"
+              <span className="relative flex h-10 items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                <MulearnLogo
+                  animated
+                  delay={0.95}
+                  className={`w-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:brightness-110 ${
+                    scrolled ? "h-[22px]" : "h-7 sm:h-8"
                   }`}
-                >
-                  <MulearnLogo className="h-7 w-auto sm:h-8" variant="color" />
-                </span>
-                <span
-                  className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    scrolled ? "opacity-100 scale-100" : "opacity-0 scale-75 absolute"
-                  }`}
-                >
-                  <MuSymbol className="h-6 w-auto" variant="color" />
-                </span>
+                  variant="color"
+                />
               </span>
 
               <span

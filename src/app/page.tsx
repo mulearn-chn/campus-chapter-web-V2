@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, CalendarDays, MapPin, Mail, Instagram, Linkedin, MessageCircle } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { PageLoader } from "@/components/PageLoader";
 import { chapter, events, gallery, highlights, team } from "@/lib/data";
 
 function SectionHeading({
@@ -36,6 +37,7 @@ function SectionHeading({
 export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <PageLoader />
       <Navbar />
       <Hero />
 
