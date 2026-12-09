@@ -3,6 +3,7 @@ import { ArrowUpRight, CalendarDays, MapPin, Mail, Instagram, Linkedin, MessageC
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { PageLoader } from "@/components/PageLoader";
+import { EventArchive } from "@/components/EventArchive";
 import { chapter, events, gallery, highlights, team } from "@/lib/data";
 
 function SectionHeading({
@@ -127,6 +128,8 @@ export default function Home() {
               </article>
             ))}
           </div>
+
+          <EventArchive />
         </div>
       </section>
 

@@ -139,7 +139,9 @@ export function Navbar() {
               <div
                 ref={navRef}
                 className={`relative flex items-center gap-1 rounded-full transition-all duration-500 ${
-                  scrolled ? "px-1 py-1" : "border border-[var(--line)] bg-[var(--bg-elev)]/60 px-2 py-1.5"
+                  scrolled
+                    ? "px-1 py-1"
+                    : "border border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-xl shadow-[0_6px_20px_rgba(18,19,26,0.06)] px-2 py-1.5"
                 }`}
                 onMouseLeave={() => setIndicator((prev) => ({ ...prev, opacity: 0 }))}
               >
