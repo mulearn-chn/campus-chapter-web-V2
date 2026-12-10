@@ -13,7 +13,7 @@ export function Hero({ liveStats }: { liveStats?: LiveChapterStats }) {
   const stats = [
     { value: `${activeStats.students}+`, label: "Students", icon: Users },
     { value: `${activeStats.karma}+`, label: "Karma earned", icon: Sparkles },
-    { value: `${activeStats.interestGroups}+`, label: "Interest groups", icon: Layers },
+    { value: activeStats.interestGroups, label: "Interest groups", icon: Layers },
     { value: `#${activeStats.rank}`, label: "Campus rank", icon: Trophy },
   ];
 

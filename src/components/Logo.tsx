@@ -87,3 +87,39 @@ export function MulearnLogo({
     </svg>
   );
 }
+
+export function MulearnChnLogo({
+  className,
+  variant = "color",
+}: {
+  className?: string;
+  variant?: "white" | "color";
+}) {
+  const fill = variant === "white" ? "white" : "#2E85FE";
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 153 50"
+      fill="none"
+      className={className}
+      aria-label="µLearn CHN"
+      role="img"
+    >
+      {MULEARN_PATHS.map((d, index) => (
+        <path key={index} d={d} fill={fill} />
+      ))}
+      <text
+        x="151"
+        y="44"
+        textAnchor="end"
+        fill={fill}
+        fontFamily="var(--font-display), sans-serif"
+        fontSize="13.5"
+        fontWeight="700"
+        letterSpacing="0.16em"
+      >
+        CHN
+      </text>
+    </svg>
+  );
+}

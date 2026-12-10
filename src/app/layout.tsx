@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Unbounded, Onest } from "next/font/google";
+import { PageLoader } from "@/components/PageLoader";
 import "./globals.css";
 
 const display = Unbounded({
@@ -54,7 +55,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <PageLoader />
+        {children}
+      </body>
     </html>
   );
 }

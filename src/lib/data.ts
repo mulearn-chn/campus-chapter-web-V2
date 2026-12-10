@@ -10,13 +10,14 @@ export const chapter = {
     "µLearn CHN is a dynamic community powered by GTech, dedicated to fostering growth through mutual learning. We bring together curious minds to explore new ideas, develop skills, and collaborate on innovative projects. Our community thrives on peer learning, mentorship, and hands-on experiences, empowering individuals to grow both personally and professionally. Join us and be part of a movement that transforms learning into action!",
   joinUrl: "https://app.mulearn.org/register",
   discordUrl: "https://discord.gg/DfnDfBhGha",
+  whatsappUrl: "https://whatsapp.com/channel/0029VbDMEP8L7UVdXVisQO31",
   instagramUrl: "https://www.instagram.com/mulearn.chn?igsh=bGdwODd2cTViajBm",
   linkedinUrl: "https://www.linkedin.com/company/gtech-mulearn-cec/",
   email: "gtechmulearncec@gmail.com",
   stats: {
     students: "1090",
     learningCircles: "0",
-    interestGroups: "4",
+    interestGroups: "5",
     karma: "643K",
     rank: "7",
   },
@@ -25,7 +26,9 @@ export const chapter = {
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Achievements", href: "#achievements" },
   { label: "Events", href: "#events" },
+  { label: "Interest Groups", href: "#interest-groups" },
   { label: "Gallery", href: "#gallery" },
   { label: "Team", href: "#team" },
   { label: "Connect", href: "#connect" },
@@ -119,12 +122,30 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
     },
     {
       month: "Feb",
+      date: "26",
+      title: "Behind the Hack",
+      description:
+        "A hands-on learning experience introducing students to cybersecurity fundamentals, ethical hacking, and modern security practices.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
+    },
+    {
+      month: "Feb",
       date: "7-8",
       title: "Exodia 3.0",
       description:
         "An all-Kerala technical gala on Feb 07–08, 2026, featuring intensive tracks in Robotics, Computer Vision, and Data Science with Machine Learning.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1782328438/WhatsApp_Image_2026-06-25_at_00.14.58_qjgekr.jpg",
+    },
+    {
+      month: "Feb",
+      date: "01-28",
+      title: "µment 2.0",
+      description:
+        "A month-long learning journey where students develop practical skills, work on meaningful projects, and receive mentor guidance.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781767092/mument_insta_1_zrzods.png",
     },
     {
       month: "Jan",
@@ -402,6 +423,246 @@ export const team = [
   },
 ];
 
+export type ExecomMember = {
+  name: string;
+  role: string;
+  image: string;
+  bio?: string;
+  roleFocus?: string;
+  availability?: string;
+  muid?: string;
+  portfolio?: string;
+  linkedin?: string;
+  github?: string;
+  instagram?: string;
+};
+
+export const execomGroups: {
+  leadership: ExecomMember[];
+  leads: ExecomMember[];
+  core: ExecomMember[];
+  igLeads: ExecomMember[];
+} = {
+  leadership: [
+    {
+      name: "Geetha S",
+      role: "Staff Advisor",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1793550435/geetha_hebv4k.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Nithin Jayakumar",
+      role: "Campus Lead",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781766715/Nithin_img_b8crqm.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Divyalakshmi",
+      role: "Campus Co-Lead",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780429835/actjsiebxpl15u8comlk.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+  ],
+  leads: [
+    {
+      name: "Hanin C K",
+      role: "Operation Lead",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780430510/ltdhr7by7zuyz8taisas.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Govind J S",
+      role: "Creative Lead",
+      image: "https://cdn.jsdelivr.net/gh/AmanulFarhan/mulearn_images@main/webp/govind.webp",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Amanul Farhan",
+      role: "Technical Lead",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1793550435/amanul_ufuaq7.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Pavithra A",
+      role: "Media Lead",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780432964/vwzgqokh1xwovxug33yi.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Albin Thomas",
+      role: "Content Lead",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780435906/mgj3ua8d0nl84tckwetz.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+  ],
+  core: [
+    {
+      name: "Melwin Shibu Mathew",
+      role: "Operation Team",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780433167/go6lezj2tthikngc5dtc.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Sara Shaji",
+      role: "Operation Team",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780433240/zraolggh2kl8ttmvh8ux.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Afsal S",
+      role: "Design Team",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434705/fsruobasrered4p7is3y.png",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Vismaya Gawri Krishnan",
+      role: "Design Team",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781766717/Vismaya_img_e9nuzo.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Karthika S",
+      role: "Content Team",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781770029/Karthika_img_gpvjgu.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Sreelakshmi M",
+      role: "Content Team",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1783771656/Sreelakshmi_M..jpg_vxr1ex.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Parvathy Vinayan",
+      role: "Media Team",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434014/xptbanvr2czx5c8sdrjp.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Brijith K Reji",
+      role: "Media Team",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434113/usruz9vlrtmgihvjya3r.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+  ],
+  igLeads: [
+    {
+      name: "Adhi Narayan",
+      role: "AI Interest Group Lead",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434320/naxj9c3neuzsgwojdomq.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Al Ameen",
+      role: "Design Interest Group Lead",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434391/zcfztnktvprpwxeansph.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Amal S",
+      role: "Cyber Security IG Lead",
+      image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434577/j4kv1hxwremkcpqqp6ok.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Abhiram J",
+      role: "Web Interest Group Lead",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781770581/Abhiram_img_nmhnad.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+    {
+      name: "Swathy J",
+      role: "Entrepreneurship IG Lead",
+      image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781777411/Swathy_J_bhxuww.jpg",
+      bio: "",
+      portfolio: "",
+      linkedin: "",
+      github: "",
+      instagram: "",
+    },
+  ],
+};
+
 export type Achievement = {
   title: string;
   event: string;
@@ -426,5 +687,223 @@ export const achievements: Achievement[] = [
     note: "This achievement reflects the dedication and collaborative efforts of our entire campus community. Here's to more milestones ahead.",
     image: "/emerging-campus-2024.jpg",
     alt: "µLearn CHN team receiving the Emerging Campus Award 2024 at µLearn Foundation's Permute",
+  },
+];
+
+export type UpcomingEvent = {
+  id: string;
+  title: string;
+  dateLabel: string;
+  tag: string;
+  description: string;
+  posterUrl?: string;
+  rsvpUrl?: string;
+  status: "running" | "coming-soon";
+};
+
+export const upcomingEvents: UpcomingEvent[] = [];
+
+export type InterestGroupItem = {
+  code: string;
+  title: string;
+  description: string;
+  lead: string;
+  icon: "ai" | "design" | "cyber" | "web" | "startup";
+};
+
+export const interestGroups: InterestGroupItem[] = [
+  {
+    code: "AI",
+    title: "Artificial Intelligence",
+    description:
+      "Build with models, explore prompt engineering, and learn how to evaluate what you ship.",
+    lead: "Adhi Narayan",
+    icon: "ai",
+  },
+  {
+    code: "DESIGN",
+    title: "UI / UX Design",
+    description:
+      "Practise wireframing, prototyping in Figma, and giving thoughtful product design feedback.",
+    lead: "Al Ameen",
+    icon: "design",
+  },
+  {
+    code: "SECURITY",
+    title: "Cybersecurity",
+    description:
+      "Explore security fundamentals, CTFs, ethical hacking, and safe hands-on defence practice.",
+    lead: "Amal S",
+    icon: "cyber",
+  },
+  {
+    code: "WEB",
+    title: "Web Development",
+    description:
+      "Build modern applications for the web and get peer code feedback on real projects.",
+    lead: "Abhiram J",
+    icon: "web",
+  },
+  {
+    code: "STARTUPS",
+    title: "Entrepreneurship",
+    description:
+      "Develop ideas, validate campus problems, and practise pitching solutions with peers.",
+    lead: "Swathy J",
+    icon: "startup",
+  },
+];
+
+export type InstagramPost = {
+  id: string;
+  image: string;
+  caption: string;
+  tag: string;
+  kind: "reel" | "carousel" | "post";
+  category?: "campus" | "feed";
+  likes?: string;
+  comments?: string;
+  date: string;
+  featured?: boolean;
+};
+
+export const instagramPosts: InstagramPost[] = [
+  {
+    id: "community-room",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1793550439/IMG_5086_tm6kwh.jpg",
+    caption:
+      "This is what a chapter looks like in motion — whiteboards full, laptops open, and everyone building something they actually care about. No spectators in this room.",
+    tag: "Campus life",
+    kind: "post",
+    category: "campus",
+    likes: "458",
+    comments: "19",
+    date: "2026",
+    featured: true,
+  },
+  {
+    id: "build-with-ai",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766717/aihackathon-1_hi4a32.png",
+    caption:
+      "48 hours. One campus. Teams shipped AI products that actually solve problems — from study companions to campus utilities. Build with AI was a blur of code, coffee, and last-minute demos.",
+    tag: "Hackathon",
+    kind: "reel",
+    category: "feed",
+    likes: "1.4K",
+    comments: "62",
+    date: "Apr 2026",
+  },
+  {
+    id: "behind-the-hack",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
+    caption:
+      "Behind the Hack — where curiosity meets ethical hacking. Students explored real attack surfaces, learned defence basics, and asked the questions that matter.",
+    tag: "Workshop",
+    kind: "carousel",
+    category: "feed",
+    likes: "986",
+    comments: "41",
+    date: "Feb 2026",
+  },
+  {
+    id: "mument-2",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1781767092/mument_insta_1_zrzods.png",
+    caption:
+      "µment 2.0 — a month of mentor-guided building. Small groups, honest feedback, and projects that grew from rough ideas into real proof of work.",
+    tag: "Mentorship",
+    kind: "carousel",
+    category: "feed",
+    likes: "742",
+    comments: "33",
+    date: "Feb 2026",
+  },
+  {
+    id: "build-a-struct",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766719/Build_a_Struct_img_hdwyy3.jpg",
+    caption:
+      "Build-a-Struct: a week of DSA in C, guided problem-solving, and that moment when pointers finally click.",
+    tag: "Bootcamp",
+    kind: "post",
+    category: "feed",
+    likes: "612",
+    comments: "24",
+    date: "Aug 2025",
+  },
+  {
+    id: "postman-expert",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1781791520/Postman_Student_Expert_wpxkma.jpg",
+    caption:
+      "API testing, collections, and scripting — the Postman Student Expert program brought real tooling into the classroom.",
+    tag: "Certification",
+    kind: "post",
+    category: "feed",
+    likes: "389",
+    comments: "12",
+    date: "Sept 2025",
+  },
+  {
+    id: "new-faces",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1793550439/IMG_7789_qyh10e.jpg",
+    caption:
+      "New faces, same energy. Welcoming the next wave of curious minds into the chapter.",
+    tag: "Campus",
+    kind: "post",
+    category: "campus",
+    likes: "521",
+    comments: "17",
+    date: "2026",
+  },
+  {
+    id: "peer-learning",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_7834_xrr7b7.jpg",
+    caption:
+      "Peer learning in motion — study circles, shared notes, and the good kind of peer pressure.",
+    tag: "Learning circle",
+    kind: "post",
+    category: "campus",
+    likes: "402",
+    comments: "15",
+    date: "2026",
+  },
+  {
+    id: "campus-moment-4",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_9798_mvknx7.jpg",
+    caption:
+      "Snapshots from campus gatherings and student sessions at College of Engineering Chengannur.",
+    tag: "Campus Gallery",
+    kind: "post",
+    category: "campus",
+    date: "2026",
+  },
+  {
+    id: "campus-moment-5",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_7844_lclzmf.jpg",
+    caption:
+      "Collaboration across departments — builders sharing ideas, feedback, and hands-on sessions at CEC.",
+    tag: "Campus Gallery",
+    kind: "post",
+    category: "campus",
+    date: "2026",
+  },
+  {
+    id: "campus-moment-6",
+    image:
+      "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_9803_ixchge.jpg",
+    caption:
+      "Moments from the CHN community — learning in public and growing together on campus.",
+    tag: "Campus Gallery",
+    kind: "post",
+    category: "campus",
+    date: "2026",
   },
 ];

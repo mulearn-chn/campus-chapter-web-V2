@@ -71,6 +71,51 @@ button {
   color: var(--ink);
 }
 
+@keyframes execom-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes execom-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.execom-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: execom-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.execom-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: execom-marquee-reverse 28s linear infinite;
+  will-change: transform;
+}
+
+.execom-marquee-group:hover .execom-marquee-track,
+.execom-marquee-group:hover .execom-marquee-track-reverse,
+.footer-marquee-group:hover .footer-marquee-track {
+  animation-play-state: paused;
+}
+
+.footer-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: execom-marquee 32s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

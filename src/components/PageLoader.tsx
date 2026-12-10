@@ -1,50 +1,128 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { MulearnLogo } from "./Logo";
 
 export function PageLoader() {
+  const pathname = usePathname();
+  const prevPathRef = useRef<string | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const visibleRef = useRef(true);
   const [visible, setVisible] = useState(true);
+  const [transitionKey, setTransitionKey] = useState(0);
+  const [durationMs, setDurationMs] = useState(900);
 
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+  const showLoader = (holdMs: number, restartAnimation: boolean) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      visibleRef.current = false;
       setVisible(false);
       return;
     }
 
-    const timer = window.setTimeout(() => {
-      setVisible(false);
-    }, 1050);
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+    }
 
-    return () => window.clearTimeout(timer);
+    if (restartAnimation || !visibleRef.current) {
+      setDurationMs(holdMs);
+      setTransitionKey((k) => k + 1);
+    }
+
+    visibleRef.current = true;
+    setVisible(true);
+    timerRef.current = window.setTimeout(() => {
+      visibleRef.current = false;
+      setVisible(false);
+    }, holdMs);
+  };
+
+  // Initial mount + route change transition
+  useEffect(() => {
+    if (prevPathRef.current === null) {
+      prevPathRef.current = pathname;
+      showLoader(950, false);
+    } else if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      // Keep running logo sweep if already shown on click, or trigger fresh for Back/Forward
+      showLoader(visibleRef.current ? 420 : 560, !visibleRef.current);
+    }
+
+    return () => {
+      if (timerRef.current) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, [pathname]);
+
+  // Immediate feedback on internal cross-page link clicks
+  useEffect(() => {
+    const onDocumentClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest("a");
+      if (!anchor) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      if (anchor.hasAttribute("download")) return;
+
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+        return;
+      }
+
+      try {
+        const url = new URL(anchor.href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname) return;
+
+        showLoader(1800, true);
+      } catch {
+        // Ignore malformed hrefs
+      }
+    };
+
+    document.addEventListener("click", onDocumentClick, true);
+    return () => document.removeEventListener("click", onDocumentClick, true);
   }, []);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
+          key="page-loader-overlay"
           aria-hidden="true"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-[var(--bg)] pointer-events-none"
         >
           <motion.div
+            key={`logo-${transitionKey}`}
             initial={{ opacity: 0.9, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             <MulearnLogo animated className="h-10 w-auto sm:h-12" variant="color" />
           </motion.div>
 
           <div className="h-[2px] w-32 overflow-hidden rounded-full bg-[var(--line)]">
             <motion.div
+              key={`bar-${transitionKey}`}
               className="h-full w-full origin-left rounded-full bg-[var(--brand)]"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: Math.min(durationMs / 1000, 0.85), ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
         </motion.div>

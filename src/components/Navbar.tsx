@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { chapter, navLinks } from "@/lib/data";
 import { MulearnLogo } from "./Logo";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const linkHref = (href: string) => (isHome ? href : `/${href}`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
@@ -43,6 +47,10 @@ export function Navbar() {
   }, [open]);
 
   useEffect(() => {
+    if (!isHome) {
+      setActive("");
+      return;
+    }
     const ids = navLinks.map((l) => l.href.replace("#", ""));
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const observer = new IntersectionObserver(
@@ -55,7 +63,7 @@ export function Navbar() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -86,20 +94,20 @@ export function Navbar() {
         <div
           className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? "mt-3 max-w-[710px]"
+              ? "mt-3 w-full lg:w-fit max-w-[calc(100vw-2rem)]"
               : "mt-5 max-w-[1400px]"
           }`}
         >
           <div
-            className={`relative flex items-center justify-between gap-3 transition-[background-color,border-radius,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`relative flex items-center justify-between transition-[background-color,border-radius,box-shadow,padding,gap] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               scrolled
-                ? "rounded-full bg-[var(--nav-bg)] backdrop-blur-xl shadow-[var(--shadow)] px-5 py-2"
-                : "rounded-2xl bg-transparent px-2 py-2"
+                ? "gap-2 sm:gap-2.5 rounded-full bg-[var(--nav-bg)] backdrop-blur-xl shadow-[var(--shadow)] px-4 sm:px-5 py-2"
+                : "gap-3 rounded-2xl bg-transparent px-2 py-2"
             }`}
           >
             {/* Brand */}
             <a
-              href="#home"
+              href={linkHref("#home")}
               className={`group relative z-10 flex items-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 scrolled ? "gap-0" : "gap-2.5"
               }`}
@@ -111,7 +119,7 @@ export function Navbar() {
                   animated
                   delay={0.95}
                   className={`w-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:brightness-110 ${
-                    scrolled ? "h-[22px]" : "h-7 sm:h-8"
+                    scrolled ? "h-6" : "h-7 sm:h-8"
                   }`}
                   variant="color"
                 />
@@ -155,13 +163,13 @@ export function Navbar() {
                   return (
                     <a
                       key={link.href}
-                      href={link.href}
+                      href={linkHref(link.href)}
                       onClick={() => handleNavClick(link.href)}
                       onMouseEnter={(e) => moveIndicator(e.currentTarget)}
                       onFocus={(e) => moveIndicator(e.currentTarget)}
-                      className={`relative z-10 rounded-full px-3.5 py-2 text-[13px] font-medium transition-all duration-300 ${
+                      className={`relative z-10 whitespace-nowrap rounded-full font-medium transition-all duration-300 ${
                         isActive ? "text-[var(--brand)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                      } ${scrolled ? "px-3 py-1.5 text-[12px]" : ""}`}
+                      } ${scrolled ? "px-2.5 xl:px-3 py-1.5 text-[12.5px] xl:text-[13px]" : "px-2.5 xl:px-3.5 py-2 text-[12.5px] xl:text-[13px]"}`}
                     >
                       {link.label}
                     </a>
@@ -171,11 +179,13 @@ export function Navbar() {
             </nav>
 
             {/* Right actions */}
-            <div className="hidden lg:flex items-center gap-2">
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink-muted)] transition-all duration-300 hover:text-[var(--brand)] hover:border-[rgba(46,133,254,0.3)] hover:bg-[var(--brand-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+                className={`inline-flex items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink-muted)] transition-all duration-300 hover:text-[var(--brand)] hover:border-[rgba(46,133,254,0.3)] hover:bg-[var(--brand-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                  scrolled ? "h-9 w-9" : "h-10 w-10"
+                }`}
                 aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
                 title={theme === "dark" ? "Light mode" : "Dark mode"}
               >
@@ -186,16 +196,16 @@ export function Navbar() {
                 href={chapter.joinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group inline-flex items-center justify-center rounded-full bg-[var(--brand)] text-white font-semibold transition-all duration-500 hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(46,133,254,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 ${
-                  scrolled ? "h-10 w-10 px-0" : "px-5 py-2.5 text-[13px] gap-2"
+                className={`group inline-flex items-center justify-center shrink-0 rounded-full bg-[var(--brand)] text-white font-semibold transition-all duration-500 hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(46,133,254,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 ${
+                  scrolled ? "h-9 w-9 px-0" : "px-5 py-2.5 text-[13px] gap-2"
                 }`}
                 aria-label="Join µLearn"
                 title="Join µLearn"
               >
-                <span className={`whitespace-nowrap transition-all duration-300 ${scrolled ? "hidden" : "inline"}`}>
+                <span className={`whitespace-nowrap ${scrolled ? "hidden" : "inline"}`}>
                   Join µLearn
                 </span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </div>
 
@@ -236,7 +246,7 @@ export function Navbar() {
             className="fixed inset-0 z-40 lg:hidden"
           >
             <div className="absolute inset-0 bg-[var(--bg)]/95 backdrop-blur-xl" onClick={() => setOpen(false)} />
-            <div className="relative flex h-full flex-col justify-between px-6 pb-10 pt-28 sm:px-8">
+            <div className="relative flex h-full flex-col justify-between gap-8 overflow-y-auto overscroll-contain px-6 pb-10 pt-28 sm:px-8">
               <div>
                 <p className="mb-8 flex items-center gap-3 text-[11px] font-medium tracking-[0.28em] uppercase text-[var(--ink-muted)]">
                   <span className="h-px w-8 bg-[var(--brand)]" aria-hidden="true" />
@@ -248,17 +258,17 @@ export function Navbar() {
                     return (
                       <motion.a
                         key={link.href}
-                        href={link.href}
+                        href={linkHref(link.href)}
                         onClick={() => handleNavClick(link.href)}
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.35, delay: 0.03 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                        className="group flex items-center justify-between border-b border-[var(--line)] py-4"
+                        className="group flex items-center justify-between border-b border-[var(--line)] py-3.5"
                       >
                         <span className="flex items-baseline gap-4">
                           <span className="font-display text-[11px] tracking-[0.18em] text-[var(--ink-muted)]">0{i + 1}</span>
-                          <span className={`font-display text-[28px] sm:text-[34px] tracking-[-0.02em] transition-colors duration-300 ${isActive ? "text-[var(--brand)]" : "text-[var(--ink)] group-hover:text-[var(--brand)]"}`}>
+                          <span className={`font-display text-[25px] sm:text-[32px] tracking-[-0.02em] transition-colors duration-300 ${isActive ? "text-[var(--brand)]" : "text-[var(--ink)] group-hover:text-[var(--brand)]"}`}>
                             {link.label}
                           </span>
                         </span>
