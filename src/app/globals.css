@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-display: "Unbounded", sans-serif;
+  --font-sans: "Onest", sans-serif;
   --bg: #f7f8fb;
   --bg-elev: #ffffff;
   --bg-soft: #f0f3f8;
