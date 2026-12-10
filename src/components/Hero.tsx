@@ -1,14 +1,22 @@
 import { ArrowUpRight, ChevronDown, Users, Sparkles, Trophy, Layers } from "lucide-react";
 import { chapter } from "@/lib/data";
+import type { LiveChapterStats } from "@/lib/mulearn";
 
-const stats = [
-  { value: chapter.stats.students, label: "Students", icon: Users },
-  { value: chapter.stats.karma, label: "Karma earned", icon: Sparkles },
-  { value: chapter.stats.interestGroups, label: "Interest groups", icon: Layers },
-  { value: `#${chapter.stats.rank}`, label: "Campus rank", icon: Trophy },
-];
+export function Hero({ liveStats }: { liveStats?: LiveChapterStats }) {
+  const activeStats = liveStats ?? {
+    students: chapter.stats.students,
+    karma: chapter.stats.karma,
+    interestGroups: chapter.stats.interestGroups,
+    rank: chapter.stats.rank,
+  };
 
-export function Hero() {
+  const stats = [
+    { value: `${activeStats.students}+`, label: "Students", icon: Users },
+    { value: `${activeStats.karma}+`, label: "Karma earned", icon: Sparkles },
+    { value: `${activeStats.interestGroups}+`, label: "Interest groups", icon: Layers },
+    { value: `#${activeStats.rank}`, label: "Campus rank", icon: Trophy },
+  ];
+
   return (
     <section id="home" className="relative min-h-[100svh] overflow-hidden bg-[var(--bg)] pt-28">
       {/* Background */}
@@ -33,7 +41,7 @@ export function Hero() {
             <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-4 py-2 shadow-[0_4px_16px_rgba(18,19,26,0.04)]">
               <span className="h-2 w-2 rounded-full bg-[var(--brand)]" aria-hidden="true" />
               <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink-muted)]">
-                µLearn Campus Chapter &middot; CHN
+                <span className="normal-case">µ</span>Learn Campus Chapter &middot; CHN
               </p>
             </div>
 
@@ -76,21 +84,21 @@ export function Hero() {
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-[var(--ink-muted)]">
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                1,090+ learners
+                {Number(activeStats.students).toLocaleString("en-IN")}+ learners
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                Rank #7 campus
+                Rank #{activeStats.rank} campus
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                Powered by GTech µLearn
+                Powered by µLearn Foundation
               </span>
             </div>
           </div>
 
           {/* Right card */}
-          <div className="lg:justify-self-end w-full max-w-[480px]">
+          <div className="lg:justify-self-end lg:self-center lg:-translate-y-3 w-full max-w-[480px]">
             <div className="group relative rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] p-6 sm:p-7 shadow-[var(--shadow)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(18,19,26,0.10)]">
               <div className="absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-[var(--brand)] to-transparent opacity-70" aria-hidden="true" />
               <div className="flex items-start justify-between gap-4">
@@ -159,10 +167,6 @@ export function Hero() {
             <span className="hidden sm:inline h-px w-6 bg-[var(--line)]" aria-hidden="true" />
             <span>Learn &bull; Build &bull; Grow</span>
           </div>
-          <a href="#about" className="inline-flex items-center gap-2 transition-colors hover:text-[var(--brand)]">
-            <span className="hidden sm:inline">Scroll</span>
-            <ChevronDown className="h-4 w-4 animate-bounce" style={{ animationDuration: "1.8s" }} />
-          </a>
         </div>
       </div>
     </section>

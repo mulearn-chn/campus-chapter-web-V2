@@ -3,7 +3,14 @@ import { ArrowUpRight, CalendarDays, MapPin, Mail, Instagram, Linkedin, MessageC
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { PageLoader } from "@/components/PageLoader";
+import { ChatbotTrigger } from "@/components/ChatbotTrigger";
+import { Achievements } from "@/components/Achievements";
+import { EventArchive } from "@/components/EventArchive";
+import { Leaderboard } from "@/components/Leaderboard";
 import { chapter, events, gallery, highlights, team } from "@/lib/data";
+import { getMulearnData } from "@/lib/mulearn";
+
+export const revalidate = 3600;
 
 function SectionHeading({
   label,
@@ -34,12 +41,15 @@ function SectionHeading({
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const mulearnData = await getMulearnData();
+
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <PageLoader />
       <Navbar />
-      <Hero />
+      <ChatbotTrigger />
+      <Hero liveStats={mulearnData.stats} />
 
       {/* About */}
       <section id="about" className="relative border-t border-[var(--line)] bg-[var(--bg)]">
@@ -85,6 +95,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Achievements />
+
       {/* Events */}
       <section id="events" className="relative border-t border-[var(--line)] bg-[var(--bg-soft)]">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
@@ -127,8 +139,12 @@ export default function Home() {
               </article>
             ))}
           </div>
+
+          <EventArchive />
         </div>
       </section>
+
+      <Leaderboard data={mulearnData} />
 
       {/* Gallery */}
       <section id="gallery" className="relative border-t border-[var(--line)] bg-[var(--bg)]">

@@ -91,10 +91,10 @@ export function Navbar() {
           }`}
         >
           <div
-            className={`relative flex items-center justify-between gap-3 border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`relative flex items-center justify-between gap-3 transition-[background-color,border-radius,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               scrolled
-                ? "rounded-full border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-xl shadow-[var(--shadow)] px-5 py-2"
-                : "rounded-2xl border-transparent bg-transparent px-2 py-2"
+                ? "rounded-full bg-[var(--nav-bg)] backdrop-blur-xl shadow-[var(--shadow)] px-5 py-2"
+                : "rounded-2xl bg-transparent px-2 py-2"
             }`}
           >
             {/* Brand */}
@@ -138,8 +138,10 @@ export function Navbar() {
             <nav className="hidden lg:flex items-center justify-center" aria-label="Primary navigation">
               <div
                 ref={navRef}
-                className={`relative flex items-center gap-1 rounded-full transition-all duration-500 ${
-                  scrolled ? "px-1 py-1" : "border border-[var(--line)] bg-[var(--bg-elev)]/60 px-2 py-1.5"
+                className={`relative flex items-center gap-1 rounded-full border transition-[border-color,background-color,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  scrolled
+                    ? "border-transparent bg-transparent px-1 py-1"
+                    : "border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-xl px-2 py-1.5"
                 }`}
                 onMouseLeave={() => setIndicator((prev) => ({ ...prev, opacity: 0 }))}
               >
