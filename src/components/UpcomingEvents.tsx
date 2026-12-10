@@ -14,7 +14,7 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
   return (
     <section
       id="upcoming"
-      className="py-16 md:py-24 px-5 md:px-10 border-t border-[var(--line)]"
+      className="mobile-section py-16 md:py-24 px-5 md:px-10 border-t border-[var(--line)]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Top split header */}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { PageLoader } from "@/components/PageLoader";
 import "./globals.css";
 
@@ -15,6 +15,11 @@ export const metadata: Metadata = {
       "A student-led peer learning community powered by GTech µLearn. Discover events, learning circles, and the team at CHN.",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#f7f8fb",
 };
 
 const themeScript = `

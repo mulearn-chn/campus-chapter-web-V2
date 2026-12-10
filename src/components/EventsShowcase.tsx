@@ -35,6 +35,7 @@ export function EventsShowcase() {
   const [isPausedByHover, setIsPausedByHover] = useState(false);
   const [showFullArchive, setShowFullArchive] = useState(false);
   const [modalEvent, setModalEvent] = useState<ArchiveEvent | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   const items = eventArchive[activeYear] ?? [];
   const activeEvent = items[activeIndex] ?? items[0];
@@ -45,7 +46,15 @@ export function EventsShowcase() {
   }, []);
 
   useEffect(() => {
-    if (!isPlaying || isPausedByHover || items.length <= 1 || modalEvent) return;
+    const query = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile || !isPlaying || isPausedByHover || items.length <= 1 || modalEvent) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
     }, 3200);
@@ -82,7 +91,7 @@ export function EventsShowcase() {
   return (
     <section
       id="events"
-      className="relative border-t border-[var(--line)] bg-[var(--bg-soft)]"
+      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg-soft)]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header + Academic Year Tabs */}
@@ -99,7 +108,7 @@ export function EventsShowcase() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="hidden flex-wrap items-center gap-3 sm:flex">
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink-muted)]">
               Academic Year
             </span>
@@ -129,6 +138,12 @@ export function EventsShowcase() {
               })}
             </div>
           </div>
+          <label className="flex min-h-12 items-center justify-between gap-4 rounded-xl border border-[var(--line)] bg-[var(--bg-elev)] px-4 text-sm font-semibold text-[var(--ink)] sm:hidden">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">Archive year</span>
+            <select value={activeYear} onChange={(event) => handleYearChange(event.target.value)} className="min-h-10 max-w-[140px] bg-transparent text-right text-sm font-semibold text-[var(--brand)] outline-none">
+              {years.map((year) => <option key={year} value={year}>{year}</option>)}
+            </select>
+          </label>
         </div>
 
         {/* Dark Coverflow Showcase Stage */}
@@ -142,7 +157,7 @@ export function EventsShowcase() {
             }}
             tabIndex={0}
             aria-label="Events showcase carousel"
-            className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d1425] p-6 text-white shadow-[0_24px_70px_rgba(10,14,28,0.28)] outline-none sm:p-8 lg:p-10"
+            className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d1425] p-5 text-white shadow-[0_24px_70px_rgba(10,14,28,0.28)] outline-none sm:p-8 lg:p-10"
           >
             <div
               className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(46,133,254,0.22),transparent_70%)] blur-3xl"
@@ -153,7 +168,7 @@ export function EventsShowcase() {
               aria-hidden="true"
             />
 
-            <div className="relative grid items-center gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12">
+            <div className="relative grid items-center gap-8 sm:gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12">
               {/* Left active event details */}
               <div className="flex flex-col justify-between lg:border-r lg:border-white/10 lg:pr-10">
                 <AnimatePresence mode="wait">
@@ -190,8 +205,9 @@ export function EventsShowcase() {
 
               {/* Right Coverflow Poster Stack + Controls */}
               <div className="flex flex-col">
-                <div className="relative flex h-[320px] items-center justify-center overflow-hidden sm:h-[380px]">
+                <div className="relative flex h-[270px] items-center justify-center overflow-hidden sm:h-[380px]">
                   {items.map((item, idx) => {
+                    if (isMobile && idx !== activeIndex) return null;
                     const diff = getCircularOffset(idx, activeIndex, items.length);
                     const absDiff = Math.abs(diff);
                     if (absDiff > 2) return null;
@@ -226,7 +242,7 @@ export function EventsShowcase() {
                           damping: 32,
                         }}
                         style={{ zIndex }}
-                        className={`group absolute aspect-[4/5] h-[280px] overflow-hidden rounded-2xl border bg-[#141d34] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-[340px] ${
+                        className={`group absolute aspect-[4/5] h-[240px] overflow-hidden rounded-2xl border bg-[#141d34] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-[340px] ${
                           isCenter
                             ? "border-white/40 cursor-zoom-in"
                             : "hidden border-white/15 cursor-pointer md:block"
@@ -253,7 +269,7 @@ export function EventsShowcase() {
                     type="button"
                     onClick={() => setIsPlaying((v) => !v)}
                     aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+                    className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:inline-flex sm:h-10 sm:w-10"
                   >
                     {isPlaying ? (
                       <Pause className="h-4 w-4" />
@@ -279,7 +295,7 @@ export function EventsShowcase() {
                       type="button"
                       onClick={goPrev}
                       aria-label="Previous event"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-10 sm:w-10"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -287,7 +303,7 @@ export function EventsShowcase() {
                       type="button"
                       onClick={goNext}
                       aria-label="Next event"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-10 sm:w-10"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

@@ -6,7 +6,7 @@ export function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative border-t border-[var(--line)] bg-[var(--bg-elev)]"
+      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg-elev)]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         <div className="mb-12 grid items-start gap-8 sm:mb-14 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">

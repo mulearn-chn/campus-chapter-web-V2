@@ -33,11 +33,13 @@ function PostCard({
   post,
   index,
   featured = false,
+  reduceMotion = false,
   onOpen,
 }: {
   post: InstagramPost;
   index: number;
   featured?: boolean;
+  reduceMotion?: boolean;
   onOpen: () => void;
 }) {
   const { Icon, label } = KIND_META[post.kind];
@@ -46,9 +48,9 @@ function PostCard({
     <motion.button
       type="button"
       onClick={onOpen}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={reduceMotion ? undefined : { once: true, amount: 0.2 }}
       transition={{
         duration: 0.45,
         delay: Math.min(index * 0.05, 0.3),
@@ -190,7 +192,7 @@ function ProfileStrip({
                   key={tab.id}
                   type="button"
                   onClick={() => onFilterChange(tab.id)}
-                  className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all duration-200 ${
+                  className={`min-h-11 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all duration-200 sm:min-h-0 ${
                     active
                       ? "bg-[var(--brand)] text-white shadow-sm"
                       : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -403,6 +405,15 @@ function Lightbox({
 export function GallerySection() {
   const [filter, setFilter] = useState<FilterTab>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   const items =
     filter === "all"
@@ -429,7 +440,7 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative border-t border-[var(--line)] bg-[var(--bg)]"
+      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg)]"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(46,133,254,0.08),transparent_70%)]"
@@ -481,6 +492,7 @@ export function GallerySection() {
               post={featured}
               index={0}
               featured
+              reduceMotion={isMobile}
               onOpen={() => setActiveIndex(0)}
             />
           )}
@@ -490,6 +502,7 @@ export function GallerySection() {
               key={post.id}
               post={post}
               index={index + 1}
+              reduceMotion={isMobile}
               onOpen={() => setActiveIndex(index + 1)}
             />
           ))}

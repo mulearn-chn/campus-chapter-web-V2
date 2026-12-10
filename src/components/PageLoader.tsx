@@ -42,7 +42,7 @@ export function PageLoader() {
   useEffect(() => {
     if (prevPathRef.current === null) {
       prevPathRef.current = pathname;
-      showLoader(950, false);
+      showLoader(window.matchMedia("(max-width: 767px)").matches ? 560 : 950, false);
     } else if (prevPathRef.current !== pathname) {
       prevPathRef.current = pathname;
       // Keep running logo sweep if already shown on click, or trigger fresh for Back/Forward

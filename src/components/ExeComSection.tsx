@@ -71,14 +71,14 @@ function LeadershipCard({ member, index, tabIndex }: CardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex flex-col items-center pt-3"
+        className="relative flex shrink-0 snap-center flex-col items-center pt-3"
     >
       <LanyardClip />
       <Link
         href={`/team/${memberSlug(member.name)}`}
         tabIndex={tabIndex}
         aria-label={`View ${member.name}'s profile`}
-        className={`group w-[245px] rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] p-3.5 text-left shadow-[0_14px_34px_rgba(18,19,26,0.09)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:rotate-0 hover:border-[var(--brand)] hover:shadow-[0_22px_48px_rgba(46,133,254,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[265px] ${tilt}`}
+        className={`group w-[min(76vw,280px)] rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] p-3.5 text-left shadow-[0_14px_34px_rgba(18,19,26,0.09)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:rotate-0 hover:border-[var(--brand)] hover:shadow-[0_22px_48px_rgba(46,133,254,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[265px] ${tilt}`}
       >
         <div className="mb-2.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
           <span>
@@ -99,7 +99,7 @@ function LeadershipCard({ member, index, tabIndex }: CardProps) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span
-            className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand)] text-white shadow-[0_6px_16px_rgba(46,133,254,0.35)] transition-all duration-300 group-hover:scale-110"
+            className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 scale-75 items-center justify-center rounded-full bg-[var(--brand)] text-white opacity-0 shadow-[0_6px_16px_rgba(46,133,254,0.35)] transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
             aria-hidden="true"
           >
             <ArrowUpRight className="h-4 w-4" />
@@ -148,7 +148,7 @@ function LeadCard({ member, index, tabIndex }: CardProps) {
             sizes="228px"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <span className="pointer-events-none absolute bottom-2 right-2 inline-flex h-7 w-7 scale-75 items-center justify-center rounded-full bg-[var(--brand)] text-white opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-2 right-2 inline-flex h-7 w-7 scale-75 items-center justify-center rounded-full bg-[var(--brand)] text-white opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>
@@ -195,7 +195,7 @@ function CoreHangingCard({ member, index, tabIndex }: CardProps) {
             sizes="222px"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <span className="pointer-events-none absolute bottom-2 right-2 inline-flex h-7 w-7 scale-75 items-center justify-center rounded-full bg-[var(--brand)] text-white opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-2 right-2 inline-flex h-7 w-7 scale-75 items-center justify-center rounded-full bg-[var(--brand)] text-white opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>
@@ -244,7 +244,7 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
             />
           </div>
           <span
-            className="pointer-events-none absolute bottom-1 right-1 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--bg-elev)] bg-[var(--brand)] text-white shadow-[0_6px_16px_rgba(46,133,254,0.35)] transition-transform duration-300 group-hover:scale-110"
+            className="pointer-events-none absolute bottom-1 right-1 inline-flex h-8 w-8 scale-75 items-center justify-center rounded-full border-2 border-[var(--bg-elev)] bg-[var(--brand)] text-white opacity-0 shadow-[0_6px_16px_rgba(46,133,254,0.35)] transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
             aria-hidden="true"
           >
             <ArrowUpRight className="h-4 w-4" />
@@ -276,7 +276,7 @@ export function ExeComSection() {
   return (
     <section
       id="team"
-      className="relative border-t border-[var(--line)] bg-[var(--bg-soft)]"
+      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg-soft)]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -327,7 +327,7 @@ export function ExeComSection() {
           <div className="space-y-12 rounded-[2rem] border border-[var(--line)] bg-[var(--bg)] p-5 sm:p-7 lg:p-8">
             <div>
               <WireHeader title="Chapter leadership" count={leadership.length} />
-              <div className="-mt-[3px] flex flex-wrap items-start justify-center gap-6 sm:gap-8">
+              <div className="execom-leadership-rail -mt-[3px] flex snap-x snap-mandatory flex-nowrap items-start justify-start gap-5 overflow-x-auto pb-3 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center sm:gap-8 sm:overflow-visible sm:pb-0">
                 {leadership.map((member, idx) => (
                   <LeadershipCard
                     key={member.name}

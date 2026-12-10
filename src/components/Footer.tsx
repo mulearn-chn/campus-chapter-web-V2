@@ -83,7 +83,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]">
+    <footer className="mobile-section relative overflow-hidden border-t border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]">
       {/* Top chapter crest strip */}
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-8 py-12 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8">

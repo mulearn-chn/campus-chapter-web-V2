@@ -122,11 +122,11 @@ export function InterestGroups() {
   return (
     <section
       id="interest-groups"
-      className="relative border-t border-[var(--line)] bg-[var(--bg)]"
+      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg)]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header */}
-        <div className="mb-12 grid items-start gap-8 sm:mb-14 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
+        <div className="mb-8 grid items-start gap-5 sm:mb-14 sm:gap-8 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
           <div>
             <div className="mb-5 flex items-center gap-4">
               <span className="h-px w-8 bg-[var(--brand)]" aria-hidden="true" />
@@ -136,20 +136,20 @@ export function InterestGroups() {
             </div>
             <h2 className="font-display text-[clamp(32px,4.6vw,58px)] leading-[1.03] tracking-[-0.03em] text-[var(--ink)]">
               Find your track.
-              <br />
-              Learn with your{" "}
+              <br className="hidden sm:block" />
+              <span className="hidden sm:inline">Learn with your{" "}</span><span className="sm:hidden">With your{" "}</span>
               <span className="text-[var(--brand)]">people.</span>
             </h2>
           </div>
 
           <div className="lg:pt-10">
-            <p className="max-w-[640px] text-[15px] leading-[1.9] text-[var(--ink-muted)] sm:text-[17px]">
+            <p className="max-w-[640px] text-[14px] leading-7 text-[var(--ink-muted)] sm:text-[17px] sm:leading-[1.9]">
               Interest Groups and Learning Circles are focused peer tracks for
               practising a skill together. Pick a domain, meet your lead, and
               build real projects with students who are learning the same thing.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-2.5">
               {[
                 { value: "05", label: "tracks" },
                 { value: "4–6", label: "per circle" },
@@ -157,7 +157,7 @@ export function InterestGroups() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="inline-flex items-baseline gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-3.5 py-2"
+                  className="inline-flex items-baseline gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-2.5 py-1.5 sm:gap-2 sm:px-3.5 sm:py-2"
                 >
                   <span className="font-display text-[13px] font-semibold text-[var(--ink)]">
                     {stat.value}
@@ -199,7 +199,7 @@ export function InterestGroups() {
                   <div
                     role="tablist"
                     aria-label="Interest groups"
-                    className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:overflow-visible lg:pb-0"
+                    className="grid grid-cols-2 gap-2 pb-1 sm:flex sm:overflow-x-auto sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden lg:flex-col lg:overflow-visible lg:pb-0"
                   >
                     {interestGroups.map((group, index) => {
                       const isActive = group.code === activeGroup.code;
@@ -212,7 +212,7 @@ export function InterestGroups() {
                           aria-selected={isActive}
                           aria-controls={`ig-panel-${group.code}`}
                           onClick={() => handleSelectTrack(group.code, index)}
-                          className="relative flex min-w-[218px] shrink-0 items-center gap-3.5 rounded-2xl px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] lg:min-w-0"
+                          className="relative flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:min-w-[218px] sm:gap-3.5 sm:rounded-2xl sm:px-3.5 sm:py-3 lg:min-w-0"
                         >
                           {isActive && (
                             <motion.span
@@ -335,7 +335,7 @@ export function InterestGroups() {
                             {activeLead.member.role}
                           </span>
                         </span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--brand)]" />
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--brand)] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:opacity-100" />
                       </Link>
                     )}
 

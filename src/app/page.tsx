@@ -99,7 +99,7 @@ export default async function Home() {
       <Hero liveStats={mulearnData.stats} />
 
       {/* About */}
-      <section id="about" className="relative border-t border-[var(--line)] bg-[var(--bg)]">
+      <section id="about" className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg)]">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
           <SectionHeading
             label="About the chapter"
@@ -107,7 +107,7 @@ export default async function Home() {
             description={chapter.about}
           />
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="hidden gap-5 md:grid md:grid-cols-3">
             {highlights.map((item, i) => (
               <div
                 key={item.title}
@@ -125,7 +125,7 @@ export default async function Home() {
             ))}
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3 rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] p-6 sm:p-8">
+          <div className="mt-8 hidden gap-4 rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] p-6 sm:grid sm:grid-cols-3 sm:p-8">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink-muted)]">What we do</p>
               <p className="mt-3 text-[15px] leading-[1.8] text-[var(--ink)]">Workshops, hackathons, learning circles, and mentorship that help students grow beyond the classroom.</p>
@@ -138,6 +138,40 @@ export default async function Home() {
               <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink-muted)]">How to join</p>
               <p className="mt-3 text-[15px] leading-[1.8] text-[var(--ink)]">Sign up on the µLearn platform and connect with the CHN chapter on Discord to start learning with us.</p>
             </div>
+          </div>
+
+          <div className="divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] sm:hidden">
+            {[
+              { title: "Peer learning", text: highlights[0].text },
+              { title: "Real projects", text: highlights[1].text },
+              { title: "Growth mindset", text: highlights[2].text },
+            ].map((item, index) => (
+              <details key={item.title} className="group px-4">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center gap-3">
+                    <span className="font-display text-xs text-[var(--brand)]">0{index + 1}</span>
+                    <span className="font-display text-base text-[var(--ink)]">{item.title}</span>
+                  </span>
+                  <span className="text-xl leading-none text-[var(--brand)] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-4 pl-8 text-sm leading-6 text-[var(--ink-muted)]">{item.text}</p>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-3 grid gap-2 sm:hidden">
+            {[
+              ["What we do", "Workshops, hackathons, learning circles, and mentorship that help students grow beyond the classroom."],
+              ["Who it's for", "Any CEC student who wants to learn new skills, meet builders, and turn ideas into real projects."],
+              ["How to join", "Sign up on the µLearn platform and connect with the CHN chapter on Discord to start learning with us."],
+            ].map(([title, text]) => (
+              <details key={title} className="group rounded-xl border border-[var(--line)] bg-[var(--bg-elev)] px-4">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+                  {title}<span className="text-lg text-[var(--brand)] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-4 text-sm leading-6 text-[var(--ink-muted)]">{text}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -155,7 +189,7 @@ export default async function Home() {
       <ExeComSection />
 
       {/* Connect */}
-      <section id="connect" className="relative border-t border-[var(--line)] bg-[var(--bg)]">
+      <section id="connect" className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg)]">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-8 py-20 sm:py-24">
           <div className="grid gap-8 rounded-[2rem] border border-[var(--line)] bg-[var(--bg-elev)] p-8 sm:p-10 lg:p-12 shadow-[var(--shadow)] lg:grid-cols-[1fr_auto] lg:items-end overflow-hidden relative">
             <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(46,133,254,0.14),transparent_70%)] blur-2xl pointer-events-none" aria-hidden="true" />
