@@ -21,7 +21,7 @@ const TILTS = [
 
 const IG_BADGES: Record<string, string> = {
   "AI Interest Group Lead": "AI",
-  "Design Interest Group Lead": "Design",
+  "UI / UX IG Lead": "UI / UX",
   "Cyber Security IG Lead": "Cyber",
   "Web Interest Group Lead": "Web",
   "Entrepreneurship IG Lead": "Startup",
@@ -98,9 +98,11 @@ function LeadershipCard({ member, index, tabIndex }: CardProps) {
             sizes="265px"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex translate-y-1.5 items-center gap-1 rounded-full bg-[var(--bg-elev)]/95 px-2.5 py-1 text-[10px] font-semibold text-[var(--ink)] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            View profile
-            <ArrowUpRight className="h-3 w-3 text-[var(--brand)]" />
+          <span
+            className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand)] text-white shadow-[0_6px_16px_rgba(46,133,254,0.35)] transition-all duration-300 group-hover:scale-110"
+            aria-hidden="true"
+          >
+            <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
 
@@ -231,14 +233,22 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
           </span>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-[var(--line)] bg-[var(--bg-soft)] transition-colors duration-300 group-hover:border-[var(--brand)]">
-          <Image
-            src={member.image}
-            alt={member.name}
-            fill
-            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-1 group-hover:scale-[1.09]"
-            sizes="200px"
-          />
+        <div className="relative mx-auto w-full">
+          <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-[var(--line)] bg-[var(--bg-soft)] transition-colors duration-300 group-hover:border-[var(--brand)]">
+            <Image
+              src={member.image}
+              alt={member.name}
+              fill
+              className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-1 group-hover:scale-[1.09]"
+              sizes="200px"
+            />
+          </div>
+          <span
+            className="pointer-events-none absolute bottom-1 right-1 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--bg-elev)] bg-[var(--brand)] text-white shadow-[0_6px_16px_rgba(46,133,254,0.35)] transition-transform duration-300 group-hover:scale-110"
+            aria-hidden="true"
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
         </div>
 
         <div className="mt-3.5 text-center">
@@ -314,7 +324,7 @@ export function ExeComSection() {
         </div>
 
         <div className="space-y-14">
-          <div className="space-y-12 rounded-[2rem] border border-[var(--line)] bg-[var(--bg)]/70 p-5 sm:p-7 lg:p-8">
+          <div className="space-y-12 rounded-[2rem] border border-[var(--line)] bg-[var(--bg)] p-5 sm:p-7 lg:p-8">
             <div>
               <WireHeader title="Chapter leadership" count={leadership.length} />
               <div className="-mt-[3px] flex flex-wrap items-start justify-center gap-6 sm:gap-8">

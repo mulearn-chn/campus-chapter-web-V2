@@ -622,7 +622,7 @@ export const execomGroups: {
     },
     {
       name: "Al Ameen",
-      role: "Design Interest Group Lead",
+      role: "UI / UX IG Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434391/zcfztnktvprpwxeansph.jpg",
       bio: "",
       portfolio: "",
@@ -721,8 +721,8 @@ export const interestGroups: InterestGroupItem[] = [
     icon: "ai",
   },
   {
-    code: "DESIGN",
-    title: "UI / UX Design",
+    code: "UI / UX",
+    title: "UI / UX",
     description:
       "Practise wireframing, prototyping in Figma, and giving thoughtful product design feedback.",
     lead: "Al Ameen",
