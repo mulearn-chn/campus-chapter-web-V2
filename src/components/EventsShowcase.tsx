@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -11,9 +12,9 @@ import {
   ChevronRight,
   Pause,
   Play,
-  X,
 } from "lucide-react";
-import { chapter, eventArchive, type ArchiveEvent } from "@/lib/data";
+import { chapter, eventArchive } from "@/lib/data";
+import { getEventSlug } from "@/lib/events";
 
 function pad2(n: number) {
   return String(n).padStart(2, "0");
@@ -34,7 +35,6 @@ export function EventsShowcase() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
   const [showFullArchive, setShowFullArchive] = useState(false);
-  const [modalEvent, setModalEvent] = useState<ArchiveEvent | null>(null);
   const [isMobile, setIsMobile] = useState(false);
 
   const items = eventArchive[activeYear] ?? [];
@@ -54,21 +54,12 @@ export function EventsShowcase() {
   }, []);
 
   useEffect(() => {
-    if (isMobile || !isPlaying || isPausedByHover || items.length <= 1 || modalEvent) return;
+    if (isMobile || !isPlaying || isPausedByHover || items.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
     }, 3200);
     return () => window.clearInterval(timer);
-  }, [isPlaying, isPausedByHover, items.length, modalEvent]);
-
-  useEffect(() => {
-    if (!modalEvent) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setModalEvent(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [modalEvent]);
+  }, [isPlaying, isPausedByHover, items.length]);
 
   const handleYearChange = (year: string) => {
     setActiveYear(year);
@@ -192,14 +183,13 @@ export function EventsShowcase() {
                 </AnimatePresence>
 
                 <div className="mt-8">
-                  <button
-                    type="button"
-                    onClick={() => setModalEvent(activeEvent)}
+                  <Link
+                    href={`/events/${getEventSlug(activeYear, activeEvent)}`}
                     className="group inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-[13px] font-semibold text-white transition-all duration-200 hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
                   >
                     <span>Event details</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
@@ -219,12 +209,15 @@ export function EventsShowcase() {
                     const zIndex = isCenter ? 30 : absDiff === 1 ? 20 : 10;
 
                     return (
-                      <motion.button
+                      <motion.a
                         key={`${activeYear}-${item.title}-${idx}`}
-                        type="button"
-                        onClick={() =>
-                          isCenter ? setModalEvent(item) : setActiveIndex(idx)
-                        }
+                        href={`/events/${getEventSlug(activeYear, item)}`}
+                        onClick={(event) => {
+                          if (!isCenter) {
+                            event.preventDefault();
+                            setActiveIndex(idx);
+                          }
+                        }}
                         aria-label={
                           isCenter
                             ? `Open details for ${item.title}`
@@ -258,7 +251,7 @@ export function EventsShowcase() {
                         {!isCenter && (
                           <div className="absolute inset-0 bg-[#0d1425]/35 transition-opacity group-hover:bg-[#0d1425]/15" />
                         )}
-                      </motion.button>
+                      </motion.a>
                     );
                   })}
                 </div>
@@ -358,10 +351,10 @@ export function EventsShowcase() {
               className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             >
               {items.map((item, idx) => (
-                <article
+                <Link
                   key={`${activeYear}-grid-${item.title}-${idx}`}
-                  onClick={() => setModalEvent(item)}
-                  className="group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] shadow-[0_6px_24px_rgba(18,19,26,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(46,133,254,0.28)] hover:shadow-[0_18px_40px_rgba(18,19,26,0.08)]"
+                  href={`/events/${getEventSlug(activeYear, item)}`}
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] shadow-[0_6px_24px_rgba(18,19,26,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(46,133,254,0.28)] hover:shadow-[0_18px_40px_rgba(18,19,26,0.08)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-soft)]">
                     <Image
@@ -389,92 +382,13 @@ export function EventsShowcase() {
                       {item.description}
                     </p>
                   </div>
-                </article>
+                </Link>
               ))}
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Event Details Modal */}
-      <AnimatePresence>
-        {modalEvent && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={modalEvent.title}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setModalEvent(null)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative grid w-full max-w-3xl overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] shadow-2xl md:grid-cols-[0.48fr_0.52fr]"
-            >
-              <button
-                type="button"
-                onClick={() => setModalEvent(null)}
-                aria-label="Close event details"
-                className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition hover:border-[var(--brand)] hover:text-[var(--brand)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-
-              <div className="relative aspect-[4/5] bg-[var(--bg-soft)]">
-                <Image
-                  src={modalEvent.image}
-                  alt={modalEvent.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 380px"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between p-6 sm:p-8">
-                <div>
-                  <div className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">
-                    <CalendarDays className="h-3.5 w-3.5" />
-                    <span>
-                      {modalEvent.month} {modalEvent.date} &middot; {activeYear}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-[26px] leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
-                    {modalEvent.title}
-                  </h3>
-                  <p className="mt-4 text-[15px] leading-[1.8] text-[var(--ink-muted)]">
-                    {modalEvent.description}
-                  </p>
-                </div>
-
-                <div className="mt-8 flex flex-wrap gap-3 border-t border-[var(--line)] pt-5">
-                  <a
-                    href={chapter.joinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:brightness-110"
-                  >
-                    <span>Join µLearn CHN</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setModalEvent(null)}
-                    className="rounded-full border border-[var(--line)] px-5 py-2.5 text-[13px] font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

@@ -171,36 +171,6 @@ button {
   }
 }
 
-/* Keep the mobile navbar surface synchronous with scrolling: no backdrop filter. */
-@media (max-width: 1023px) {
-  .site-navbar .navbar-shell { transition: none; }
-  .site-navbar .navbar-surface { transition: none; }
-  .site-navbar .navbar-surface .navbar-brand-gap { gap: 0; }
-  html.has-scrolled .site-navbar .navbar-shell { width: 100%; max-width: none; margin-top: 0; padding-top: 0; }
-  html.has-scrolled .site-navbar .navbar-surface {
-    gap: 0.5rem;
-    border-radius: 0;
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
-    padding: 0.5rem 0.75rem;
-    box-shadow: none;
-  }
-  html.has-scrolled .site-navbar .navbar-brand-gap img { height: 1.5rem; }
-}
-
-@media (min-width: 1024px) {
-  html.has-scrolled .site-navbar .navbar-shell { width: fit-content; max-width: calc(100vw - 2rem); margin-top: 0.75rem; }
-  html.has-scrolled .site-navbar .navbar-surface {
-    gap: 0.625rem;
-    border-radius: 9999px;
-    background: var(--nav-bg);
-    padding-inline: 1.25rem;
-    box-shadow: var(--shadow);
-  }
-  html.has-scrolled .site-navbar .navbar-brand-gap { gap: 0; }
-  html.has-scrolled .site-navbar .navbar-brand-gap img { height: 1.5rem; }
-}
-
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .mobile-hero-reveal {
     animation: mobile-hero-arrive 560ms cubic-bezier(0.22, 1, 0.36, 1) both;

@@ -351,6 +351,7 @@ export function ExeComSection() {
                     <div
                       key={dup}
                       aria-hidden={dup === 1}
+                      inert={dup === 1}
                       className="flex items-start gap-5 sm:gap-6"
                     >
                       {leads.map((member, idx) => (
@@ -381,6 +382,7 @@ export function ExeComSection() {
                   <div
                     key={dup}
                     aria-hidden={dup === 1}
+                    inert={dup === 1}
                     className="flex items-start gap-5 sm:gap-6"
                   >
                     {core.map((member, idx) => (
@@ -410,6 +412,7 @@ export function ExeComSection() {
                   <div
                     key={dup}
                     aria-hidden={dup === 1}
+                    inert={dup === 1}
                     className="flex items-start gap-5 sm:gap-6"
                   >
                     {igLeads.map((member, idx) => (

@@ -16,6 +16,18 @@ npm run dev
 ```
 Open http://localhost:3000.
 
+### Portal connection (events + RSVP)
+The homepage reads published events from the admin portal and shows a
+**Register / RSVP** button when an open form is linked to the event. Point the
+site at the portal with:
+
+```bash
+NEXT_PUBLIC_PORTAL_URL=http://localhost:3001
+```
+
+Local development falls back to `http://localhost:3001` when the variable is
+not set. In production, set it to the deployed portal origin.
+
 ### Backend (optional, for future dynamic data)
 ```bash
 cd backend

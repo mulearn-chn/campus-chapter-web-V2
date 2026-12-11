@@ -3,6 +3,9 @@ import { PageLoader } from "@/components/PageLoader";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://mulearn-chn-v2.vercel.app"
+  ),
   title: "µLearn CHN | College of Engineering Chengannur",
   description:
     "Official website of the µLearn CHN campus chapter at College of Engineering Chengannur. Join a peer-learning community for skills, projects, events, and growth.",

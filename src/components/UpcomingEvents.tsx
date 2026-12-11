@@ -131,17 +131,34 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
 function EventCard({ event, live = false }: { event: UpcomingEvent; live?: boolean }) {
   return (
     <div className="group rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] overflow-hidden flex flex-col hover:border-[var(--brand)] transition-colors">
-      {event.posterUrl && (
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-soft)]">
-          <Image
-            src={event.posterUrl}
-            alt={event.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      )}
+      {event.posterUrl &&
+        (event.rsvpUrl ? (
+          <a
+            href={event.rsvpUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open registration for ${event.title}`}
+            className="relative block aspect-[16/10] w-full overflow-hidden bg-[var(--bg-soft)]"
+          >
+            <Image
+              src={event.posterUrl}
+              alt={event.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </a>
+        ) : (
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-soft)]">
+            <Image
+              src={event.posterUrl}
+              alt={event.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        ))}
       <div className="p-6 flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-3">
           <span className="text-[11px] font-mono uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-[var(--brand-soft)] text-[var(--brand)]">

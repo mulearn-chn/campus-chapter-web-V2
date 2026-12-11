@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { eventArchive } from "@/lib/data";
+import { getEventSlug } from "@/lib/events";
 
 const INITIAL_VISIBLE = 8;
 
@@ -99,8 +101,9 @@ export function EventArchive() {
           className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {visibleItems.map((item) => (
-            <article
+            <Link
               key={`${activeYear}-${item.title}-${item.date}`}
+              href={`/events/${getEventSlug(activeYear, item)}`}
               className="group flex flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] shadow-[0_6px_24px_rgba(18,19,26,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(46,133,254,0.25)] hover:shadow-[0_18px_40px_rgba(18,19,26,0.08)]"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-soft)]">
@@ -130,7 +133,7 @@ export function EventArchive() {
                   {item.description}
                 </p>
               </div>
-            </article>
+            </Link>
           ))}
         </motion.div>
       </AnimatePresence>

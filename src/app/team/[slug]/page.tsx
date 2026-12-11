@@ -166,7 +166,7 @@ export default async function MemberProfilePage({
 
         {/* Hero */}
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16">
-          <div className="order-1">
+          <div className="order-2 lg:order-1">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-3.5 py-2 shadow-[0_4px_16px_rgba(18,19,26,0.04)]">
               <Sparkles className="h-3.5 w-3.5 text-[var(--brand)]" />
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--ink-muted)]">
@@ -193,12 +193,12 @@ export default async function MemberProfilePage({
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={primaryLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_10px_24px_rgba(46,133,254,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--brand)] px-6 py-3.5 text-[13px] font-semibold text-white shadow-[0_10px_24px_rgba(46,133,254,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
               >
                 <PrimaryIcon className="h-4 w-4" />
                 {primaryLabel}
@@ -206,7 +206,7 @@ export default async function MemberProfilePage({
               </a>
               <Link
                 href="/#team"
-                className="group inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-5 py-3.5 text-[13px] font-semibold text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:text-[var(--brand)]"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-5 py-3.5 text-[13px] font-semibold text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:text-[var(--brand)]"
               >
                 <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
                 All members
@@ -215,7 +215,7 @@ export default async function MemberProfilePage({
           </div>
 
           {/* Portrait card */}
-          <div className="order-2 mx-auto w-full max-w-[460px] lg:mx-0 lg:justify-self-end">
+          <div className="order-1 mx-auto w-full max-w-[340px] sm:max-w-[420px] lg:order-2 lg:mx-0 lg:max-w-[460px] lg:justify-self-end">
             <div className="relative pt-3">
               <span
                 className="absolute left-1/2 -top-[3px] z-10 h-5 w-3 -translate-x-1/2 rounded-b-sm border border-[var(--line-strong)] bg-[var(--bg-elev)] shadow-sm"

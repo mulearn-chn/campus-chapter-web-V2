@@ -13,10 +13,13 @@ import { Footer } from "@/components/Footer";
 import { chapter, highlights, type UpcomingEvent } from "@/lib/data";
 import { getMulearnData } from "@/lib/mulearn";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 async function getPortalUpcomingEvents(): Promise<UpcomingEvent[] | undefined> {
-  const portalUrl = process.env.NEXT_PUBLIC_PORTAL_URL?.replace(/\/+$/, "");
+  const configured =
+    process.env.NEXT_PUBLIC_PORTAL_URL ||
+    (process.env.NODE_ENV !== "production" ? "http://localhost:3001" : "");
+  const portalUrl = configured.replace(/\/+$/, "");
   if (!portalUrl) return undefined;
 
   try {
@@ -30,26 +33,53 @@ async function getPortalUpcomingEvents(): Promise<UpcomingEvent[] | undefined> {
         title: string;
         slug?: string;
         tag?: string;
+        event_sort_date?: string;
         event_date_label?: string;
         description?: string;
         poster_url?: string;
         status?: string;
+        registration_slug?: string | null;
+        registration_url?: string | null;
+        registration_open?: boolean;
       }>;
     };
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     const items = (json.events ?? [])
-      .filter((ev) => ev.status === "running" || ev.status === "coming-soon")
-      .map(
-        (ev): UpcomingEvent => ({
+      .filter((ev) => ev.status === "published")
+      .map((ev) => {
+        const start = ev.event_sort_date
+          ? new Date(`${ev.event_sort_date}T00:00:00`)
+          : null;
+        const dayDiff =
+          start && !Number.isNaN(start.getTime())
+            ? Math.round((start.getTime() - today.getTime()) / 86_400_000)
+            : Number.POSITIVE_INFINITY;
+
+        return { ev, dayDiff };
+      })
+      // Keep today's events plus anything still ahead.
+      .filter(({ dayDiff }) => dayDiff >= 0)
+      .map(({ ev, dayDiff }): UpcomingEvent => {
+        const formSlug =
+          ev.registration_open && ev.registration_slug
+            ? ev.registration_slug
+            : null;
+        return {
           id: ev.id,
           title: ev.title,
           dateLabel: ev.event_date_label || "TBA",
           tag: ev.tag || "Event",
           description: ev.description || "",
           posterUrl: ev.poster_url || undefined,
-          rsvpUrl: ev.slug ? `${portalUrl}/rsvp/${ev.slug}` : undefined,
-          status: ev.status === "running" ? "running" : "coming-soon",
-        })
-      );
+          rsvpUrl: formSlug
+            ? `${portalUrl}/f/${encodeURIComponent(formSlug)}`
+            : undefined,
+          status: dayDiff <= 0 ? "running" : "coming-soon",
+        };
+      });
     return items.length > 0 ? items : undefined;
   } catch {
     return undefined;
