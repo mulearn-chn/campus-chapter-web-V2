@@ -8,7 +8,7 @@ export function Achievements() {
       id="achievements"
       className="mobile-section relative border-t-2 border-[var(--ink)] bg-[var(--bg-elev)]"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         <div className="mb-12 grid items-start gap-8 sm:mb-14 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
           <div>
             <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--coral)] px-3.5 py-1 text-white shadow-[2px_2px_0_var(--ink)]">
@@ -44,7 +44,7 @@ export function Achievements() {
                       sizes="(max-width: 1024px) 100vw, 400px"
                     />
                   </div>
-                  <div className="absolute -right-3 -top-3 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-3.5 py-1.5 font-word text-xs text-[#0B2463] shadow-[3px_3px_0_#0B2463] rotate-6">
+                  <div className="absolute right-2 top-2 sm:-right-3 sm:-top-3 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-3 py-1 sm:px-3.5 sm:py-1.5 font-word text-[11px] sm:text-xs text-[#0B2463] shadow-[3px_3px_0_#0B2463] rotate-6">
                     {item.year} WIN
                   </div>
                 </div>

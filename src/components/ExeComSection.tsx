@@ -27,7 +27,15 @@ const IG_BADGES: Record<string, string> = {
   "Entrepreneurship IG Lead": "Startup",
 };
 
-function WireHeader({ title, count }: { title: string; count: number }) {
+function WireHeader({
+  title,
+  count,
+  scrollable = false,
+}: {
+  title: string;
+  count: number;
+  scrollable?: boolean;
+}) {
   return (
     <div>
       <div className="mb-3 flex items-baseline gap-2.5">
@@ -37,6 +45,11 @@ function WireHeader({ title, count }: { title: string; count: number }) {
         <span className="font-word text-[13px] tabular-nums text-[var(--coral)]">
           {pad2(count)}
         </span>
+        {scrollable && (
+          <span className="ml-auto font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] md:hidden">
+            Swipe &rarr;
+          </span>
+        )}
       </div>
 
       <div className="relative flex h-2 items-center" aria-hidden="true">
@@ -285,7 +298,7 @@ export function ExeComSection() {
       id="team"
       className="mobile-section lido-tile-bg relative border-t-2 border-[var(--ink)] bg-[var(--bg-soft)]"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
@@ -346,7 +359,7 @@ export function ExeComSection() {
             </div>
 
             <div className="border-t-2 border-[var(--line)] pt-10">
-              <WireHeader title="Core team leads" count={leads.length} />
+              <WireHeader title="Core team leads" count={leads.length} scrollable />
               <div className="execom-marquee-group -mt-[3px] overflow-x-auto pb-3 pt-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <div
                   className="execom-marquee-track-reverse gap-5 sm:gap-6"
@@ -358,7 +371,11 @@ export function ExeComSection() {
                     <div
                       key={dup}
                       aria-hidden={dup === 1}
-                      className="flex items-start gap-5 sm:gap-6"
+                      className={
+                        dup === 1
+                          ? "hidden items-start gap-5 sm:gap-6 md:flex"
+                          : "flex items-start gap-5 sm:gap-6"
+                      }
                     >
                       {leads.map((member, idx) => (
                         <LeadCard
@@ -376,7 +393,7 @@ export function ExeComSection() {
           </div>
 
           <div>
-            <WireHeader title="Core team" count={core.length} />
+            <WireHeader title="Core team" count={core.length} scrollable />
             <div className="execom-marquee-group -mt-[3px] overflow-x-auto pb-3 pt-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <div
                 className="execom-marquee-track gap-5 sm:gap-6"
@@ -388,7 +405,11 @@ export function ExeComSection() {
                   <div
                     key={dup}
                     aria-hidden={dup === 1}
-                    className="flex items-start gap-5 sm:gap-6"
+                    className={
+                      dup === 1
+                        ? "hidden items-start gap-5 sm:gap-6 md:flex"
+                        : "flex items-start gap-5 sm:gap-6"
+                    }
                   >
                     {core.map((member, idx) => (
                       <CoreHangingCard
@@ -405,7 +426,7 @@ export function ExeComSection() {
           </div>
 
           <div>
-            <WireHeader title="Interest group leads" count={igLeads.length} />
+            <WireHeader title="Interest group leads" count={igLeads.length} scrollable />
             <div className="execom-marquee-group -mt-[3px] overflow-x-auto pb-3 pt-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <div
                 className="execom-marquee-track-reverse gap-5 sm:gap-6"
@@ -417,7 +438,11 @@ export function ExeComSection() {
                   <div
                     key={dup}
                     aria-hidden={dup === 1}
-                    className="flex items-start gap-5 sm:gap-6"
+                    className={
+                      dup === 1
+                        ? "hidden items-start gap-5 sm:gap-6 md:flex"
+                        : "flex items-start gap-5 sm:gap-6"
+                    }
                   >
                     {igLeads.map((member, idx) => (
                       <IgLeadCard

@@ -250,32 +250,59 @@ const CSS = String.raw`
 .hd-plouf .scroll i { position: relative; width: 2px; height: 22px; background: rgba(247,241,227,.3); border-radius: 2px; overflow: hidden; }
 .hd-plouf .scroll i::after { content: ""; position: absolute; left: -2px; top: -8px; width: 6px; height: 8px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--sun); animation: hd-plouf-drip 1.8s cubic-bezier(.5,0,.75,0) infinite; }
 @keyframes hd-plouf-drip { 0% { transform: translateY(0); } 80%, 100% { transform: translateY(32px); } }
-.hd-plouf .band { position: relative; height: 70vh; min-height: 420px; background: var(--navy); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.hd-plouf .band { position: relative; padding: clamp(34px, 5vw, 62px) 0; background: var(--navy); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
 .hd-plouf .ribbon { position: relative; width: 130%; margin-left: -15%; overflow: hidden; white-space: nowrap; }
 .hd-plouf .ribbon-track { display: inline-flex; align-items: center; gap: clamp(20px, 2.6vw, 44px); padding-right: clamp(20px, 2.6vw, 44px); will-change: transform; }
-.hd-plouf .ribbon-a { background: var(--sun); color: var(--navy); transform: rotate(-4deg); padding: clamp(14px, 1.6vw, 26px) 0; }
-.hd-plouf .ribbon-a span { font: 400 clamp(54px, 7vw, 120px)/1 var(--f-word); text-transform: uppercase; }
-.hd-plouf .ribbon-a i { font-style: normal; color: var(--coral); font: 400 clamp(40px, 5vw, 80px)/1 var(--f-word); }
-.hd-plouf .ribbon-b { background: var(--cream); color: var(--coral); transform: rotate(2.5deg); margin-top: -12px; padding: clamp(10px, 1.1vw, 18px) 0; }
-.hd-plouf .ribbon-b span { font: 900 clamp(34px, 4vw, 66px)/1 var(--f-cond); text-transform: uppercase; }
-.hd-plouf .ribbon-b i { font-style: normal; color: var(--pool); font-size: clamp(18px, 2vw, 30px); }
-.hd-plouf .after { height: 60vh; background: var(--cream); color: var(--navy); display: grid; place-items: center; }
-.hd-plouf .after p { font: 900 clamp(28px, 3vw, 54px)/1 var(--f-cond); text-transform: uppercase; margin: 0; text-align: center; padding: 0 var(--gutter); }
+.hd-plouf .ribbon-a { background: var(--sun); color: var(--navy); transform: rotate(-4deg); padding: clamp(12px, 1.4vw, 22px) 0; }
+.hd-plouf .ribbon-a span { font: 400 clamp(40px, 6.4vw, 108px)/1 var(--f-word); text-transform: uppercase; }
+.hd-plouf .ribbon-a i { font-style: normal; color: var(--coral); font: 400 clamp(28px, 4.4vw, 72px)/1 var(--f-word); }
+.hd-plouf .ribbon-b { background: var(--cream); color: var(--coral); transform: rotate(2.5deg); margin-top: -10px; padding: clamp(9px, 1vw, 16px) 0; }
+.hd-plouf .ribbon-b span { font: 900 clamp(26px, 3.6vw, 58px)/1 var(--f-cond); text-transform: uppercase; }
+.hd-plouf .ribbon-b i { font-style: normal; color: var(--pool); font-size: clamp(14px, 1.8vw, 28px); }
+.hd-plouf .after { background: var(--bg, var(--cream)); color: var(--ink, var(--navy)); padding: clamp(34px, 5vw, 60px) var(--gutter); border-top: 2px solid var(--ink, var(--navy)); }
+.hd-plouf .stats-wrap { max-width: 1400px; margin: 0 auto; }
+.hd-plouf .stats-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: clamp(18px, 2.4vw, 28px); }
+.hd-plouf .stats-sub { font: 900 clamp(18px, 2.1vw, 28px)/1.05 var(--f-cond); text-transform: uppercase; letter-spacing: .02em; margin: 0; color: var(--ink, var(--navy)); }
+.hd-plouf .stats-live { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--navy); background: var(--mint); color: var(--navy); font: 700 10.5px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; box-shadow: 2px 2px 0 var(--navy); }
+.hd-plouf .stats-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--navy); animation: hd-plouf-pulse 1.8s infinite; }
+.hd-plouf .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.hd-plouf .stat-card { border-radius: 20px; border: 2px solid var(--ink, var(--navy)); padding: clamp(16px, 2vw, 24px); box-shadow: 4px 4px 0 var(--ink, var(--navy)); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.hd-plouf .stat-card--sun { background: var(--sun); color: var(--navy); border-color: var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+.hd-plouf .stat-card--pool { background: var(--pool); color: var(--cream); border-color: var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+.hd-plouf .stat-card--coral { background: var(--coral); color: #ffffff; border-color: var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+.hd-plouf .stat-card--elev { background: var(--bg-elev, #FFFDF7); color: var(--ink, var(--navy)); }
+.hd-plouf .stat-k { font: 700 clamp(9.5px, .8vw, 11px)/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .14em; opacity: .82; margin: 0; }
+.hd-plouf .stat-v { font: 400 clamp(28px, 3.2vw, 44px)/.98 var(--f-word); font-variant-numeric: tabular-nums; margin: 10px 0 4px; word-break: break-word; }
+.hd-plouf .stat-d { font: 600 clamp(11px, .9vw, 12.5px)/1.35 var(--f-ui); opacity: .82; margin: 0; }
 @media (max-width: 900px) {
-.hd-plouf .stamp { top: auto; bottom: 30%; left: auto; right: var(--gutter); }
+.hd-plouf .stamp { top: auto; bottom: 26%; left: auto; right: var(--gutter); }
 .hd-plouf .scroll { display: none; }
+.hd-plouf .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-.hd-plouf .status { padding: 9px 12px; font-size: 11px; }
+.hd-plouf { --topbar-h: 68px; --gutter: 14px; }
+.hd-plouf .hero { min-height: 540px; }
+.hd-plouf .topbar { grid-template-columns: 1fr auto 1fr; gap: 6px; padding: 0 12px; }
+.hd-plouf .status { padding: 8px 10px; font-size: 10.5px; gap: 6px; white-space: nowrap; }
+.hd-plouf .status-dot { width: 7px; height: 7px; }
 .hd-plouf .status .s-long { display: none; }
 .hd-plouf .status .s-short { display: inline; }
-.hd-plouf .pass { padding: 11px 14px; font-size: 12px; }
-.hd-plouf .rope { gap: 8px; font-size: 11px; top: calc(var(--topbar-h) + 2px); }
-.hd-plouf .rope > span { padding: 6px 8px 5px; }
+.hd-plouf .badge { width: clamp(72px, 21vw, 94px); }
+.hd-plouf .pass { padding: 8px 11px; font-size: 11px; gap: 5px; white-space: nowrap; }
+.hd-plouf .pass .pass-brand { display: none; }
+.hd-plouf .rope { gap: 8px; font-size: 10.5px; top: calc(var(--topbar-h) + 4px); }
+.hd-plouf .rope > span { padding: 6px 9px 5px; white-space: nowrap; }
 .hd-plouf .rope > span:last-child { display: none; }
-.hd-plouf .stamp { width: 76px; top: 45%; bottom: auto; left: 16px; right: auto; }
-.hd-plouf .foot { justify-content: center; }
+.hd-plouf .stamp { width: 72px; top: auto; bottom: 132px; left: 14px; right: auto; }
+.hd-plouf .foot { justify-content: center; bottom: 24px; }
 .hd-plouf .tag { text-align: center; }
+.hd-plouf .band { padding: 28px 0; }
+.hd-plouf .stat-card { border-radius: 16px; padding: 14px; box-shadow: 3px 3px 0 var(--navy); }
+}
+@media (max-width: 390px) {
+.hd-plouf .status { font-size: 9.5px; padding: 7px 8px; }
+.hd-plouf .status b { display: none; }
+.hd-plouf .rope > span:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
 .hd-plouf .stamp-ring, .hd-plouf .status-dot, .hd-plouf .scroll i::after { animation: none; }
@@ -306,7 +333,7 @@ function buildMarkup(stats: PoolStats = chapter.stats) {
       <text x="151" y="44" text-anchor="end" fill="#F7F1E3" font-family="var(--f-ui), sans-serif" font-size="13" font-weight="700" letter-spacing="0.16em">CHN</text>
     </svg>
   </a>
-  <a href="${chapter.joinUrl}" target="_blank" rel="noopener noreferrer" class="pass" data-cursor="join">Join <span style="text-transform:none">µ</span>Learn <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+  <a href="${chapter.joinUrl}" target="_blank" rel="noopener noreferrer" class="pass" data-cursor="join">Join <span class="pass-brand" style="text-transform:none">µLearn</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
 </header>
 <div id="ploufRoot">
   <section class="hero" id="top" aria-label="µLearn CHN at College of Engineering Chengannur">
@@ -357,7 +384,36 @@ function buildMarkup(stats: PoolStats = chapter.stats) {
       <span>Artificial Intelligence</span><i>●</i><span>UI / UX</span><i>●</i><span>Cybersecurity</span><i>●</i><span>Web Dev</span><i>●</i><span>Startups</span><i>●</i>
     </div></div>
   </section>
-  <section class="after"><p>College of Engineering Chengannur · Powered by GTech <span style="text-transform:none">µ</span>Learn.</p></section>
+  <section class="after" id="stats" aria-label="µLearn CHN live chapter statistics">
+    <div class="stats-wrap">
+      <div class="stats-head">
+        <p class="stats-sub">College of Engineering Chengannur · Powered by GTech <span style="text-transform:none">µ</span>Learn</p>
+        <span class="stats-live"><i class="stats-live-dot"></i>Live Chapter Stats</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-card--sun">
+          <p class="stat-k">Learners Enrolled</p>
+          <p class="stat-v">${stats.students}+</p>
+          <p class="stat-d">CEC builders on the µLearn grid</p>
+        </div>
+        <div class="stat-card stat-card--pool">
+          <p class="stat-k">Total Karma Earned</p>
+          <p class="stat-v">${stats.karma}+</p>
+          <p class="stat-d">Proof-of-work points logged live</p>
+        </div>
+        <div class="stat-card stat-card--coral">
+          <p class="stat-k">State Campus Rank</p>
+          <p class="stat-v">#${stats.rank}</p>
+          <p class="stat-d">Monthly µLearn campus leaderboard</p>
+        </div>
+        <div class="stat-card stat-card--elev">
+          <p class="stat-k">Interest Groups</p>
+          <p class="stat-v">${stats.interestGroups}</p>
+          <p class="stat-d">AI · UI/UX · Cyber · Web · Startups</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 `
 }
@@ -1081,8 +1137,8 @@ function runHero(rootEl, onReplay) {
           const W = hero.clientWidth, H = hero.clientHeight;
           const portrait = W / H < 0.85;
           const rope = $('#rope'), foot = $('#foot');
-          const top = rope.offsetTop + rope.offsetHeight + (portrait ? 70 : 18);
-          const bottom = portrait ? H * 0.5 : Math.min(H * 0.86, foot.offsetTop - 14);
+          const top = rope.offsetTop + rope.offsetHeight + (portrait ? 28 : 18);
+          const bottom = portrait ? Math.min(H * 0.68, foot.offsetTop - 28) : Math.min(H * 0.86, foot.offsetTop - 14);
           const k = Math.min((W * (portrait ? 0.9 : 0.86)) / w, Math.min(H * 0.56, bottom - top) / h);
           word.style.fontSize = `${(100 * k).toFixed(1)}px`;
           // centre the word+droplet box in the free band; the droplet shifts the word down by half its 20px allowance

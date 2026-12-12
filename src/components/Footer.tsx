@@ -87,7 +87,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t-2 border-[var(--ink)] bg-[var(--bg)] text-[var(--ink)]">
       {/* Top chapter crest strip */}
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8">
           {/* Left: Multi-element Campus Identity Composition */}
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -131,7 +131,7 @@ export function Footer() {
 
           {/* Right: Clean geometric CEC campus emblem */}
           <div className="flex items-center justify-center md:justify-end gap-3.5">
-            <div className="text-right">
+            <div className="text-center md:text-right">
               <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-[var(--coral)]">
                 Est. 1993
               </p>
@@ -230,7 +230,7 @@ export function Footer() {
           </span>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-12">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
             {/* Brand column */}
             <div className="md:col-span-5 lg:col-span-4 space-y-6">

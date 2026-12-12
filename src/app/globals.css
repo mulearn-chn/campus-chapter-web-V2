@@ -51,6 +51,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -176,16 +177,7 @@ button {
 }
 
 @media (max-width: 767px) {
-  body {
-    min-width: 320px;
-  }
-
-  .mobile-section { scroll-margin-top: 5.5rem; }
-
-  .mobile-section:not(#home) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 860px;
-  }
+  .mobile-section { scroll-margin-top: 5rem; }
 
   .execom-marquee-group,
   .footer-marquee-group {

@@ -125,9 +125,9 @@ export function InterestGroups() {
   return (
     <section
       id="interest-groups"
-      className="lido-tile-bg relative border-t-2 border-[var(--ink)] bg-[var(--bg)]"
+      className="mobile-section lido-tile-bg relative border-t-2 border-[var(--ink)] bg-[var(--bg)]"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header */}
         <div className="mb-12 grid items-start gap-8 sm:mb-14 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
           <div>
@@ -215,7 +215,7 @@ export function InterestGroups() {
                           aria-selected={isActive}
                           aria-controls={`ig-panel-${group.code}`}
                           onClick={() => handleSelectTrack(group.code, index)}
-                          className="relative flex min-w-[218px] shrink-0 items-center gap-3.5 rounded-2xl px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] lg:min-w-0"
+                          className="relative flex min-w-[186px] shrink-0 items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] lg:min-w-0 lg:gap-3.5"
                         >
                           {isActive && (
                             <motion.span
@@ -420,7 +420,7 @@ export function InterestGroups() {
             href={chapter.discordUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-5 py-3 text-[12.5px] font-bold text-[#0B2463] shadow-[3px_3px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
+            className="group inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-5 py-3 text-[12.5px] font-bold text-[#0B2463] shadow-[3px_3px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
           >
             Ask CHN about interest groups
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

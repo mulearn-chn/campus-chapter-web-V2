@@ -14,7 +14,7 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
   return (
     <section
       id="upcoming"
-      className="mobile-section lido-tile-bg py-16 md:py-24 px-5 md:px-10 border-t-2 border-[var(--ink)] bg-[var(--bg)]"
+      className="mobile-section lido-tile-bg py-14 md:py-24 px-4 sm:px-6 md:px-10 border-t-2 border-[var(--ink)] bg-[var(--bg)]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Top split header */}
@@ -80,7 +80,7 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
 
         {/* Coming Soon */}
         <div>
-          <div className="flex items-center justify-between gap-4 mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div className="flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.18em] uppercase text-[var(--brand)]">
               <Calendar className="w-4 h-4" />
               <span>Coming Soon</span>

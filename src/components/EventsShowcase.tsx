@@ -84,7 +84,7 @@ export function EventsShowcase() {
       id="events"
       className="mobile-section relative border-t-2 border-[var(--ink)] bg-[var(--bg-soft)]"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header + Academic Year Tabs */}
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -148,7 +148,7 @@ export function EventsShowcase() {
             }}
             tabIndex={0}
             aria-label="Events showcase carousel"
-            className="relative overflow-hidden rounded-[2rem] border-2 border-[var(--ink)] bg-[#0B2463] p-5 text-[#F7F1E3] shadow-[8px_8px_0_var(--ink)] outline-none sm:p-8 lg:p-10"
+            className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] border-2 border-[var(--ink)] bg-[#0B2463] p-5 text-[#F7F1E3] shadow-[5px_5px_0_var(--ink)] sm:shadow-[8px_8px_0_var(--ink)] outline-none sm:p-8 lg:p-10"
           >
             <div
               className="pointer-events-none absolute inset-0 opacity-20"
@@ -195,7 +195,7 @@ export function EventsShowcase() {
 
               {/* Right Coverflow Poster Stack + Controls */}
               <div className="flex flex-col">
-                <div className="relative flex h-[270px] items-center justify-center overflow-hidden sm:h-[380px]">
+                <div className="relative flex h-[285px] items-center justify-center overflow-hidden sm:h-[380px]">
                   {items.map((item, idx) => {
                     if (isMobile && idx !== activeIndex) return null;
                     const diff = getCircularOffset(idx, activeIndex, items.length);
@@ -235,7 +235,7 @@ export function EventsShowcase() {
                           damping: 32,
                         }}
                         style={{ zIndex }}
-                        className={`group absolute aspect-[4/5] h-[240px] overflow-hidden rounded-2xl border-2 bg-[#0F3C93] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:h-[340px] ${
+                        className={`group absolute aspect-[4/5] h-[255px] overflow-hidden rounded-2xl border-2 bg-[#0F3C93] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:h-[340px] ${
                           isCenter
                             ? "border-[var(--sun)] cursor-zoom-in"
                             : "hidden border-white/25 cursor-pointer md:block"
@@ -310,7 +310,7 @@ export function EventsShowcase() {
         {/* Bottom archive toggle & Instagram link */}
         <div
           id="event-archive"
-          className="mt-7 flex flex-wrap items-center justify-between gap-4"
+          className="mt-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center"
         >
           <button
             type="button"

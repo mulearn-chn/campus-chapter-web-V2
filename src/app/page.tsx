@@ -96,7 +96,7 @@ function SectionHeading({
   description: string;
 }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16 items-start mb-12 sm:mb-14">
+    <div className="grid gap-6 sm:gap-8 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16 items-start mb-10 sm:mb-14">
       <div>
         <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
           <span className="h-2 w-2 rounded-full bg-[var(--coral)]" aria-hidden="true" />
@@ -132,7 +132,7 @@ export default async function Home() {
 
       {/* About */}
       <section id="about" className="mobile-section lido-tile-bg relative border-t-2 border-[var(--ink)] bg-[var(--bg)]">
-        <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
+        <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-28">
           <SectionHeading
             label="Lane 01 · About"
             title="A deck where curiosity becomes capability."
@@ -185,7 +185,7 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="divide-y-2 divide-[var(--line)] rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] shadow-[4px_4px_0_var(--ink)] sm:hidden">
+          <div className="divide-y-2 divide-[var(--line)] rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] shadow-[4px_4px_0_var(--ink)] md:hidden">
             {[
               { title: "Peer learning", text: highlights[0].text },
               { title: "Real projects", text: highlights[1].text },
@@ -235,8 +235,8 @@ export default async function Home() {
 
       {/* Connect */}
       <section id="connect" className="mobile-section relative border-t-2 border-[var(--ink)] bg-[var(--bg)]">
-        <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-8 py-20 sm:py-24">
-          <div className="relative overflow-hidden rounded-[2rem] border-2 border-[var(--ink)] bg-[#1B5FD0] p-8 text-[#F7F1E3] shadow-[8px_8px_0_var(--ink)] sm:p-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:p-12">
+        <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+          <div className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] border-2 border-[var(--ink)] bg-[#1B5FD0] p-6 text-[#F7F1E3] shadow-[5px_5px_0_var(--ink)] sm:p-10 sm:shadow-[8px_8px_0_var(--ink)] lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:p-12">
             <div
               className="pointer-events-none absolute inset-0 opacity-20"
               style={{
@@ -280,7 +280,7 @@ export default async function Home() {
               </div>
             </div>
 
-            <div className="relative mt-8 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-1 min-w-[270px]">
+            <div className="relative mt-8 grid w-full gap-3 sm:grid-cols-2 lg:mt-0 lg:w-auto lg:min-w-[270px] lg:grid-cols-1">
               <a href={chapter.instagramUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-[#0B2463] bg-[#F7F1E3] px-5 py-3.5 text-[#0B2463] shadow-[3px_3px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)]">
                 <span className="flex items-center gap-3 text-[14px] font-bold"><Instagram className="h-4 w-4 text-[var(--coral)]" /> Instagram</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -172,7 +172,7 @@ function ProfileStrip({
         </div>
 
         <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-          <div className="inline-flex items-center rounded-full border-2 border-[var(--ink)] bg-[var(--bg-soft)] p-1">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-soft)] p-1 sm:rounded-full">
             {(
               [
                 { id: "all", label: "All" },
@@ -186,7 +186,7 @@ function ProfileStrip({
                   key={tab.id}
                   type="button"
                   onClick={() => onFilterChange(tab.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all duration-200 ${
+                  className={`rounded-full px-3 py-1.5 text-[10.5px] font-bold transition-all duration-200 sm:px-3.5 sm:text-[11px] ${
                     active
                       ? "bg-[var(--sun)] text-[#0B2463] shadow-[2px_2px_0_#0B2463]"
                       : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -427,7 +427,7 @@ export function GallerySection() {
       id="gallery"
       className="mobile-section relative border-t-2 border-[var(--ink)] bg-[var(--bg-elev)]"
     >
-      <div className="relative mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="relative mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header */}
         <div className="mb-10 grid items-start gap-6 sm:mb-12 lg:grid-cols-[0.46fr_0.54fr] lg:gap-16">
           <div>
@@ -465,7 +465,7 @@ export function GallerySection() {
         <ProfileStrip filter={filter} onFilterChange={handleFilterChange} />
 
         {/* Bento grid */}
-        <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {featured && (
             <PostCard
               post={featured}

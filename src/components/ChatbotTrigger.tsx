@@ -27,7 +27,7 @@ export function ChatbotTrigger() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 w-72 rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-4 shadow-[5px_5px_0_var(--ink)]"
+            className="mb-3 w-72 max-w-[calc(100vw-2.5rem)] rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-4 shadow-[5px_5px_0_var(--ink)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
