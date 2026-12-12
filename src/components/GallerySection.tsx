@@ -33,13 +33,11 @@ function PostCard({
   post,
   index,
   featured = false,
-  reduceMotion = false,
   onOpen,
 }: {
   post: InstagramPost;
   index: number;
   featured?: boolean;
-  reduceMotion?: boolean;
   onOpen: () => void;
 }) {
   const { Icon, label } = KIND_META[post.kind];
@@ -48,16 +46,16 @@ function PostCard({
     <motion.button
       type="button"
       onClick={onOpen}
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={reduceMotion ? undefined : { once: true, amount: 0.2 }}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{
         duration: 0.45,
         delay: Math.min(index * 0.05, 0.3),
         ease: [0.22, 1, 0.36, 1],
       }}
       aria-label={`Open gallery ${label.toLowerCase()}: ${post.caption}`}
-      className={`group relative isolate block h-full w-full overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[var(--bg-soft)] text-left shadow-[var(--shadow)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[var(--line-strong)] hover:shadow-[0_22px_48px_rgba(46,133,254,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
+      className={`group relative isolate block h-full w-full overflow-hidden rounded-[1.5rem] border-2 border-[var(--ink)] bg-[var(--bg-elev)] text-left shadow-[5px_5px_0_var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
         featured
           ? "col-span-2 aspect-[4/3] lg:col-span-2 lg:row-span-2 lg:aspect-auto lg:h-full"
           : "aspect-square"
@@ -76,57 +74,57 @@ function PostCard({
       />
 
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/10"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B2463]/90 via-[#0B2463]/20 to-black/10"
         aria-hidden="true"
       />
 
       {/* Top row */}
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3 sm:p-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B2463] bg-[var(--sun)] px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#0B2463]">
           <Icon className="h-3 w-3" />
           {label}
         </span>
-        <span className="font-display text-[10px] font-semibold tabular-nums tracking-[0.1em] text-white/70">
+        <span className="font-word text-[11px] tabular-nums tracking-[0.06em] text-[var(--sun)]">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
       {/* Bottom content */}
       <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
-        <p className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#9cc7ff]">
+        <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-[var(--mint)]">
           {post.tag}
         </p>
 
         {featured ? (
-          <p className="mt-2 max-w-[46ch] text-[13px] leading-[1.65] text-white/90 sm:text-[14.5px]">
+          <p className="mt-2 max-w-[46ch] text-[13px] leading-[1.65] text-[#F7F1E3]/95 sm:text-[14.5px]">
             {post.caption}
           </p>
         ) : (
-          <p className="mt-1.5 hidden text-[12px] leading-[1.55] text-white/85 line-clamp-2 group-hover:block">
+          <p className="mt-1.5 hidden text-[12px] leading-[1.55] text-[#F7F1E3]/90 line-clamp-2 group-hover:block">
             {post.caption}
           </p>
         )}
 
-        <div className="mt-2.5 flex items-center gap-3.5 text-[11px] font-medium text-white/75">
+        <div className="mt-2.5 flex items-center gap-3.5 font-mono text-[11px] font-medium text-[#F7F1E3]/80">
           {post.likes ? (
             <>
               <span className="inline-flex items-center gap-1.5">
-                <Heart className="h-3.5 w-3.5" />
+                <Heart className="h-3.5 w-3.5 text-[var(--coral)]" />
                 {post.likes}
               </span>
               {post.comments && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <MessageCircle className="h-3.5 w-3.5 text-[var(--sun)]" />
                   {post.comments}
                 </span>
               )}
             </>
           ) : (
-            <span className="text-[10px] uppercase tracking-[0.14em] text-white/65">
+            <span className="text-[10px] uppercase tracking-[0.14em] text-[#F7F1E3]/75">
               {post.date}
             </span>
           )}
-          <span className="ml-auto hidden items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:inline-flex">
+          <span className="ml-auto hidden items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--sun)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:inline-flex">
             View
             <ArrowUpRight className="h-3 w-3" />
           </span>
@@ -144,41 +142,37 @@ function ProfileStrip({
   onFilterChange: (next: FilterTab) => void;
 }) {
   return (
-    <div className="relative mb-4 overflow-hidden rounded-[1.75rem] border border-[var(--line)] bg-[var(--bg-elev)] p-4 shadow-[var(--shadow)] sm:p-5">
-      <div
-        className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(46,133,254,0.16),transparent_70%)] blur-2xl"
-        aria-hidden="true"
-      />
+    <div className="relative mb-6 overflow-hidden rounded-[1.75rem] border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-4 shadow-[5px_5px_0_var(--ink)] sm:p-5">
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         <div className="flex items-center gap-4">
-          <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--brand)] text-white shadow-[0_10px_24px_rgba(46,133,254,0.26)] sm:h-16 sm:w-16">
-            <span className="font-display text-[26px] font-semibold leading-none sm:text-[30px]">
+          <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-[#0B2463] bg-[#1B5FD0] text-[#F7F1E3] shadow-[3px_3px_0_#0B2463] sm:h-16 sm:w-16">
+            <span className="font-word text-[26px] leading-none sm:text-[30px]">
               µ
             </span>
-            <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full border-2 border-[var(--bg-elev)] bg-[var(--ink)] text-[var(--bg)]">
+            <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463]">
               <Instagram className="h-2.5 w-2.5" />
             </span>
           </span>
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+              <p className="text-[15px] font-bold tracking-[-0.01em] text-[var(--ink)]">
                 mulearn.chn
               </p>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--brand)]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B2463] bg-[var(--mint)] px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#0B2463]">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0B2463]" />
                 Active
               </span>
             </div>
             <p className="mt-1 max-w-[440px] text-[12.5px] leading-[1.6] text-[var(--ink-muted)]">
               Campus snapshots, hackathon drops, learning circles and highlights from{" "}
-              <span className="normal-case">µ</span>Learn CHN — all in one gallery.
+              <span className="normal-case">µ</span>Learn CHN — all in one deck.
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-          <div className="inline-flex items-center rounded-full border border-[var(--line)] bg-[var(--bg-soft)] p-1">
+          <div className="inline-flex items-center rounded-full border-2 border-[var(--ink)] bg-[var(--bg-soft)] p-1">
             {(
               [
                 { id: "all", label: "All" },
@@ -192,9 +186,9 @@ function ProfileStrip({
                   key={tab.id}
                   type="button"
                   onClick={() => onFilterChange(tab.id)}
-                  className={`min-h-11 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all duration-200 sm:min-h-0 ${
+                  className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all duration-200 ${
                     active
-                      ? "bg-[var(--brand)] text-white shadow-sm"
+                      ? "bg-[var(--sun)] text-[#0B2463] shadow-[2px_2px_0_#0B2463]"
                       : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
@@ -208,7 +202,7 @@ function ProfileStrip({
             href={chapter.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-5 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_8px_22px_rgba(46,133,254,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+            className="group inline-flex items-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--coral)] px-5 py-2.5 text-[12.5px] font-bold text-white shadow-[3px_3px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
           >
             <Instagram className="h-4 w-4" />
             Follow
@@ -260,13 +254,13 @@ function Lightbox({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-[130] flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`Gallery ${label.toLowerCase()} by mulearn.chn`}
     >
       <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-md"
+        className="absolute inset-0 bg-[#0B2463]/80 backdrop-blur-md"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -276,9 +270,9 @@ function Lightbox({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="relative grid max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-[1.75rem] border border-white/10 bg-[var(--bg-elev)] shadow-[0_40px_120px_rgba(0,0,0,0.45)] md:grid-cols-[1.12fr_0.88fr]"
+        className="relative grid max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-[1.75rem] border-2 border-[#0B2463] bg-[var(--bg-elev)] shadow-[10px_10px_0_#0B2463] md:grid-cols-[1.12fr_0.88fr]"
       >
-        <div className="relative aspect-square max-h-[42vh] w-full bg-black md:max-h-none md:aspect-auto">
+        <div className="relative aspect-square max-h-[42vh] w-full bg-[#071538] md:max-h-none md:aspect-auto">
           <Image
             src={post.image}
             alt={post.tag}
@@ -287,7 +281,7 @@ function Lightbox({
             sizes="(max-width: 768px) 100vw, 55vw"
             priority
           />
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-[#0B2463] bg-[var(--sun)] px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#0B2463]">
             <Icon className="h-3 w-3" />
             {label}
           </span>
@@ -296,16 +290,16 @@ function Lightbox({
         <div className="flex max-h-[50vh] flex-col overflow-y-auto p-5 sm:p-6 md:max-h-[92vh]">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--brand)] text-white">
-                <span className="font-display text-[18px] font-semibold leading-none">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-[#0B2463] bg-[#1B5FD0] text-[#F7F1E3]">
+                <span className="font-word text-[18px] leading-none">
                   µ
                 </span>
               </span>
               <div>
-                <p className="text-[13px] font-semibold text-[var(--ink)]">
+                <p className="text-[13px] font-bold text-[var(--ink)]">
                   mulearn.chn
                 </p>
-                <p className="text-[10.5px] text-[var(--ink-muted)]">
+                <p className="font-mono text-[10.5px] text-[var(--ink-muted)]">
                   {post.date} &middot; Chengannur, Kerala
                 </p>
               </div>
@@ -314,13 +308,13 @@ function Lightbox({
               type="button"
               onClick={onClose}
               aria-label="Close post"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--ink-muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <p className="mt-5 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">
+          <p className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--coral)]">
             {post.tag}
           </p>
           <p className="mt-2 text-[13.5px] leading-[1.8] text-[var(--ink-muted)]">
@@ -333,10 +327,10 @@ function Lightbox({
               onClick={() => setLiked((value) => !value)}
               aria-pressed={liked}
               aria-label={liked ? "Unlike photo" : "Like photo"}
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11.5px] font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+              className={`inline-flex items-center gap-2 rounded-full border-2 border-[#0B2463] px-4 py-2 text-[11.5px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
                 liked
-                  ? "border-[rgba(46,133,254,0.35)] bg-[var(--brand-soft)] text-[var(--brand)]"
-                  : "border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] hover:border-[var(--line-strong)]"
+                  ? "bg-[var(--coral)] text-white"
+                  : "bg-[var(--sun)] text-[#0B2463]"
               }`}
             >
               <Heart
@@ -350,7 +344,7 @@ function Lightbox({
               href={chapter.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-[11.5px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--brand)]"
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-[var(--bg)] px-4 py-2 text-[11.5px] font-bold text-[var(--ink)] transition-colors hover:bg-[var(--mint)] hover:text-[#0B2463]"
             >
               Open on Instagram
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -358,10 +352,10 @@ function Lightbox({
           </div>
 
           {(post.likes || post.comments) && (
-            <div className="mt-5 flex items-center gap-4 border-t border-[var(--line)] pt-4 text-[11.5px] text-[var(--ink-muted)]">
+            <div className="mt-5 flex items-center gap-4 border-t-2 border-[var(--line)] pt-4 font-mono text-[11.5px] text-[var(--ink-muted)]">
               {post.likes && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Heart className="h-3.5 w-3.5 text-[var(--brand)]" />
+                  <Heart className="h-3.5 w-3.5 text-[var(--coral)]" />
                   {post.likes} likes
                 </span>
               )}
@@ -379,11 +373,11 @@ function Lightbox({
               type="button"
               onClick={() => onNavigate(-1)}
               aria-label="Previous post"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="font-display text-[11px] font-semibold tabular-nums tracking-[0.1em] text-[var(--ink-muted)]">
+            <span className="font-word text-[12px] tabular-nums tracking-[0.1em] text-[var(--ink-muted)]">
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(posts.length).padStart(2, "0")}
             </span>
@@ -391,7 +385,7 @@ function Lightbox({
               type="button"
               onClick={() => onNavigate(1)}
               aria-label="Next post"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -405,15 +399,6 @@ function Lightbox({
 export function GallerySection() {
   const [filter, setFilter] = useState<FilterTab>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
 
   const items =
     filter === "all"
@@ -440,25 +425,19 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg)]"
+      className="mobile-section relative border-t-2 border-[var(--ink)] bg-[var(--bg-elev)]"
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(46,133,254,0.08),transparent_70%)]"
-        aria-hidden="true"
-      />
-
       <div className="relative mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header */}
         <div className="mb-10 grid items-start gap-6 sm:mb-12 lg:grid-cols-[0.46fr_0.54fr] lg:gap-16">
           <div>
-            <div className="mb-5 flex items-center gap-4">
-              <span className="h-px w-8 bg-[var(--brand)]" aria-hidden="true" />
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--brand)]">
-                <Camera className="h-3.5 w-3.5" />
-                Gallery &amp; Feed
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--coral)] px-3.5 py-1 text-white shadow-[2px_2px_0_var(--ink)]">
+              <Camera className="h-3.5 w-3.5" />
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em]">
+                Poolside Roll · Gallery &amp; Feed
               </p>
             </div>
-            <h2 className="font-display text-[clamp(32px,4.6vw,58px)] leading-[1.03] tracking-[-0.03em] text-[var(--ink)]">
+            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] font-black uppercase leading-[0.94] tracking-[-0.01em] text-[var(--ink)]">
               Proof of a chapter
               <br />
               in <span className="text-[var(--brand)]">motion.</span>
@@ -466,17 +445,17 @@ export function GallerySection() {
           </div>
 
           <div className="lg:pt-10">
-            <p className="max-w-[600px] text-[15px] leading-[1.9] text-[var(--ink-muted)] sm:text-[17px]">
+            <p className="max-w-[600px] text-[15px] leading-[1.85] text-[var(--ink-muted)] sm:text-[17px]">
               Campus photography, hackathon weekends, workshop whiteboards, and highlights from{" "}
               <span className="normal-case">@mulearn.chn</span> — what the community looks like between sessions.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-3.5 py-2 text-[11px] font-medium text-[var(--ink-muted)]">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--brand)]" />
+              <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--bg)] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--ink)] shadow-[2px_2px_0_var(--ink)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--coral)]" />
                 Tap any moment to expand
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-3.5 py-2 text-[11px] font-medium text-[var(--ink-muted)]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--brand)]" />
+              <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--mint)] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#0B2463] shadow-[2px_2px_0_#0B2463]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#0B2463]" />
                 Campus &amp; Instagram
               </span>
             </div>
@@ -486,13 +465,12 @@ export function GallerySection() {
         <ProfileStrip filter={filter} onFilterChange={handleFilterChange} />
 
         {/* Bento grid */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
           {featured && (
             <PostCard
               post={featured}
               index={0}
               featured
-              reduceMotion={isMobile}
               onOpen={() => setActiveIndex(0)}
             />
           )}
@@ -502,7 +480,6 @@ export function GallerySection() {
               key={post.id}
               post={post}
               index={index + 1}
-              reduceMotion={isMobile}
               onOpen={() => setActiveIndex(index + 1)}
             />
           ))}
@@ -511,25 +488,29 @@ export function GallerySection() {
             href={chapter.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative col-span-2 flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[var(--brand)] bg-[var(--brand)] p-5 text-white shadow-[0_14px_34px_rgba(46,133,254,0.24)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(46,133,254,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:p-6"
+            className="group relative col-span-2 flex flex-col justify-between overflow-hidden rounded-[1.5rem] border-2 border-[#0B2463] bg-[#1B5FD0] p-5 text-[#F7F1E3] shadow-[6px_6px_0_#0B2463] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:p-6"
           >
-            <span
-              className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border-[24px] border-white/10"
+            <div
+              className="pointer-events-none absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(0deg, rgba(11,36,99,.45) 0 2px, transparent 2px 64px), repeating-linear-gradient(90deg, rgba(11,36,99,.45) 0 2px, transparent 2px 64px)",
+              }}
               aria-hidden="true"
             />
             <div className="relative flex items-start justify-between gap-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[9.5px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0B2463]">
                 <Instagram className="h-3 w-3" />
                 @mulearn.chn
               </span>
-              <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="h-6 w-6 text-[var(--sun)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </div>
 
             <div className="relative mt-8">
-              <p className="font-display text-[clamp(22px,2.6vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em]">
+              <p className="font-display text-[clamp(30px,3.6vw,44px)] font-black uppercase leading-[0.95] text-[#F7F1E3]">
                 Follow the feed.
               </p>
-              <p className="mt-2 max-w-[38ch] text-[12.5px] leading-[1.65] text-white/80">
+              <p className="mt-2.5 max-w-[38ch] text-[13px] leading-[1.65] text-[#F7F1E3]/85">
                 Every session, every win, every campus build that made it to demo day — posted as it happens.
               </p>
             </div>

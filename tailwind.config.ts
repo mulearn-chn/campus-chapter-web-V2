@@ -16,8 +16,10 @@ const config: Config = {
         ember: "#ff6a3d",
       },
       fontFamily: {
-        display: ["var(--font-display)", "serif"],
+        display: ["var(--font-display)", "sans-serif"],
+        word: ["var(--font-word)", "sans-serif"],
         sans: ["var(--font-sans)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       backgroundImage: {
         "grid-fade": "radial-gradient(circle at center, rgba(201,165,92,0.18), transparent 55%)",

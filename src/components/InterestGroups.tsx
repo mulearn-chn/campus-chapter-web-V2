@@ -53,18 +53,21 @@ const PILLARS = [
     title: "Small peer circles",
     copy: "4–6 students learning the same track, meeting every week and building together.",
     tag: "Learn together",
+    bg: "bg-[var(--sun)] text-[#0B2463]",
   },
   {
     icon: GraduationCap,
     title: "Mentored by IG leads",
     copy: "Senior peers review your work, unblock you early, and keep the momentum honest.",
     tag: "Guided growth",
+    bg: "bg-[var(--coral)] text-white",
   },
   {
     icon: Presentation,
     title: "Build in public",
     copy: "Ship projects, demo what you learned, and get feedback from the chapter.",
     tag: "Real outcomes",
+    bg: "bg-[var(--mint)] text-[#0B2463]",
   },
 ];
 
@@ -122,34 +125,34 @@ export function InterestGroups() {
   return (
     <section
       id="interest-groups"
-      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg)]"
+      className="lido-tile-bg relative border-t-2 border-[var(--ink)] bg-[var(--bg)]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header */}
-        <div className="mb-8 grid items-start gap-5 sm:mb-14 sm:gap-8 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
+        <div className="mb-12 grid items-start gap-8 sm:mb-14 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
           <div>
-            <div className="mb-5 flex items-center gap-4">
-              <span className="h-px w-8 bg-[var(--brand)]" aria-hidden="true" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[var(--brand)]">
-                Interest groups
+            <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
+              <span className="h-2 w-2 rounded-full bg-[var(--coral)]" aria-hidden="true" />
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em]">
+                5 Swim Lanes · Interest Groups
               </p>
             </div>
-            <h2 className="font-display text-[clamp(32px,4.6vw,58px)] leading-[1.03] tracking-[-0.03em] text-[var(--ink)]">
+            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] font-black uppercase leading-[0.94] tracking-[-0.01em] text-[var(--ink)]">
               Find your track.
-              <br className="hidden sm:block" />
-              <span className="hidden sm:inline">Learn with your{" "}</span><span className="sm:hidden">With your{" "}</span>
+              <br />
+              Learn with your{" "}
               <span className="text-[var(--brand)]">people.</span>
             </h2>
           </div>
 
           <div className="lg:pt-10">
-            <p className="max-w-[640px] text-[14px] leading-7 text-[var(--ink-muted)] sm:text-[17px] sm:leading-[1.9]">
+            <p className="max-w-[640px] text-[15px] leading-[1.85] text-[var(--ink-muted)] sm:text-[17px]">
               Interest Groups and Learning Circles are focused peer tracks for
               practising a skill together. Pick a domain, meet your lead, and
               build real projects with students who are learning the same thing.
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-2.5">
+            <div className="mt-6 flex flex-wrap gap-2.5">
               {[
                 { value: "05", label: "tracks" },
                 { value: "4–6", label: "per circle" },
@@ -157,12 +160,12 @@ export function InterestGroups() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="inline-flex items-baseline gap-1.5 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-2.5 py-1.5 sm:gap-2 sm:px-3.5 sm:py-2"
+                  className="inline-flex items-baseline gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-elev)] px-4 py-1.5 shadow-[3px_3px_0_var(--ink)]"
                 >
-                  <span className="font-display text-[13px] font-semibold text-[var(--ink)]">
+                  <span className="font-word text-[13px] text-[var(--ink)]">
                     {stat.value}
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                     {stat.label}
                   </span>
                 </div>
@@ -173,23 +176,23 @@ export function InterestGroups() {
 
         {/* Sticky scroll-locked Interactive explorer */}
         <div ref={scrollStageRef} className="lg:min-h-[220vh]">
-          <div className="lg:sticky lg:top-24 rounded-[2rem] border border-[var(--line)] bg-[var(--bg-elev)] p-2 shadow-[var(--shadow)] sm:p-2.5">
-            <div className="grid gap-2 lg:grid-cols-[0.42fr_0.58fr]">
+          <div className="lg:sticky lg:top-24 rounded-[2rem] border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-2.5 shadow-[7px_7px_0_var(--ink)] sm:p-3">
+            <div className="grid gap-3 lg:grid-cols-[0.42fr_0.58fr]">
               {/* Track selector */}
               <div className="p-2 sm:p-3 flex flex-col justify-between">
                 <div>
                   <div className="mb-3 flex items-center justify-between gap-2 px-1">
-                    <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-                      <Compass className="h-3.5 w-3.5 text-[var(--brand)]" />
+                    <p className="flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                      <Compass className="h-3.5 w-3.5 text-[var(--coral)]" />
                       Choose a track
                     </p>
                     <div className="hidden lg:flex items-center gap-2">
-                      <span className="font-display text-[10px] font-semibold tabular-nums text-[var(--brand)]">
+                      <span className="font-mono text-[11px] font-bold tabular-nums text-[var(--brand)]">
                         0{activeIndex + 1}/0{interestGroups.length}
                       </span>
-                      <span className="h-1 w-14 overflow-hidden rounded-full bg-[var(--line)]">
+                      <span className="h-1.5 w-16 overflow-hidden rounded-full bg-[var(--line)]">
                         <motion.span
-                          className="block h-full w-full origin-left rounded-full bg-[var(--brand)]"
+                          className="block h-full w-full origin-left rounded-full bg-[var(--coral)]"
                           style={{ scaleX: smoothProgress }}
                         />
                       </span>
@@ -199,7 +202,7 @@ export function InterestGroups() {
                   <div
                     role="tablist"
                     aria-label="Interest groups"
-                    className="grid grid-cols-2 gap-2 pb-1 sm:flex sm:overflow-x-auto sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden lg:flex-col lg:overflow-visible lg:pb-0"
+                    className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:overflow-visible lg:pb-0"
                   >
                     {interestGroups.map((group, index) => {
                       const isActive = group.code === activeGroup.code;
@@ -212,12 +215,12 @@ export function InterestGroups() {
                           aria-selected={isActive}
                           aria-controls={`ig-panel-${group.code}`}
                           onClick={() => handleSelectTrack(group.code, index)}
-                          className="relative flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:min-w-[218px] sm:gap-3.5 sm:rounded-2xl sm:px-3.5 sm:py-3 lg:min-w-0"
+                          className="relative flex min-w-[218px] shrink-0 items-center gap-3.5 rounded-2xl px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] lg:min-w-0"
                         >
                           {isActive && (
                             <motion.span
                               layoutId="ig-active-track"
-                              className="absolute inset-0 rounded-2xl border border-[var(--line-strong)] bg-[var(--bg-soft)]"
+                              className="absolute inset-0 rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] shadow-[3px_3px_0_#0B2463]"
                               transition={{
                                 type: "spring",
                                 stiffness: 380,
@@ -227,10 +230,10 @@ export function InterestGroups() {
                             />
                           )}
                           <span
-                            className={`relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
+                            className={`relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 transition-colors duration-300 ${
                               isActive
-                                ? "bg-[var(--brand)] text-white shadow-[0_6px_16px_rgba(46,133,254,0.24)]"
-                                : "bg-[var(--brand-soft)] text-[var(--brand)]"
+                                ? "border-[#0B2463] bg-[#0B2463] text-[var(--sun)]"
+                                : "border-[var(--ink)] bg-[var(--bg-soft)] text-[var(--ink)]"
                             }`}
                           >
                             <GroupIcon
@@ -240,14 +243,14 @@ export function InterestGroups() {
                           </span>
                           <span className="relative z-10 min-w-0">
                             <span className="flex items-center gap-2">
-                              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                              <span className={`font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] ${isActive ? "text-[#0B2463]/75" : "text-[var(--ink-muted)]"}`}>
                                 {group.code}
                               </span>
-                              <span className="font-display text-[9px] font-semibold tabular-nums text-[var(--brand)]">
+                              <span className={`font-word text-[10px] tabular-nums ${isActive ? "text-[#0B2463]" : "text-[var(--coral)]"}`}>
                                 0{index + 1}
                               </span>
                             </span>
-                            <span className="mt-0.5 block truncate text-[13px] font-semibold text-[var(--ink)]">
+                            <span className={`mt-0.5 block truncate text-[13.5px] font-bold ${isActive ? "text-[#0B2463]" : "text-[var(--ink)]"}`}>
                               {group.title}
                             </span>
                           </span>
@@ -263,14 +266,14 @@ export function InterestGroups() {
                 id={`ig-panel-${activeGroup.code}`}
                 role="tabpanel"
                 aria-labelledby={`ig-tab-${activeGroup.code}`}
-                className="relative overflow-hidden rounded-[1.6rem] border border-[var(--line)] bg-[var(--bg-soft)] p-5 sm:p-7"
+                className="relative overflow-hidden rounded-[1.5rem] border-2 border-[#0B2463] bg-[#1B5FD0] p-5 text-[#F7F1E3] sm:p-7"
               >
                 <div
-                  className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(46,133,254,0.16),transparent_70%)] blur-2xl"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute -bottom-32 -left-20 h-56 w-56 rounded-full border-[32px] border-[var(--line)]"
+                  className="pointer-events-none absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(0deg, rgba(11,36,99,.45) 0 2px, transparent 2px 64px), repeating-linear-gradient(90deg, rgba(11,36,99,.45) 0 2px, transparent 2px 64px)",
+                  }}
                   aria-hidden="true"
                 />
 
@@ -284,38 +287,38 @@ export function InterestGroups() {
                     className="relative"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand)] text-white shadow-[0_10px_24px_rgba(46,133,254,0.24)]">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] shadow-[3px_3px_0_#0B2463]">
                         <GroupIcon
                           icon={activeGroup.icon}
                           className="h-5 w-5"
                         />
                       </span>
                       <div className="text-right">
-                        <p className="font-display text-[22px] font-semibold leading-none tabular-nums text-[var(--ink)]">
+                        <p className="font-word text-[26px] leading-none tabular-nums text-[var(--sun)]">
                           0{activeIndex + 1}
                         </p>
-                        <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                        <p className="mt-1 font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#F7F1E3]/75">
                           of 0{interestGroups.length}
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
+                    <p className="mt-5 font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--sun)]">
                       {activeGroup.code}
                     </p>
-                    <h3 className="mt-1.5 font-display text-[clamp(24px,3.2vw,36px)] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
+                    <h3 className="mt-1.5 font-display text-[clamp(30px,3.8vw,46px)] font-black uppercase leading-[0.96] tracking-[-0.01em] text-[#F7F1E3]">
                       {activeGroup.title}
                     </h3>
-                    <p className="mt-3 max-w-[460px] text-[13.5px] leading-[1.8] text-[var(--ink-muted)]">
+                    <p className="mt-3 max-w-[460px] text-[14px] leading-[1.75] text-[#F7F1E3]/90">
                       {activeGroup.description}
                     </p>
 
                     {activeLead && (
                       <Link
                         href={`/team/${activeLead.slug}`}
-                        className="group mt-5 flex items-center gap-3.5 rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:shadow-[var(--shadow)]"
+                        className="group mt-5 flex items-center gap-3.5 rounded-2xl border-2 border-[#0B2463] bg-[#F7F1E3] p-3 text-[#0B2463] shadow-[4px_4px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)]"
                       >
-                        <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[var(--line)] bg-[var(--bg-soft)]">
+                        <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-[#0B2463] bg-[var(--bg-soft)]">
                           <Image
                             src={activeLead.member.image}
                             alt={activeLead.member.name}
@@ -325,17 +328,17 @@ export function InterestGroups() {
                           />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                          <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#3A4D7C]">
                             Circle lead
                           </span>
-                          <span className="mt-0.5 block truncate text-[13px] font-semibold text-[var(--ink)]">
+                          <span className="mt-0.5 block truncate text-[14px] font-bold text-[#0B2463]">
                             {activeLead.member.name}
                           </span>
-                          <span className="block truncate text-[10.5px] text-[var(--brand)]">
+                          <span className="block truncate font-mono text-[10.5px] font-semibold text-[#1B5FD0]">
                             {activeLead.member.role}
                           </span>
                         </span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--brand)] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:opacity-100" />
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#0B2463] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </Link>
                     )}
 
@@ -344,7 +347,7 @@ export function InterestGroups() {
                         href={chapter.discordUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-4 py-2.5 text-[11.5px] font-semibold text-white shadow-[0_8px_20px_rgba(46,133,254,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                        className="group inline-flex items-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-4 py-2.5 text-[12px] font-bold text-[#0B2463] shadow-[3px_3px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
                       >
                         Join the circle
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -353,7 +356,7 @@ export function InterestGroups() {
                         href="https://app.mulearn.org/dashboard/search"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-4 py-2.5 text-[11.5px] font-semibold text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:text-[var(--brand)]"
+                        className="inline-flex items-center gap-2 rounded-full border-2 border-[#0B2463] bg-[#F7F1E3] px-4 py-2.5 text-[12px] font-bold text-[#0B2463] shadow-[3px_3px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--mint)]"
                       >
                         Browse <span className="normal-case">µ</span>Learn circles
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -367,29 +370,29 @@ export function InterestGroups() {
         </div>
 
         {/* How circles work */}
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={pillar.title}
-                className="group rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] p-5 shadow-[var(--shadow)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--line-strong)] sm:p-6"
+                className="group rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-5 shadow-[5px_5px_0_var(--ink)] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--ink)] sm:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)] transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="h-[18px] w-[18px]" />
+                  <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#0B2463] transition-transform duration-300 group-hover:scale-105 ${pillar.bg}`}>
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <span className="font-display text-[11px] font-semibold tabular-nums text-[var(--brand)]">
+                  <span className="font-word text-[13px] tabular-nums text-[var(--ink-muted)]">
                     0{index + 1}
                   </span>
                 </div>
-                <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                <p className="mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--coral)]">
                   {pillar.tag}
                 </p>
-                <h3 className="mt-1.5 font-display text-[18px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                <h3 className="mt-1.5 font-display text-[26px] font-black uppercase leading-none text-[var(--ink)]">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 text-[12.5px] leading-[1.75] text-[var(--ink-muted)]">
+                <p className="mt-2.5 text-[13px] leading-[1.7] text-[var(--ink-muted)]">
                   {pillar.copy}
                 </p>
               </div>
@@ -398,16 +401,16 @@ export function InterestGroups() {
         </div>
 
         {/* Footer CTA */}
-        <div className="mt-5 flex flex-col gap-4 rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] p-5 shadow-[var(--shadow)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="mt-6 flex flex-col gap-4 rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-5 shadow-[5px_5px_0_var(--ink)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-start gap-3.5">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-              <Sparkles className="h-4 w-4" />
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463]">
+              <Sparkles className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[13px] font-semibold text-[var(--ink)]">
+              <p className="font-display text-[20px] font-black uppercase tracking-wide text-[var(--ink)]">
                 Not sure which track fits?
               </p>
-              <p className="mt-1 text-[12px] leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-muted)]">
                 Ask the chapter on Discord — we&apos;ll help you find the right
                 circle or start one with your friends.
               </p>
@@ -417,7 +420,7 @@ export function InterestGroups() {
             href={chapter.discordUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg)] px-5 py-3 text-[12px] font-semibold text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:text-[var(--brand)]"
+            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-5 py-3 text-[12.5px] font-bold text-[#0B2463] shadow-[3px_3px_0_#0B2463] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
           >
             Ask CHN about interest groups
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

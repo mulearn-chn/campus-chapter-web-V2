@@ -59,7 +59,7 @@ export function EventsShowcase() {
       setActiveIndex((prev) => (prev + 1) % items.length);
     }, 3200);
     return () => window.clearInterval(timer);
-  }, [isPlaying, isPausedByHover, items.length]);
+  }, [isMobile, isPlaying, isPausedByHover, items.length]);
 
   const handleYearChange = (year: string) => {
     setActiveYear(year);
@@ -82,31 +82,31 @@ export function EventsShowcase() {
   return (
     <section
       id="events"
-      className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg-soft)]"
+      className="mobile-section relative border-t-2 border-[var(--ink)] bg-[var(--bg-soft)]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header + Academic Year Tabs */}
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-4 flex items-center gap-4">
-              <span className="h-px w-8 bg-[var(--brand)]" aria-hidden="true" />
-              <p className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[var(--brand)]">
+            <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
+              <span className="h-2 w-2 rounded-full bg-[var(--coral)]" aria-hidden="true" />
+              <p className="font-mono text-[10.5px] font-bold tracking-[0.18em] uppercase">
                 Events &amp; Archive
               </p>
             </div>
-            <h2 className="font-display text-[clamp(30px,4.5vw,54px)] leading-[1.04] tracking-[-0.03em] text-[var(--ink)]">
+            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] font-black uppercase leading-[0.94] tracking-[-0.01em] text-[var(--ink)]">
               Workshops and events.
             </h2>
           </div>
 
           <div className="hidden flex-wrap items-center gap-3 sm:flex">
-            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink-muted)]">
+            <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">
               Academic Year
             </span>
             <div
               role="tablist"
               aria-label="Academic year"
-              className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg-elev)] p-1 shadow-[0_4px_16px_rgba(18,19,26,0.04)]"
+              className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-1.5 shadow-[4px_4px_0_var(--ink)]"
             >
               {years.map((year) => {
                 const isActive = activeYear === year;
@@ -117,9 +117,9 @@ export function EventsShowcase() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleYearChange(year)}
-                    className={`rounded-lg px-3.5 py-2 text-[12.5px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                    className={`rounded-xl px-3.5 py-2 font-mono text-[12px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
                       isActive
-                        ? "bg-[var(--brand)] text-white shadow-[0_4px_12px_rgba(46,133,254,0.28)]"
+                        ? "bg-[var(--sun)] text-[#0B2463] shadow-[2px_2px_0_#0B2463]"
                         : "text-[var(--ink-muted)] hover:bg-[var(--bg-soft)] hover:text-[var(--ink)]"
                     }`}
                   >
@@ -129,15 +129,15 @@ export function EventsShowcase() {
               })}
             </div>
           </div>
-          <label className="flex min-h-12 items-center justify-between gap-4 rounded-xl border border-[var(--line)] bg-[var(--bg-elev)] px-4 text-sm font-semibold text-[var(--ink)] sm:hidden">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">Archive year</span>
-            <select value={activeYear} onChange={(event) => handleYearChange(event.target.value)} className="min-h-10 max-w-[140px] bg-transparent text-right text-sm font-semibold text-[var(--brand)] outline-none">
+          <label className="flex min-h-12 items-center justify-between gap-4 rounded-xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] px-4 text-sm font-bold text-[var(--ink)] shadow-[3px_3px_0_var(--ink)] sm:hidden">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">Archive year</span>
+            <select value={activeYear} onChange={(event) => handleYearChange(event.target.value)} className="min-h-10 max-w-[140px] bg-transparent text-right text-sm font-bold text-[var(--brand)] outline-none">
               {years.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
           </label>
         </div>
 
-        {/* Dark Coverflow Showcase Stage */}
+        {/* Navy Lido Coverflow Showcase Stage */}
         {activeEvent && (
           <div
             onMouseEnter={() => setIsPausedByHover(true)}
@@ -148,20 +148,20 @@ export function EventsShowcase() {
             }}
             tabIndex={0}
             aria-label="Events showcase carousel"
-            className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d1425] p-5 text-white shadow-[0_24px_70px_rgba(10,14,28,0.28)] outline-none sm:p-8 lg:p-10"
+            className="relative overflow-hidden rounded-[2rem] border-2 border-[var(--ink)] bg-[#0B2463] p-5 text-[#F7F1E3] shadow-[8px_8px_0_var(--ink)] outline-none sm:p-8 lg:p-10"
           >
             <div
-              className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(46,133,254,0.22),transparent_70%)] blur-3xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(46,133,254,0.14),transparent_70%)] blur-3xl"
+              className="pointer-events-none absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(0deg, rgba(247,241,227,.3) 0 1px, transparent 1px 64px), repeating-linear-gradient(90deg, rgba(247,241,227,.3) 0 1px, transparent 1px 64px)",
+              }}
               aria-hidden="true"
             />
 
             <div className="relative grid items-center gap-8 sm:gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12">
               {/* Left active event details */}
-              <div className="flex flex-col justify-between lg:border-r lg:border-white/10 lg:pr-10">
+              <div className="flex flex-col justify-between lg:border-r-2 lg:border-[#F7F1E3]/15 lg:pr-10">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${activeYear}-${activeEvent.title}-${activeIndex}`}
@@ -170,13 +170,13 @@ export function EventsShowcase() {
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#7ab6ff]">
+                    <p className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[var(--sun)]">
                       {activeEvent.date} {activeEvent.month} &middot; {activeYear}
                     </p>
-                    <h3 className="mt-4 font-display text-[clamp(26px,3vw,40px)] leading-[1.08] tracking-[-0.025em] text-white">
+                    <h3 className="mt-4 font-display text-[clamp(32px,3.8vw,50px)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-[#F7F1E3]">
                       {activeEvent.title}
                     </h3>
-                    <p className="mt-4 text-[14.5px] leading-[1.8] text-slate-300">
+                    <p className="mt-4 text-[14.5px] leading-[1.8] text-[#F7F1E3]/80">
                       {activeEvent.description}
                     </p>
                   </motion.div>
@@ -185,7 +185,7 @@ export function EventsShowcase() {
                 <div className="mt-8">
                   <Link
                     href={`/events/${getEventSlug(activeYear, activeEvent)}`}
-                    className="group inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-[13px] font-semibold text-white transition-all duration-200 hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+                    className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#071436] bg-[var(--sun)] px-5 py-3 text-[13px] font-bold text-[#0B2463] shadow-[4px_4px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
                   >
                     <span>Event details</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -205,7 +205,7 @@ export function EventsShowcase() {
                     const isCenter = diff === 0;
                     const xOffset = diff * 108;
                     const scale = isCenter ? 1 : absDiff === 1 ? 0.84 : 0.7;
-                    const opacity = isCenter ? 1 : absDiff === 1 ? 0.72 : 0.36;
+                    const opacity = isCenter ? 1 : absDiff === 1 ? 0.76 : 0.36;
                     const zIndex = isCenter ? 30 : absDiff === 1 ? 20 : 10;
 
                     return (
@@ -235,10 +235,10 @@ export function EventsShowcase() {
                           damping: 32,
                         }}
                         style={{ zIndex }}
-                        className={`group absolute aspect-[4/5] h-[240px] overflow-hidden rounded-2xl border bg-[#141d34] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-[340px] ${
+                        className={`group absolute aspect-[4/5] h-[240px] overflow-hidden rounded-2xl border-2 bg-[#0F3C93] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:h-[340px] ${
                           isCenter
-                            ? "border-white/40 cursor-zoom-in"
-                            : "hidden border-white/15 cursor-pointer md:block"
+                            ? "border-[var(--sun)] cursor-zoom-in"
+                            : "hidden border-white/25 cursor-pointer md:block"
                         }`}
                       >
                         <Image
@@ -249,7 +249,7 @@ export function EventsShowcase() {
                           sizes="(max-width: 640px) 240px, 280px"
                         />
                         {!isCenter && (
-                          <div className="absolute inset-0 bg-[#0d1425]/35 transition-opacity group-hover:bg-[#0d1425]/15" />
+                          <div className="absolute inset-0 bg-[#0B2463]/40 transition-opacity group-hover:bg-[#0B2463]/15" />
                         )}
                       </motion.a>
                     );
@@ -262,7 +262,7 @@ export function EventsShowcase() {
                     type="button"
                     onClick={() => setIsPlaying((v) => !v)}
                     aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-                    className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:inline-flex sm:h-10 sm:w-10"
+                    className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:inline-flex"
                   >
                     {isPlaying ? (
                       <Pause className="h-4 w-4" />
@@ -271,15 +271,15 @@ export function EventsShowcase() {
                     )}
                   </button>
 
-                  <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+                  <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-white/15">
                     <motion.div
-                      className="h-full rounded-full bg-[var(--brand)]"
+                      className="h-full rounded-full bg-[var(--sun)]"
                       animate={{ width: `${progressPct}%` }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
 
-                  <span className="shrink-0 font-display text-[12px] tracking-wider text-slate-300 tabular-nums">
+                  <span className="shrink-0 font-mono text-[12px] font-bold tracking-wider text-[var(--sun)] tabular-nums">
                     {pad2(activeIndex + 1)} / {pad2(items.length)}
                   </span>
 
@@ -288,7 +288,7 @@ export function EventsShowcase() {
                       type="button"
                       onClick={goPrev}
                       aria-label="Previous event"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-10 sm:w-10"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -296,7 +296,7 @@ export function EventsShowcase() {
                       type="button"
                       onClick={goNext}
                       aria-label="Next event"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[var(--brand)] hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:h-10 sm:w-10"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
@@ -315,7 +315,7 @@ export function EventsShowcase() {
           <button
             type="button"
             onClick={() => setShowFullArchive((v) => !v)}
-            className="group inline-flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--bg-elev)] px-5 py-3 text-[13px] font-semibold text-[var(--ink)] shadow-[0_4px_14px_rgba(18,19,26,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[rgba(46,133,254,0.35)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+            className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-elev)] px-5 py-3 text-[13px] font-bold text-[var(--ink)] shadow-[4px_4px_0_var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
           >
             <span>
               {showFullArchive
@@ -333,7 +333,7 @@ export function EventsShowcase() {
             href={chapter.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--brand)]"
+            className="group inline-flex items-center gap-2 font-mono text-[12.5px] font-bold uppercase tracking-[0.1em] text-[var(--ink)] transition-colors hover:text-[var(--coral)]"
           >
             <span>Follow CHN on Instagram</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -348,15 +348,15 @@ export function EventsShowcase() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             >
               {items.map((item, idx) => (
                 <Link
                   key={`${activeYear}-grid-${item.title}-${idx}`}
                   href={`/events/${getEventSlug(activeYear, item)}`}
-                  className="group flex flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] shadow-[0_6px_24px_rgba(18,19,26,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(46,133,254,0.28)] hover:shadow-[0_18px_40px_rgba(18,19,26,0.08)]"
+                  className="group flex flex-col overflow-hidden rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] shadow-[5px_5px_0_var(--ink)] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--ink)]"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-soft)]">
+                  <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-[var(--ink)] bg-[var(--bg-soft)]">
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -364,18 +364,18 @@ export function EventsShowcase() {
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
-                    <div className="absolute left-3.5 top-3.5 inline-flex items-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] uppercase text-[var(--ink)]">
+                    <div className="absolute left-3.5 top-3.5 inline-flex items-center rounded-full border border-[#0B2463] bg-[var(--sun)] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.12em] uppercase text-[#0B2463]">
                       {activeYear}
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center gap-2 text-[12px] font-medium text-[var(--brand)]">
+                    <div className="flex items-center gap-2 font-mono text-[11.5px] font-bold text-[var(--coral)]">
                       <CalendarDays className="h-3.5 w-3.5" />
                       <span>
                         {item.month} {item.date}
                       </span>
                     </div>
-                    <h4 className="mt-2.5 font-display text-[18px] leading-[1.2] tracking-[-0.02em] text-[var(--ink)]">
+                    <h4 className="mt-2 font-display text-[24px] font-black uppercase leading-[1.02] text-[var(--ink)]">
                       {item.title}
                     </h4>
                     <p className="mt-2 text-[13.5px] leading-[1.7] text-[var(--ink-muted)]">
@@ -388,7 +388,6 @@ export function EventsShowcase() {
           )}
         </AnimatePresence>
       </div>
-
     </section>
   );
 }

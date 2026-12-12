@@ -3,6 +3,13 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  webpack: (config, { dev }) => {
+    if (dev) {
+      // Avoid OneDrive file-lock corruption of .next/cache/webpack/*.pack.gz
+      config.cache = { type: "memory" };
+    }
+    return config;
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

@@ -9,8 +9,8 @@ export function PageLoader() {
   const pathname = usePathname();
   const prevPathRef = useRef<string | null>(null);
   const timerRef = useRef<number | null>(null);
-  const visibleRef = useRef(true);
-  const [visible, setVisible] = useState(true);
+  const visibleRef = useRef(pathname !== "/");
+  const [visible, setVisible] = useState(pathname !== "/");
   const [transitionKey, setTransitionKey] = useState(0);
   const [durationMs, setDurationMs] = useState(900);
 
@@ -42,7 +42,12 @@ export function PageLoader() {
   useEffect(() => {
     if (prevPathRef.current === null) {
       prevPathRef.current = pathname;
-      showLoader(window.matchMedia("(max-width: 767px)").matches ? 560 : 950, false);
+      if (pathname === "/") {
+        visibleRef.current = false;
+        setVisible(false);
+      } else {
+        showLoader(window.matchMedia("(max-width: 767px)").matches ? 560 : 950, false);
+      }
     } else if (prevPathRef.current !== pathname) {
       prevPathRef.current = pathname;
       // Keep running logo sweep if already shown on click, or trigger fresh for Back/Forward
@@ -104,7 +109,7 @@ export function PageLoader() {
           aria-hidden="true"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-[var(--bg)] pointer-events-none"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-[#1B5FD0] pointer-events-none"
         >
           <motion.div
             key={`logo-${transitionKey}`}
@@ -113,13 +118,13 @@ export function PageLoader() {
             exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <MulearnLogo animated className="h-10 w-auto sm:h-12" variant="color" />
+            <MulearnLogo animated className="h-10 w-auto sm:h-12" variant="white" />
           </motion.div>
 
-          <div className="h-[2px] w-32 overflow-hidden rounded-full bg-[var(--line)]">
+          <div className="h-[4px] w-36 overflow-hidden rounded-full bg-white/20">
             <motion.div
               key={`bar-${transitionKey}`}
-              className="h-full w-full origin-left rounded-full bg-[var(--brand)]"
+              className="h-full w-full origin-left rounded-full bg-[#FFC83D]"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: Math.min(durationMs / 1000, 0.85), ease: [0.22, 1, 0.36, 1] }}
