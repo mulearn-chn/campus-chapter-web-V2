@@ -13,7 +13,6 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { chapter } from '@/lib/data'
 import { useEffect, useRef, useState } from 'react'
-import { useMode } from './ModeProvider'
 
 /* three r160 RoomEnvironment, inlined so reflections look the same on newer three */
 const RoomEnvironment = (() => {
@@ -207,11 +206,7 @@ const CSS = String.raw`
 @keyframes hd-plouf-pulse { 0% { box-shadow: 0 0 0 0 rgba(94,214,180,.7); } 70% { box-shadow: 0 0 0 9px rgba(94,214,180,0); } 100% { box-shadow: 0 0 0 0 rgba(94,214,180,0); } }
 .hd-plouf .badge { display: block; width: clamp(98px, 9.2vw, 134px); }
 .hd-plouf .badge svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 8px rgba(11,36,99,.25)); }
-.hd-plouf .top-actions { justify-self: end; display: inline-flex; align-items: center; gap: 8px; }
-.hd-plouf .mode-exit { display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; border-radius: 999px; background: rgba(11,36,99,.82); color: var(--cream); box-shadow: inset 0 0 0 2px rgba(247,241,227,.85); font: 700 clamp(11px, .35vw + 9px, 13.5px)/1 var(--f-ui); transition: background .25s, color .25s; cursor: pointer; }
-.hd-plouf .mode-exit svg { width: 14px; height: 14px; flex-shrink: 0; }
-.hd-plouf .mode-exit:hover { background: var(--cream); color: var(--navy); }
-.hd-plouf .pass { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--sun); color: var(--navy); font: 700 clamp(12px, .4vw + 9px, 15px)/1 var(--f-ui); transition: background .3s, color .3s; }
+.hd-plouf .pass { justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--sun); color: var(--navy); font: 700 clamp(12px, .4vw + 9px, 15px)/1 var(--f-ui); transition: background .3s, color .3s; }
 .hd-plouf .pass svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .hd-plouf .pass:hover { background: var(--cream); }
 .hd-plouf .pass:hover svg { transform: translate(2px, -2px) rotate(45deg); }
@@ -293,9 +288,6 @@ const CSS = String.raw`
 .hd-plouf .status .s-long { display: none; }
 .hd-plouf .status .s-short { display: inline; }
 .hd-plouf .badge { width: clamp(64px, 19vw, 86px); }
-.hd-plouf .top-actions { gap: 6px; }
-.hd-plouf .mode-exit { padding: 7px; }
-.hd-plouf .mode-exit span { display: none; }
 .hd-plouf .pass { padding: 8px 11px; font-size: 11px; gap: 5px; white-space: nowrap; }
 .hd-plouf .pass .pass-brand { display: none; }
 .hd-plouf .rope { gap: 8px; font-size: 10.5px; top: calc(var(--topbar-h) + 4px); }
@@ -341,13 +333,7 @@ function buildMarkup(stats: PoolStats = chapter.stats) {
       <text x="151" y="44" text-anchor="end" fill="#F7F1E3" font-family="var(--f-ui), sans-serif" font-size="13" font-weight="700" letter-spacing="0.16em">CHN</text>
     </svg>
   </a>
-  <div class="top-actions">
-    <button type="button" class="mode-exit" id="modeExit" aria-label="Switch back to minimal view" data-cursor="minimal">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
-      <span>Minimal</span>
-    </button>
-    <a href="${chapter.joinUrl}" target="_blank" rel="noopener noreferrer" class="pass" data-cursor="join">Join <span class="pass-brand" style="text-transform:none">µLearn</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-  </div>
+  <a href="${chapter.joinUrl}" target="_blank" rel="noopener noreferrer" class="pass" data-cursor="join">Join <span class="pass-brand" style="text-transform:none">µLearn</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
 </header>
 <div id="ploufRoot">
   <section class="hero" id="top" aria-label="µLearn CHN at College of Engineering Chengannur">
@@ -439,20 +425,15 @@ export default function PoolHeaderPlouf({
 }) {
   // bumping the key remounts the hero, which replays its intro
   const [run, setRun] = useState(0)
-  const { setMode } = useMode()
-  const onExitPlayRef = useRef(() => {})
-  onExitPlayRef.current = () => setMode('minimal')
-  return <Scene key={run} liveStats={liveStats} onReplay={() => setRun((n) => n + 1)} onExitPlay={() => onExitPlayRef.current()} />
+  return <Scene key={run} liveStats={liveStats} onReplay={() => setRun((n) => n + 1)} />
 }
 
 function Scene({
   liveStats,
   onReplay,
-  onExitPlay,
 }: {
   liveStats: PoolStats
   onReplay: () => void
-  onExitPlay: () => void
 }) {
   const ref = useRef(null)
   const markup = buildMarkup(liveStats)
@@ -463,7 +444,7 @@ function Scene({
       l.rel = 'stylesheet'; l.href = href
       document.head.appendChild(l)
     })
-    return runHero(ref.current, onReplay, onExitPlay)
+    return runHero(ref.current, onReplay)
   }, [])
   return (
     <>
@@ -479,7 +460,7 @@ function Scene({
    old <html>/<body> is this component's root, and every listener, timer and
    animation frame is released when the component unmounts.
    ===================================================================== */
-function runHero(rootEl, onReplay, onExitPlay) {
+function runHero(rootEl, onReplay) {
   let alive = true
   const cleanups = [], timers = new Set()
   const G = globalThis, D = G.document
@@ -1282,7 +1263,6 @@ function runHero(rootEl, onReplay, onExitPlay) {
           });
 
           $('#badge').addEventListener('click', (e) => { e.preventDefault(); replay(); });
-          $('#modeExit')?.addEventListener('click', (e) => { e.preventDefault(); onExitPlay?.(); });
           $('.pass').addEventListener('click', (e) => { if (e.currentTarget.getAttribute('href') === '#') e.preventDefault(); });
 
           const fine = matchMedia('(pointer: fine) and (hover: hover)').matches;

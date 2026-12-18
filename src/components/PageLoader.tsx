@@ -4,12 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { MulearnLogo } from "./Logo";
-import { useMode } from "./ModeProvider";
 
 export function PageLoader() {
   const pathname = usePathname();
-  const { mode } = useMode();
-  const isPlay = mode === "play";
   const prevPathRef = useRef<string | null>(null);
   const timerRef = useRef<number | null>(null);
   const visibleRef = useRef(false);
@@ -60,7 +57,7 @@ export function PageLoader() {
         window.clearTimeout(timerRef.current);
       }
     };
-  }, [pathname, isPlay]);
+  }, [pathname]);
 
   useEffect(() => {
     const onDocumentClick = (event: MouseEvent) => {
@@ -117,9 +114,7 @@ export function PageLoader() {
             opacity: 0,
             transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
           }}
-          className={`pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 ${
-            isPlay ? "bg-[#1B5FD0]" : "bg-[var(--bg)]"
-          }`}
+          className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-[#1B5FD0]"
         >
           <motion.div
             key={`logo-${transitionKey}`}
@@ -135,20 +130,14 @@ export function PageLoader() {
             <MulearnLogo
               animated
               className="h-10 w-auto sm:h-12"
-              variant={isPlay ? "white" : "color"}
+              variant="white"
             />
           </motion.div>
 
-          <div
-            className={`w-36 overflow-hidden rounded-full ${
-              isPlay ? "h-[4px] bg-white/20" : "h-[2px] bg-[var(--line)]"
-            }`}
-          >
+          <div className="h-[4px] w-36 overflow-hidden rounded-full bg-white/20">
             <motion.div
               key={`bar-${transitionKey}`}
-              className={`h-full w-full origin-left rounded-full ${
-                isPlay ? "bg-[#FFC83D]" : "bg-[var(--brand)]"
-              }`}
+              className="h-full w-full origin-left rounded-full bg-[#FFC83D]"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{
