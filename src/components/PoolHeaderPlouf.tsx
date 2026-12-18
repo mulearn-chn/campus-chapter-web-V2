@@ -13,6 +13,7 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { chapter } from '@/lib/data'
 import { useEffect, useRef, useState } from 'react'
+import { useMode } from './ModeProvider'
 
 /* three r160 RoomEnvironment, inlined so reflections look the same on newer three */
 const RoomEnvironment = (() => {
@@ -206,7 +207,11 @@ const CSS = String.raw`
 @keyframes hd-plouf-pulse { 0% { box-shadow: 0 0 0 0 rgba(94,214,180,.7); } 70% { box-shadow: 0 0 0 9px rgba(94,214,180,0); } 100% { box-shadow: 0 0 0 0 rgba(94,214,180,0); } }
 .hd-plouf .badge { display: block; width: clamp(98px, 9.2vw, 134px); }
 .hd-plouf .badge svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 8px rgba(11,36,99,.25)); }
-.hd-plouf .pass { justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--sun); color: var(--navy); font: 700 clamp(12px, .4vw + 9px, 15px)/1 var(--f-ui); transition: background .3s, color .3s; }
+.hd-plouf .top-actions { justify-self: end; display: inline-flex; align-items: center; gap: 8px; }
+.hd-plouf .mode-exit { display: inline-flex; align-items: center; gap: 6px; padding: 11px 14px; border-radius: 999px; background: rgba(11,36,99,.82); color: var(--cream); box-shadow: inset 0 0 0 2px rgba(247,241,227,.85); font: 700 clamp(11px, .35vw + 9px, 13.5px)/1 var(--f-ui); transition: background .25s, color .25s; cursor: pointer; }
+.hd-plouf .mode-exit svg { width: 14px; height: 14px; flex-shrink: 0; }
+.hd-plouf .mode-exit:hover { background: var(--cream); color: var(--navy); }
+.hd-plouf .pass { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--sun); color: var(--navy); font: 700 clamp(12px, .4vw + 9px, 15px)/1 var(--f-ui); transition: background .3s, color .3s; }
 .hd-plouf .pass svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .hd-plouf .pass:hover { background: var(--cream); }
 .hd-plouf .pass:hover svg { transform: translate(2px, -2px) rotate(45deg); }
@@ -215,7 +220,7 @@ const CSS = String.raw`
   radial-gradient(120% 80% at 50% 0%, #3A7DE6 0%, transparent 60%),
   repeating-linear-gradient(0deg, rgba(11,36,99,.18) 0 2px, transparent 2px 64px),
   repeating-linear-gradient(90deg, rgba(11,36,99,.18) 0 2px, transparent 2px 64px), var(--pool); }
-.hd-plouf .hero-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hd-plouf .hero-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .35s ease; }
 .hd-plouf .rope { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--topbar-h) - 4px); margin: 0; display: flex; justify-content: center; gap: clamp(18px, 3.4vw, 56px); padding: 0 var(--gutter); font: 900 clamp(13px, .55vw + 9px, 18px)/1 var(--f-cond); letter-spacing: .06em; text-transform: uppercase; }
 .hd-plouf .rope::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; z-index: -1; border-radius: 4px;
   background: repeating-linear-gradient(90deg, var(--coral) 0 16px, var(--navy) 16px 18px, var(--cream) 18px 34px, var(--navy) 34px 36px); }
@@ -280,20 +285,23 @@ const CSS = String.raw`
 .hd-plouf .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-.hd-plouf { --topbar-h: 68px; --gutter: 14px; }
+.hd-plouf { --topbar-h: 64px; --gutter: 12px; }
 .hd-plouf .hero { min-height: 540px; }
 .hd-plouf .topbar { grid-template-columns: 1fr auto 1fr; gap: 6px; padding: 0 12px; }
-.hd-plouf .status { padding: 8px 10px; font-size: 10.5px; gap: 6px; white-space: nowrap; }
+.hd-plouf .status { padding: 7px 10px; font-size: 10px; gap: 6px; white-space: nowrap; }
 .hd-plouf .status-dot { width: 7px; height: 7px; }
 .hd-plouf .status .s-long { display: none; }
 .hd-plouf .status .s-short { display: inline; }
-.hd-plouf .badge { width: clamp(72px, 21vw, 94px); }
+.hd-plouf .badge { width: clamp(64px, 19vw, 86px); }
+.hd-plouf .top-actions { gap: 6px; }
+.hd-plouf .mode-exit { padding: 7px; }
+.hd-plouf .mode-exit span { display: none; }
 .hd-plouf .pass { padding: 8px 11px; font-size: 11px; gap: 5px; white-space: nowrap; }
 .hd-plouf .pass .pass-brand { display: none; }
 .hd-plouf .rope { gap: 8px; font-size: 10.5px; top: calc(var(--topbar-h) + 4px); }
 .hd-plouf .rope > span { padding: 6px 9px 5px; white-space: nowrap; }
 .hd-plouf .rope > span:last-child { display: none; }
-.hd-plouf .stamp { width: 72px; top: auto; bottom: 132px; left: 14px; right: auto; }
+.hd-plouf .stamp { width: 66px; top: auto; bottom: 146px; left: 12px; right: auto; }
 .hd-plouf .foot { justify-content: center; bottom: 24px; }
 .hd-plouf .tag { text-align: center; }
 .hd-plouf .band { padding: 28px 0; }
@@ -333,7 +341,13 @@ function buildMarkup(stats: PoolStats = chapter.stats) {
       <text x="151" y="44" text-anchor="end" fill="#F7F1E3" font-family="var(--f-ui), sans-serif" font-size="13" font-weight="700" letter-spacing="0.16em">CHN</text>
     </svg>
   </a>
-  <a href="${chapter.joinUrl}" target="_blank" rel="noopener noreferrer" class="pass" data-cursor="join">Join <span class="pass-brand" style="text-transform:none">µLearn</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+  <div class="top-actions">
+    <button type="button" class="mode-exit" id="modeExit" aria-label="Switch back to minimal view" data-cursor="minimal">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      <span>Minimal</span>
+    </button>
+    <a href="${chapter.joinUrl}" target="_blank" rel="noopener noreferrer" class="pass" data-cursor="join">Join <span class="pass-brand" style="text-transform:none">µLearn</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+  </div>
 </header>
 <div id="ploufRoot">
   <section class="hero" id="top" aria-label="µLearn CHN at College of Engineering Chengannur">
@@ -425,15 +439,20 @@ export default function PoolHeaderPlouf({
 }) {
   // bumping the key remounts the hero, which replays its intro
   const [run, setRun] = useState(0)
-  return <Scene key={run} liveStats={liveStats} onReplay={() => setRun((n) => n + 1)} />
+  const { setMode } = useMode()
+  const onExitPlayRef = useRef(() => {})
+  onExitPlayRef.current = () => setMode('minimal')
+  return <Scene key={run} liveStats={liveStats} onReplay={() => setRun((n) => n + 1)} onExitPlay={() => onExitPlayRef.current()} />
 }
 
 function Scene({
   liveStats,
   onReplay,
+  onExitPlay,
 }: {
   liveStats: PoolStats
   onReplay: () => void
+  onExitPlay: () => void
 }) {
   const ref = useRef(null)
   const markup = buildMarkup(liveStats)
@@ -444,7 +463,7 @@ function Scene({
       l.rel = 'stylesheet'; l.href = href
       document.head.appendChild(l)
     })
-    return runHero(ref.current, onReplay)
+    return runHero(ref.current, onReplay, onExitPlay)
   }, [])
   return (
     <>
@@ -460,7 +479,7 @@ function Scene({
    old <html>/<body> is this component's root, and every listener, timer and
    animation frame is released when the component unmounts.
    ===================================================================== */
-function runHero(rootEl, onReplay) {
+function runHero(rootEl, onReplay, onExitPlay) {
   let alive = true
   const cleanups = [], timers = new Set()
   const G = globalThis, D = G.document
@@ -780,12 +799,15 @@ function runHero(rootEl, onReplay) {
           renderer.shadowMap.enabled = true;
           renderer.shadowMap.type = THREE.PCFSoftShadowMap;
           const mobile = matchMedia('(pointer: coarse)').matches;
-          let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 2);
+          let dpr = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
           renderer.setPixelRatio(dpr);
 
           const scene = new THREE.Scene();
           const pmrem = new THREE.PMREMGenerator(renderer);
-          scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+          const envScene = new RoomEnvironment();
+          scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+          envScene.dispose();
+          pmrem.dispose();
           scene.environmentIntensity = 0.55;
 
           // lights: warm key with a tight soft shadow, cool rim, pool-blue bounce from below
@@ -909,23 +931,23 @@ function runHero(rootEl, onReplay) {
             const wob = Math.sin(t * 18) * boing * 0.08;
 
             const base = (portrait ? 0.56 : 0.66);
-            spin.scale.set(
-              Math.max(0.001, base * enter * (1 + exit * 0.5) * (1 + wob)),
-              Math.max(0.001, base * enter * (1 + exit * 0.5) * (1 - wob)),
-              Math.max(0.001, base * enter * (1 + exit * 0.5) * (1 + wob)));
-            spin.rotation.y = t * 0.42 + sm.x * 0.7 + (1 - enter) * 4 + exit * 2.4;
-            spin.rotation.x = 0.5 + sm.y * 0.15 - exit * 0.4;
-            spin.rotation.z = Math.sin(t * 0.7) * 0.05;
-            // DROP: landscape sits the ring lower so the O of the wordmark stays readable above it
-            const drop = portrait ? 0 : -1.05;
-            spin.position.y = drop + Math.sin(t * 1.25) * 0.09 + exit * 3.2;
-            shadow.position.y = drop - 1.5;
-            f.wave(t, 1);
-            key.target.position.set(0, spin.position.y + 0.4, 0);
-            key.position.set(keyPos[0], spin.position.y + 0.4 + keyPos[1], keyPos[2]);
-
-            shadow.material.opacity = clamp(enter) * (1 - exit) * (0.8 - Math.sin(t * 1.25) * 0.15);
-            shadow.scale.setScalar(base * (1 + Math.sin(t * 1.25) * 0.05));
+            if (spin.visible) {
+              spin.scale.set(
+                Math.max(0.001, base * enter * (1 + exit * 0.5) * (1 + wob)),
+                Math.max(0.001, base * enter * (1 + exit * 0.5) * (1 - wob)),
+                Math.max(0.001, base * enter * (1 + exit * 0.5) * (1 + wob)));
+              spin.rotation.y = t * 0.42 + sm.x * 0.7 + (1 - enter) * 4 + exit * 2.4;
+              spin.rotation.x = 0.5 + sm.y * 0.15 - exit * 0.4;
+              spin.rotation.z = Math.sin(t * 0.7) * 0.05;
+              const drop = portrait ? 0 : -1.05;
+              spin.position.y = drop + Math.sin(t * 1.25) * 0.09 + exit * 3.2;
+              shadow.position.y = drop - 1.5;
+              f.wave(t, 1);
+              key.target.position.set(0, spin.position.y + 0.4, 0);
+              key.position.set(keyPos[0], spin.position.y + 0.4 + keyPos[1], keyPos[2]);
+              shadow.material.opacity = clamp(enter) * (1 - exit) * (0.8 - Math.sin(t * 1.25) * 0.15);
+              shadow.scale.setScalar(base * (1 + Math.sin(t * 1.25) * 0.05));
+            }
 
             const ps = spin.scale.x;
             solids[0].c.set(0, spin.position.y - 0.1 * ps, 0); solids[0].r = 1.7 * ps;
@@ -988,7 +1010,11 @@ function runHero(rootEl, onReplay) {
             if (slow > 40 && dpr > 1) { dpr = Math.max(1, dpr - 0.5); renderer.setPixelRatio(dpr); resize(); slow = 0; }
           }
 
-          return { resize, render };
+          return {
+            resize,
+            render,
+            dispose() { renderer.dispose(); },
+          };
         }
 
         return { createStage };
@@ -1092,6 +1118,7 @@ function runHero(rootEl, onReplay) {
             resize,
             render(t) { uniforms.uTime.value = t; renderer.render(scene, cam); },
             ripple(x, y) { uniforms.uRip.value[slot].set(x, y, uniforms.uTime.value, 1); slot = (slot + 1) % 4; },
+            dispose() { renderer.dispose(); },
           };
         }
 
@@ -1148,35 +1175,51 @@ function runHero(rootEl, onReplay) {
         /* ---------- WebGL: 3D stage + pool backdrop (each falls back on its own) ---------- */
         let stage = null, pool = null;
         async function initGL() {
-          try { pool = createPool($('#pool')); } catch (e) { pool = null; }
-          try { stage = await createStage($('#gl'), state); } catch (e) { console.warn('[plouf] 3D unavailable', e); stage = null; root.classList.add('no-gl'); state.hero.enter = 1; }
+          const poolCanvas = $('#pool');
+          const glCanvas = $('#gl');
+          try {
+            pool = createPool(poolCanvas);
+            if (!alive) { pool?.dispose?.(); pool = null; return; }
+            cleanups.push(() => { pool?.dispose?.(); pool = null; });
+          } catch (e) { pool = null; }
+          try {
+            stage = await createStage(glCanvas, state);
+            if (!alive) { stage?.dispose?.(); stage = null; return; }
+            cleanups.push(() => { stage?.dispose?.(); stage = null; });
+          } catch (e) { console.warn('[plouf] 3D unavailable', e); stage = null; root.classList.add('no-gl'); state.hero.enter = 1; }
         }
 
         /* ---------- smooth scroll ---------- */
         let lenis = null;
+        let scrollCtx = null;
         function initScroll() {
           gsap.registerPlugin(ScrollTrigger);
-          if (window.Lenis && !reduced) {
-            lenis = new window.Lenis({ lerp: 0.1 });
-            lenis.on('scroll', ScrollTrigger.update);
-            gsap.ticker.add((t) => lenis.raf(t * 1000));
-            gsap.ticker.lagSmoothing(0);
-            lenis.stop();
-          }
-          if (reduced) return;
-          const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-          ScrollTrigger.create({ ...st, onUpdate: (s) => (state.hero.p = s.progress) });
-          gsap.to(title, { y: () => innerHeight * 0.25, scale: 0.86, ease: 'none', scrollTrigger: { ...st, invalidateOnRefresh: true } });
-          gsap.to($('#heroBg'), { rotate: 6, scale: 1.2, ease: 'none', scrollTrigger: st });
-          gsap.to($$('#rope, #foot, #scrollHint, #stamp'), { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true } });
-          $$('.ribbon-track').forEach((tr) => {
-            const sp = +tr.dataset.speed || 1;
-            gsap.fromTo(tr, { xPercent: sp > 0 ? -25 : 0 }, { xPercent: sp > 0 ? 0 : -25, ease: 'none', scrollTrigger: { trigger: $('.band'), start: 'top bottom', end: 'bottom top', scrub: true } });
-          });
-          // top-bar badge leans with scroll speed
-          const badge = $('#badge');
-          const rot = gsap.quickTo(badge, 'rotation', { duration: 0.6, ease: 'power3' });
-          ScrollTrigger.create({ onUpdate: (s) => rot(gsap.utils.clamp(-20, 20, s.getVelocity() / 120)) });
+          scrollCtx = gsap.context(() => {
+            if (window.Lenis && !reduced) {
+              lenis = new window.Lenis({ lerp: 0.1 });
+              lenis.on('scroll', ScrollTrigger.update);
+              const onLenisTick = (t) => lenis?.raf(t * 1000);
+              gsap.ticker.add(onLenisTick);
+              cleanups.push(() => { gsap.ticker.remove(onLenisTick); lenis?.destroy?.(); lenis = null; });
+              gsap.ticker.lagSmoothing(0);
+              lenis.stop();
+            }
+            if (reduced) return;
+            const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+            ScrollTrigger.create({ ...st, onUpdate: (s) => (state.hero.p = s.progress) });
+            gsap.to(title, { y: () => innerHeight * 0.25, scale: 0.86, ease: 'none', scrollTrigger: { ...st, invalidateOnRefresh: true } });
+            gsap.to($('#heroBg'), { rotate: 6, scale: 1.2, ease: 'none', scrollTrigger: st });
+            gsap.to($$('#rope, #foot, #scrollHint, #stamp'), { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true } });
+            $$('.ribbon-track').forEach((tr) => {
+              const sp = +tr.dataset.speed || 1;
+              gsap.fromTo(tr, { xPercent: sp > 0 ? -25 : 0 }, { xPercent: sp > 0 ? 0 : -25, ease: 'none', scrollTrigger: { trigger: $('.band'), start: 'top bottom', end: 'bottom top', scrub: true } });
+            });
+            // top-bar badge leans with scroll speed
+            const badge = $('#badge');
+            const rot = gsap.quickTo(badge, 'rotation', { duration: 0.6, ease: 'power3' });
+            ScrollTrigger.create({ onUpdate: (s) => rot(gsap.utils.clamp(-20, 20, s.getVelocity() / 120)) });
+          }, rootEl);
+          cleanups.push(() => scrollCtx?.revert());
         }
 
         /* ---------- the entrance ---------- */
@@ -1239,6 +1282,7 @@ function runHero(rootEl, onReplay) {
           });
 
           $('#badge').addEventListener('click', (e) => { e.preventDefault(); replay(); });
+          $('#modeExit')?.addEventListener('click', (e) => { e.preventDefault(); onExitPlay?.(); });
           $('.pass').addEventListener('click', (e) => { if (e.currentTarget.getAttribute('href') === '#') e.preventDefault(); });
 
           const fine = matchMedia('(pointer: fine) and (hover: hover)').matches;
@@ -1274,23 +1318,34 @@ function runHero(rootEl, onReplay) {
           setInterval(() => { temp = Math.round(gsap.utils.clamp(24.1, 25.2, temp + (Math.random() - 0.5) * 0.2) * 10) / 10; top.textContent = temp.toFixed(1); }, 3200);
         }
 
-        /* ---------- render loop (stops drawing once the hero has scrolled away) ---------- */
+        /* ---------- render loop (stops drawing once the hero has scrolled away or tab hidden) ---------- */
         function initLoop() {
-          let last = performance.now() / 1000, t = 0;
-          gsap.ticker.add(() => {
+          let last = performance.now() / 1000, t = 0, poolRevealed = false;
+          const poolEl = $('#pool');
+          const onFrame = () => {
+            if (!alive) return;
             const now = performance.now() / 1000;
             const dt = Math.min(0.05, now - last); last = now;
+            if (D.hidden) return;
             t += reduced ? 0 : dt;
             const rr = ploufRoot.getBoundingClientRect();
             topbar.style.visibility = rr.top < 80 && rr.bottom > 60 ? 'visible' : 'hidden';
-            if (state.hero.p >= 0.999) return;
+            if (state.hero.p >= 0.999 || rr.bottom <= 0) return;
             stage?.render(reduced ? 0.016 : dt, reduced ? 2 : t);
-            pool?.render(reduced ? 4 : t);
-          });
+            if (pool) {
+              pool.render(reduced ? 4 : t);
+              if (!poolRevealed && poolEl) {
+                poolEl.style.opacity = '1';
+                poolRevealed = true;
+              }
+            }
+          };
+          gsap.ticker.add(onFrame);
+          cleanups.push(() => { gsap.ticker.remove(onFrame); intro?.kill(); });
           let rz = 0;
           addEventListener('resize', () => {
             fitTitle(); stage?.resize(); pool?.resize();
-            clearTimeout(rz); rz = setTimeout(() => ScrollTrigger.refresh(), 200);
+            clearTimeout(rz); rz = setTimeout(() => { if (alive) ScrollTrigger.refresh(); }, 200);
           });
         }
 
@@ -1317,7 +1372,12 @@ function runHero(rootEl, onReplay) {
     alive = false
     timers.forEach((id) => { G.clearTimeout(id); G.clearInterval(id) })
     cleanups.forEach((f) => f())
+    // Replace canvas elements with clean clones before releasing old WebGL contexts
+    // so React StrictMode re-mounts never inherit a poisoned lost-context canvas.
     rootEl.querySelectorAll('canvas').forEach((c) => {
+      const fresh = c.cloneNode(false)
+      fresh.removeAttribute('style')
+      c.replaceWith(fresh)
       try { (c.getContext('webgl2') || c.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext() } catch (_) {}
     })
   }

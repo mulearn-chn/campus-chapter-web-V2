@@ -85,6 +85,7 @@ async function fetchJson<T>(url: string, headers?: HeadersInit): Promise<T | nul
   try {
     const res = await fetch(url, {
       headers,
+      signal: AbortSignal.timeout(3000),
       next: { revalidate: 3600 },
     });
     if (!res.ok) return null;
@@ -92,6 +93,55 @@ async function fetchJson<T>(url: string, headers?: HeadersInit): Promise<T | nul
   } catch {
     return null;
   }
+}
+
+export async function getLiveChapterStats(): Promise<LiveChapterStats> {
+  const [collegeOverallRes, collegeMonthlyRes, dashboardCollegeRes] =
+    await Promise.all([
+      fetchJson<{ response?: RawCollegeEntry[] }>(
+        "https://mulearn.org/api/v1/leaderboard/college/"
+      ),
+      fetchJson<{ response?: RawCollegeEntry[] }>(
+        "https://mulearn.org/api/v1/leaderboard/college-monthly/"
+      ),
+      fetchJson<{ response?: { data?: RawDashboardCollege[] } }>(
+        "https://mulearn.org/api/v1/dashboard/college/?search=COLLEGE+OF+ENGINEERING+CHENGANNUR"
+      ),
+    ]);
+
+  const rawCollegesOverall = collegeOverallRes?.response ?? [];
+  const rawCollegesMonthly = collegeMonthlyRes?.response ?? [];
+
+  const overallIdx = rawCollegesOverall.findIndex((c) =>
+    isChnCollege(c.code, c.title)
+  );
+  const monthlyIdx = rawCollegesMonthly.findIndex((c) =>
+    isChnCollege(c.code, c.title)
+  );
+  const chnOverall = overallIdx >= 0 ? rawCollegesOverall[overallIdx] : undefined;
+  const chnMonthly = monthlyIdx >= 0 ? rawCollegesMonthly[monthlyIdx] : undefined;
+  const chnDash = dashboardCollegeRes?.response?.data?.find((d) =>
+    CHN_PATTERN.test(d.org)
+  );
+
+  return {
+    students: chnOverall
+      ? String(chnOverall.total_students ?? chnOverall.students ?? 0)
+      : chapter.stats.students,
+    karma: chnOverall
+      ? formatKarmaCompact(chnOverall.total_karma ?? 0)
+      : chapter.stats.karma,
+    interestGroups: chapter.stats.interestGroups,
+    rank: overallIdx >= 0 ? String(overallIdx + 1) : chapter.stats.rank,
+    monthlyRank: monthlyIdx >= 0 ? String(monthlyIdx + 1) : null,
+    monthlyKarma: chnMonthly ? (chnMonthly.total_karma ?? 0) : null,
+    monthlyStudents: chnMonthly
+      ? (chnMonthly.students ?? chnMonthly.total_students ?? 0)
+      : null,
+    learningCircles: chnDash?.no_of_lc?.lc_count ?? null,
+    isLive: Boolean(chnOverall || rawCollegesOverall.length > 0),
+    fetchedAt: new Date().toISOString(),
+  };
 }
 
 export async function getMulearnData(): Promise<MulearnLeaderboardData> {

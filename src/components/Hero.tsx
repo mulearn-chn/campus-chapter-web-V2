@@ -84,7 +84,7 @@ export function Hero({ liveStats }: { liveStats?: LiveChapterStats }) {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-[var(--ink-muted)] sm:mt-10">
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                {Number(activeStats.students).toLocaleString("en-IN")}+ learners
+                {activeStats.students}+ learners
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />

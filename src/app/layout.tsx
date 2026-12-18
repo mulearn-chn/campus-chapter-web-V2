@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ModeProvider } from "@/components/ModeProvider";
 import { PageLoader } from "@/components/PageLoader";
 import "./globals.css";
 
@@ -22,20 +23,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#1B5FD0",
+  themeColor: "#f7f8fb",
 };
 
-const themeScript = `
+const modeScript = `
   (function() {
     try {
-      var t = localStorage.getItem('theme');
-      if (t === 'dark' || t === 'light') {
-        document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('mulearn-site-mode');
+      if (m === 'play' || m === 'minimal') {
+        document.documentElement.setAttribute('data-mode', m);
       } else {
-        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-mode', 'minimal');
       }
     } catch (e) {
-      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.setAttribute('data-mode', 'minimal');
     }
   })();
 `;
@@ -51,14 +52,16 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Titan+One&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=Titan+One&family=Unbounded:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
       <body>
-        <PageLoader />
-        {children}
+        <ModeProvider>
+          <PageLoader />
+          {children}
+        </ModeProvider>
       </body>
     </html>
   );

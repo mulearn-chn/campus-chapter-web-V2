@@ -3,6 +3,26 @@
 @tailwind utilities;
 
 :root {
+  --font-display: "Unbounded", sans-serif;
+  --font-word: "Titan One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-sans: "Onest", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --bg: #f7f8fb;
+  --bg-elev: #ffffff;
+  --bg-soft: #f0f3f8;
+  --ink: #12131a;
+  --ink-muted: #5d6472;
+  --line: rgba(18, 19, 26, 0.1);
+  --line-strong: rgba(46, 133, 254, 0.28);
+  --brand: #2e85fe;
+  --brand-soft: rgba(46, 133, 254, 0.1);
+  --brand-ink: #1f5fcc;
+  --shadow: 0 10px 30px rgba(18, 19, 26, 0.06);
+  --nav-bg: rgba(247, 248, 251, 0.85);
+  --logo-ink: #2e85fe;
+}
+
+[data-mode="play"] {
   --pool: #1B5FD0;
   --deep: #0F3C93;
   --navy: #0B2463;
@@ -27,22 +47,6 @@
   --shadow: 5px 5px 0 #0B2463;
   --nav-bg: rgba(255, 253, 247, 0.94);
   --logo-ink: #1B5FD0;
-}
-
-[data-theme="dark"] {
-  --bg: #071538;
-  --bg-elev: #0B2054;
-  --bg-soft: #0F2B6B;
-  --ink: #F7F1E3;
-  --ink-muted: #B6C7EA;
-  --line: rgba(247, 241, 227, 0.2);
-  --line-strong: #FFC83D;
-  --brand: #4C8DFF;
-  --brand-soft: rgba(255, 200, 61, 0.14);
-  --brand-ink: #0B2463;
-  --shadow: 5px 5px 0 #040B1F;
-  --nav-bg: rgba(11, 32, 84, 0.94);
-  --logo-ink: #FFFFFF;
 }
 
 * {
@@ -83,6 +87,11 @@ button {
 }
 
 ::selection {
+  background: rgba(46, 133, 254, 0.22);
+  color: var(--ink);
+}
+
+[data-mode="play"] ::selection {
   background: var(--sun);
   color: var(--navy);
 }
@@ -97,10 +106,10 @@ button {
   border-radius: 9999px;
   background: repeating-linear-gradient(
     90deg,
-    var(--coral) 0 16px,
-    var(--navy) 16px 18px,
-    var(--cream) 18px 34px,
-    var(--navy) 34px 36px
+    var(--coral, #ff5e4d) 0 16px,
+    var(--navy, #0b2463) 16px 18px,
+    var(--cream, #f7f1e3) 18px 34px,
+    var(--navy, #0b2463) 34px 36px
   );
   box-shadow: 0 2px 0 rgba(11, 36, 99, 0.18);
 }
@@ -110,12 +119,6 @@ button {
     linear-gradient(0deg, rgba(11, 36, 99, 0.055) 1px, transparent 1px),
     linear-gradient(90deg, rgba(11, 36, 99, 0.055) 1px, transparent 1px);
   background-size: 64px 64px;
-}
-
-[data-theme="dark"] .lido-tile-bg {
-  background-image:
-    linear-gradient(0deg, rgba(247, 241, 227, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(247, 241, 227, 0.06) 1px, transparent 1px);
 }
 
 @keyframes execom-marquee {
@@ -163,8 +166,6 @@ button {
   will-change: transform;
 }
 
-/* On phones, sustained motion becomes a touch-scrollable rail. */
-
 @keyframes mobile-hero-arrive {
   from {
     opacity: 0;
@@ -177,7 +178,9 @@ button {
 }
 
 @media (max-width: 767px) {
-  .mobile-section { scroll-margin-top: 5rem; }
+  .mobile-section {
+    scroll-margin-top: 5rem;
+  }
 
   .execom-marquee-group,
   .footer-marquee-group {
@@ -212,8 +215,12 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
