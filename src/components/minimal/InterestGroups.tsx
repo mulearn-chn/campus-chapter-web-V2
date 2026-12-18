@@ -13,6 +13,8 @@ import {
 import {
   ArrowUpRight,
   BrainCircuit,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Compass,
   GraduationCap,
@@ -47,6 +49,14 @@ function GroupIcon({
   }
 }
 
+const MOBILE_LABELS: Record<InterestGroupItem["icon"], string> = {
+  ai: "AI",
+  design: "UI / UX",
+  cyber: "Security",
+  web: "Web Dev",
+  startup: "Startups",
+};
+
 const PILLARS = [
   {
     icon: Users,
@@ -70,6 +80,7 @@ const PILLARS = [
 
 export function InterestGroups() {
   const scrollStageRef = useRef<HTMLDivElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
   const [activeCode, setActiveCode] = useState(interestGroups[0].code);
 
   const { scrollYProgress } = useScroll({
@@ -119,12 +130,19 @@ export function InterestGroups() {
     });
   };
 
+  const stepTrack = (delta: 1 | -1) => {
+    const nextIdx =
+      (activeIndex + delta + interestGroups.length) % interestGroups.length;
+    const next = interestGroups[nextIdx];
+    if (next) handleSelectTrack(next.code, nextIdx);
+  };
+
   return (
     <section
       id="interest-groups"
       className="mobile-section relative border-t border-[var(--line)] bg-[var(--bg)]"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header */}
         <div className="mb-8 grid items-start gap-5 sm:mb-14 sm:gap-8 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
           <div>
@@ -196,10 +214,43 @@ export function InterestGroups() {
                     </div>
                   </div>
 
+                  {/* Mobile segmented pills (all 5 tracks visible without truncation or orphan grid box) */}
                   <div
                     role="tablist"
                     aria-label="Interest groups"
-                    className="grid grid-cols-2 gap-2 pb-1 sm:flex sm:overflow-x-auto sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden lg:flex-col lg:overflow-visible lg:pb-0"
+                    className="flex flex-wrap gap-2 lg:hidden"
+                  >
+                    {interestGroups.map((group, index) => {
+                      const isActive = group.code === activeGroup.code;
+                      return (
+                        <button
+                          key={group.code}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-controls={`ig-panel-${group.code}`}
+                          onClick={() => handleSelectTrack(group.code, index)}
+                          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12.5px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                            isActive
+                              ? "border-[var(--brand)] bg-[var(--brand)] text-white shadow-[0_6px_16px_rgba(46,133,254,0.22)]"
+                              : "border-[var(--line)] bg-[var(--bg-soft)] text-[var(--ink)] hover:border-[var(--line-strong)]"
+                          }`}
+                        >
+                          <GroupIcon
+                            icon={group.icon}
+                            className={`h-3.5 w-3.5 ${isActive ? "text-white" : "text-[var(--brand)]"}`}
+                          />
+                          <span>{MOBILE_LABELS[group.icon]}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Desktop vertical track rail */}
+                  <div
+                    role="tablist"
+                    aria-label="Interest groups"
+                    className="hidden lg:flex lg:flex-col lg:gap-1"
                   >
                     {interestGroups.map((group, index) => {
                       const isActive = group.code === activeGroup.code;
@@ -212,7 +263,7 @@ export function InterestGroups() {
                           aria-selected={isActive}
                           aria-controls={`ig-panel-${group.code}`}
                           onClick={() => handleSelectTrack(group.code, index)}
-                          className="relative flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:min-w-[218px] sm:gap-3.5 sm:rounded-2xl sm:px-3.5 sm:py-3 lg:min-w-0"
+                          className="relative flex items-center gap-3.5 rounded-2xl px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
                         >
                           {isActive && (
                             <motion.span
@@ -263,7 +314,18 @@ export function InterestGroups() {
                 id={`ig-panel-${activeGroup.code}`}
                 role="tabpanel"
                 aria-labelledby={`ig-tab-${activeGroup.code}`}
-                className="relative overflow-hidden rounded-[1.6rem] border border-[var(--line)] bg-[var(--bg-soft)] p-5 sm:p-7"
+                onTouchStart={(e) => {
+                  touchStartXRef.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  const startX = touchStartXRef.current;
+                  touchStartXRef.current = null;
+                  const endX = e.changedTouches[0]?.clientX;
+                  if (startX === null || endX === undefined) return;
+                  const dx = endX - startX;
+                  if (Math.abs(dx) >= 42) stepTrack(dx < 0 ? 1 : -1);
+                }}
+                className="relative overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[var(--bg-soft)] p-4 sm:rounded-[1.6rem] sm:p-7"
               >
                 <div
                   className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(46,133,254,0.16),transparent_70%)] blur-2xl"
@@ -283,20 +345,43 @@ export function InterestGroups() {
                     transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     className="relative"
                   >
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand)] text-white shadow-[0_10px_24px_rgba(46,133,254,0.24)]">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--brand)] text-white shadow-[0_10px_24px_rgba(46,133,254,0.24)] sm:h-12 sm:w-12">
                         <GroupIcon
                           icon={activeGroup.icon}
                           className="h-5 w-5"
                         />
                       </span>
-                      <div className="text-right">
-                        <p className="font-display text-[22px] font-semibold leading-none tabular-nums text-[var(--ink)]">
-                          0{activeIndex + 1}
-                        </p>
-                        <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-                          of 0{interestGroups.length}
-                        </p>
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5 lg:hidden">
+                          <button
+                            type="button"
+                            onClick={() => stepTrack(-1)}
+                            aria-label="Previous track"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                          </button>
+                          <span className="px-1 font-display text-[12px] font-semibold tabular-nums text-[var(--ink)]">
+                            0{activeIndex + 1}/0{interestGroups.length}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => stepTrack(1)}
+                            aria-label="Next track"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                          >
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                        </div>
+                        <div className="hidden text-right lg:block">
+                          <p className="font-display text-[22px] font-semibold leading-none tabular-nums text-[var(--ink)]">
+                            0{activeIndex + 1}
+                          </p>
+                          <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+                            of 0{interestGroups.length}
+                          </p>
+                        </div>
                       </div>
                     </div>
 
@@ -335,16 +420,16 @@ export function InterestGroups() {
                             {activeLead.member.role}
                           </span>
                         </span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--brand)] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:opacity-100" />
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--brand)] opacity-100 transition-all duration-300 lg:opacity-0 lg:group-hover:-translate-y-0.5 lg:group-hover:translate-x-0.5 lg:group-hover:opacity-100 lg:group-focus-visible:-translate-y-0.5 lg:group-focus-visible:translate-x-0.5 lg:group-focus-visible:opacity-100" />
                       </Link>
                     )}
 
-                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                    <div className="mt-5 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
                       <a
                         href={chapter.discordUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 rounded-full bg-[var(--brand)] px-4 py-2.5 text-[11.5px] font-semibold text-white shadow-[0_8px_20px_rgba(46,133,254,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                        className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--brand)] px-4 py-3 text-[12px] font-semibold text-white shadow-[0_8px_20px_rgba(46,133,254,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:py-2.5"
                       >
                         Join the circle
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -353,7 +438,7 @@ export function InterestGroups() {
                         href="https://app.mulearn.org/dashboard/search"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-4 py-2.5 text-[11.5px] font-semibold text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:text-[var(--brand)]"
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-elev)] px-4 py-3 text-[12px] font-semibold text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:text-[var(--brand)] sm:py-2.5"
                       >
                         Browse <span className="normal-case">µ</span>Learn circles
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -366,8 +451,34 @@ export function InterestGroups() {
           </div>
         </div>
 
-        {/* How circles work */}
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        {/* How circles work — compact rows on mobile, 3 cards on tablet/desktop */}
+        <div className="mt-4 divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] sm:hidden">
+          {PILLARS.map((pillar, index) => {
+            const Icon = pillar.icon;
+            return (
+              <div key={pillar.title} className="flex items-start gap-3.5 p-4">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-[14px] font-semibold text-[var(--ink)]">
+                      {pillar.title}
+                    </h3>
+                    <span className="font-display text-[10px] font-semibold tabular-nums text-[var(--brand)]">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                    {pillar.copy}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 hidden gap-3 sm:grid sm:grid-cols-3">
           {PILLARS.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
