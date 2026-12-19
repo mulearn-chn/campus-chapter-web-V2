@@ -8,7 +8,8 @@ import { MulearnLogo } from "./Logo";
 
 export function Navbar() {
   const pathname = usePathname();
-  const home = pathname === "/";
+  // Vercel ISR prerenders "/" with RSC path segment ["", "index"], so usePathname() can return "/index".
+  const home = pathname === "/" || pathname === "/index";
   const [atTop, setAtTop] = useState(true);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("#home");
