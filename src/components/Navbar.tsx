@@ -104,8 +104,8 @@ export function Navbar() {
         </nav>
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a href={chapter.joinUrl} target="_blank" rel="noopener noreferrer" aria-label="Join µLearn"
-            className="inline-flex h-11 items-center gap-1 rounded-full border-2 border-[var(--navy)] bg-[var(--sun)] px-3 text-[13px] font-bold text-[var(--navy)] transition-colors hover:bg-[var(--mint)] sm:px-4">
-            Join <span className="hidden min-[420px]:inline">µLearn</span><ArrowUpRight size={16} />
+            className="group inline-flex h-11 items-center gap-1 rounded-full border-2 border-[var(--navy)] bg-[var(--sun)] px-3 text-[13px] font-bold text-[var(--navy)] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white sm:px-4">
+            Join <span className="hidden min-[420px]:inline">µLearn</span><ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
           <button ref={menuButton} type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded={open}
             onClick={() => setOpen(true)}

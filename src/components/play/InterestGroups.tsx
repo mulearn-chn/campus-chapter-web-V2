@@ -156,8 +156,8 @@ export function InterestGroups() {
                   </Link>
                 )}
                 <a href={chapter.discordUrl} target="_blank" rel="noopener noreferrer"
-                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[var(--navy)] bg-[var(--sun)] px-5 text-sm font-bold text-[var(--navy)] shadow-[3px_3px_0_var(--navy)] hover:bg-[var(--mint)] sm:w-auto">
-                  Join the circle <ArrowUpRight size={17} />
+                  className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[var(--navy)] bg-[var(--sun)] px-5 text-sm font-bold text-[var(--navy)] shadow-[3px_3px_0_var(--navy)] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white sm:w-auto">
+                  Join the circle <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </div>
             </div>

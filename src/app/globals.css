@@ -72,6 +72,12 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -81,6 +87,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans), sans-serif;
   overflow-x: clip;
+  scrollbar-width: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.25s ease, color 0.25s ease;
@@ -229,6 +236,26 @@ button {
     animation-iteration-count: 1 !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* High-contrast top scroll progress bar (visible over blue, navy, and light backgrounds) */
+.scroll-bar-fill {
+  background: linear-gradient(90deg, #ffc83d 0%, #ff8a3d 55%, #ff5e4d 100%);
+  box-shadow: 0 0 10px rgba(255, 200, 61, 0.65);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+@keyframes scroll-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-bar-fill {
+      animation: scroll-grow-x auto linear;
+      animation-timeline: scroll(root block);
+    }
   }
 }
 
