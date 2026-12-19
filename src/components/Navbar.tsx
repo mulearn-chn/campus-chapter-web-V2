@@ -2,307 +2,146 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { chapter, navLinks } from "@/lib/data";
 import { MulearnLogo } from "./Logo";
 
 export function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  const linkHref = (href: string) => (isHome ? href : `/${href}`);
-  const [scrolled, setScrolled] = useState(false);
+  const home = pathname === "/";
+  const [atTop, setAtTop] = useState(true);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
-  const [indicator, setIndicator] = useState({ left: 0, width: 0, opacity: 0 });
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const navRef = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState("#home");
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
+  const active = home ? current : pathname.startsWith("/team/") ? "#team" : "#upcoming";
+  const href = (hash: string) => home ? hash : "/" + hash;
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const initial = saved === "dark" ? "dark" : "light";
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!home) return;
+    // Read the ordered section positions together so crossing multiple sections
+    // in a single frame (hash links, fast swipes, back/forward) stays deterministic.
+    const sections = navLinks.map(link => ({
+      href: link.href,
+      element: document.getElementById(link.href.slice(1)),
+    }));
+    // A streamed page may mount after the browser has tried to follow the fragment.
+    const target = document.getElementById(window.location.hash.slice(1));
+    const initialScroll = requestAnimationFrame(() => {
+      if (target && window.scrollY === 0 && target.getBoundingClientRect().top > 100) {
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+      }
+    });
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setAtTop(window.scrollY < 96);
+      const marker = Math.max(100, Math.min(200, window.innerHeight * 0.23));
+      let next = "#home";
+      for (const { href, element } of sections) {
+        if (element && element.getBoundingClientRect().top <= marker) next = href;
+      }
+      setCurrent(next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    update();
+    return () => {
+      resize.disconnect();
+      cancelAnimationFrame(initialScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("pageshow", schedule);
+    };
+  }, [home]);
 
   useEffect(() => {
     if (!open) return;
-    const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false);
+    const dialog = menu.current!;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    desktop.addEventListener("change", close);
+    window.addEventListener("hashchange", close);
+    return () => {
+      dialog.close();
+      document.body.style.overflow = overflow;
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("hashchange", close);
+      menuButton.current?.focus({ preventScroll: true });
     };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
   }, [open]);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
-
-  useEffect(() => {
-    if (!isHome) {
-      setActive("");
-      return;
-    }
-    const ids = navLinks.map((l) => l.href.replace("#", ""));
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, [isHome]);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  };
-
-  const moveIndicator = (el: HTMLElement | null) => {
-    const container = navRef.current;
-    if (!el || !container) {
-      setIndicator((prev) => ({ ...prev, opacity: 0 }));
-      return;
-    }
-    const c = container.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    setIndicator({ left: r.left - c.left, width: r.width, opacity: 1 });
-  };
-
-  const handleNavClick = (href: string) => {
-    setActive(href);
-    setOpen(false);
-  };
+  const brand = (
+    <a href={href("#home")} onClick={() => setOpen(false)} aria-label="µLearn CHN home"
+      className="flex h-11 shrink-0 items-center gap-2 pl-1 sm:pl-2">
+      <MulearnLogo className="h-[21px] w-auto sm:h-6" variant="auto" />
+      <span className="border-l-2 border-[var(--line)] pl-2 font-word text-[11px] tracking-wide text-[var(--navy)]">CHN</span>
+    </a>
+  );
 
   return (
-    <>
-      <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-6">
-        <div
-          className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled
-              ? "mt-3 w-full lg:w-fit max-w-[calc(100vw-2rem)]"
-              : "mt-5 max-w-[1400px]"
-          }`}
-        >
-          <div
-            className={`relative flex items-center justify-between transition-[background-color,border-radius,box-shadow,padding,gap] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              scrolled
-                ? "gap-2 sm:gap-2.5 rounded-full bg-[var(--nav-bg)] backdrop-blur-xl shadow-[var(--shadow)] px-4 sm:px-5 py-2"
-                : "gap-3 rounded-2xl bg-transparent px-2 py-2"
-            }`}
-          >
-            {/* Brand */}
-            <a
-              href={linkHref("#home")}
-              className={`group relative z-10 flex items-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                scrolled ? "gap-0" : "gap-2.5"
-              }`}
-              onClick={() => handleNavClick("#home")}
-              aria-label="µLearn CHN home"
-            >
-              <span className="relative flex h-10 items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                <MulearnLogo
-                  animated
-                  delay={0.95}
-                  className={`w-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:brightness-110 ${
-                    scrolled ? "h-6" : "h-7 sm:h-8"
-                  }`}
-                  variant="color"
-                />
-              </span>
-
-              <span
-                className={`hidden sm:flex items-center gap-3 overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  scrolled ? "max-w-0 opacity-0 -translate-x-2" : "max-w-[180px] opacity-100 translate-x-0"
-                }`}
-              >
-                <span className="h-7 w-px bg-[var(--line)]" aria-hidden="true" />
-                <span className="flex flex-col leading-none whitespace-nowrap">
-                  <span className="font-display text-[13px] font-semibold tracking-[0.26em] text-[var(--ink)]">
-                    {chapter.code}
-                  </span>
-                  <span className="mt-1 text-[10px] tracking-[0.2em] uppercase text-[var(--ink-muted)]">
-                    Campus Chapter
-                  </span>
-                </span>
-              </span>
+    <header data-at-top={home && atTop && !open} className="site-nav pointer-events-none fixed inset-x-0 top-0 z-50">
+      <div className="pointer-events-auto mx-auto flex max-w-[1140px] items-center justify-between gap-1 rounded-full border-2 border-[var(--navy)] bg-[var(--bg-elev)] py-1.5 pl-2.5 pr-1.5 shadow-[3px_4px_0_var(--navy)] sm:gap-3 sm:pl-4 sm:pr-2">
+        {brand}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
+          {navLinks.map(link => (
+            <a key={link.href} href={href(link.href)}
+              aria-current={active === link.href ? "location" : undefined}
+              className="flex min-h-10 items-center rounded-full px-3 text-[13px] font-bold transition-colors hover:bg-[var(--bg-soft)] aria-[current=location]:bg-[var(--sun)] xl:px-4">
+              {link.label}
             </a>
-
-            {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center justify-center" aria-label="Primary navigation">
-              <div
-                ref={navRef}
-                className={`relative flex items-center gap-1 rounded-full border transition-[border-color,background-color,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  scrolled
-                    ? "border-transparent bg-transparent px-1 py-1"
-                    : "border-[var(--line)] bg-[var(--nav-bg)] backdrop-blur-xl px-2 py-1.5"
-                }`}
-                onMouseLeave={() => setIndicator((prev) => ({ ...prev, opacity: 0 }))}
-              >
-                <span
-                  className="pointer-events-none absolute top-1 bottom-1 rounded-full bg-[var(--brand-soft)] border border-[rgba(46,133,254,0.18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{ left: indicator.left, width: indicator.width, opacity: indicator.opacity }}
-                  aria-hidden="true"
-                />
-                {navLinks.map((link) => {
-                  const isActive = active === link.href;
-                  return (
-                    <a
-                      key={link.href}
-                      href={linkHref(link.href)}
-                      onClick={() => handleNavClick(link.href)}
-                      onMouseEnter={(e) => moveIndicator(e.currentTarget)}
-                      onFocus={(e) => moveIndicator(e.currentTarget)}
-                      className={`relative z-10 whitespace-nowrap rounded-full font-medium transition-all duration-300 ${
-                        isActive ? "text-[var(--brand)]" : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                      } ${scrolled ? "px-2.5 xl:px-3 py-1.5 text-[12.5px] xl:text-[13px]" : "px-2.5 xl:px-3.5 py-2 text-[12.5px] xl:text-[13px]"}`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
-              </div>
-            </nav>
-
-            {/* Right actions */}
-            <div className="hidden lg:flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className={`inline-flex items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink-muted)] transition-all duration-300 hover:text-[var(--brand)] hover:border-[rgba(46,133,254,0.3)] hover:bg-[var(--brand-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
-                  scrolled ? "h-9 w-9" : "h-10 w-10"
-                }`}
-                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                title={theme === "dark" ? "Light mode" : "Dark mode"}
-              >
-                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
-
-              <a
-                href={chapter.joinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group inline-flex items-center justify-center shrink-0 rounded-full bg-[var(--brand)] text-white font-semibold transition-all duration-500 hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(46,133,254,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 ${
-                  scrolled ? "h-9 w-9 px-0" : "px-5 py-2.5 text-[13px] gap-2"
-                }`}
-                aria-label="Join µLearn"
-                title="Join µLearn"
-              >
-                <span className={`whitespace-nowrap ${scrolled ? "hidden" : "inline"}`}>
-                  Join µLearn
-                </span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </div>
-
-            {/* Mobile actions */}
-            <div className="flex lg:hidden items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink-muted)] transition-all duration-300 hover:text-[var(--brand)]"
-                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              >
-                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
-              <button
-                type="button"
-                className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg-elev)] text-[var(--ink)] transition-all duration-300 hover:border-[rgba(46,133,254,0.35)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-                aria-controls="mobile-nav"
-                onClick={() => setOpen((v) => !v)}
-              >
-                {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
+          ))}
+        </nav>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <a href={chapter.joinUrl} target="_blank" rel="noopener noreferrer" aria-label="Join µLearn"
+            className="group inline-flex h-11 items-center gap-1 rounded-full border-2 border-[var(--navy)] bg-[var(--sun)] px-3 text-[13px] font-bold text-[var(--navy)] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white sm:px-4">
+            Join <span className="hidden min-[420px]:inline">µLearn</span><ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <button ref={menuButton} type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded={open}
+            onClick={() => setOpen(true)}
+            className="grid h-11 w-11 place-items-center rounded-full bg-[var(--navy)] text-[var(--cream)] lg:hidden">
+            <Menu size={21} />
+          </button>
         </div>
-      </header>
-
-      {/* Mobile overlay */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-nav"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 lg:hidden"
-          >
-            <div className="absolute inset-0 bg-[var(--bg)]/95 backdrop-blur-xl" onClick={() => setOpen(false)} />
-            <div className="relative flex h-full flex-col justify-between gap-8 overflow-y-auto overscroll-contain px-6 pb-10 pt-28 sm:px-8">
-              <div>
-                <p className="mb-8 flex items-center gap-3 text-[11px] font-medium tracking-[0.28em] uppercase text-[var(--ink-muted)]">
-                  <span className="h-px w-8 bg-[var(--brand)]" aria-hidden="true" />
-                  Navigation
-                </p>
-                <nav className="flex flex-col">
-                  {navLinks.map((link, i) => {
-                    const isActive = active === link.href;
-                    return (
-                      <motion.a
-                        key={link.href}
-                        href={linkHref(link.href)}
-                        onClick={() => handleNavClick(link.href)}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 8 }}
-                        transition={{ duration: 0.35, delay: 0.03 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                        className="group flex items-center justify-between border-b border-[var(--line)] py-3.5"
-                      >
-                        <span className="flex items-baseline gap-4">
-                          <span className="font-display text-[11px] tracking-[0.18em] text-[var(--ink-muted)]">0{i + 1}</span>
-                          <span className={`font-display text-[25px] sm:text-[32px] tracking-[-0.02em] transition-colors duration-300 ${isActive ? "text-[var(--brand)]" : "text-[var(--ink)] group-hover:text-[var(--brand)]"}`}>
-                            {link.label}
-                          </span>
-                        </span>
-                        <ArrowUpRight className={`h-5 w-5 transition-all duration-300 ${isActive ? "text-[var(--brand)]" : "text-[var(--ink-muted)] group-hover:text-[var(--brand)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"}`} />
-                      </motion.a>
-                    );
-                  })}
-                </nav>
-              </div>
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.35, delay: 0.28 }}
-                className="mt-10 space-y-6"
-              >
-                <a
-                  href={chapter.joinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex w-full items-center justify-between rounded-full bg-[var(--brand)] px-6 py-4 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgba(46,133,254,0.2)]"
-                >
-                  <span>Join µLearn</span>
-                  <ArrowUpRight className="h-5 w-5" />
-                </a>
-                <div className="flex items-center justify-between text-[12px] tracking-[0.06em] text-[var(--ink-muted)]">
-                  <span>{chapter.fullName}</span>
-                  <span className="text-[var(--brand)]">{chapter.code}</span>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      </div>
+      <dialog id="mobile-nav" ref={menu} aria-label="Chapter navigation"
+        onCancel={event => { event.preventDefault(); setOpen(false); }}
+        onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}
+        className="pointer-events-auto fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-transparent text-[var(--navy)] backdrop:bg-[var(--navy)]/60">
+        <div className="menu-sheet mx-auto max-w-xl rounded-3xl border-2 border-[var(--navy)] bg-[var(--bg-elev)] px-4 pb-5 pt-3 shadow-[4px_5px_0_var(--navy)] sm:px-6">
+          <div className="mb-3 flex items-center justify-between">
+            {brand}
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu"
+              className="grid h-11 w-11 place-items-center rounded-full bg-[var(--navy)] text-white"><X size={21} /></button>
+          </div>
+          <div className="lido-rope mb-3" aria-hidden="true" />
+          <nav aria-label="Mobile navigation">
+            {navLinks.map((link, index) => (
+              <a key={link.href} href={href(link.href)} onClick={() => setOpen(false)}
+                aria-current={active === link.href ? "location" : undefined}
+                className="flex min-h-[clamp(44px,6.6dvh,60px)] items-center gap-4 rounded-xl px-3 transition-colors hover:bg-[var(--bg-soft)] aria-[current=location]:bg-[var(--sun)]">
+                <span className="font-mono text-xs">0{index + 1}</span>
+                <span className="flex-1 font-display text-2xl font-black uppercase">{link.label}</span>
+                <ArrowUpRight size={19} />
+              </a>
+            ))}
+          </nav>
+          <a href={chapter.joinUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}
+            className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--pool)] font-bold text-white">
+            Join µLearn <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </dialog>
+    </header>
   );
 }

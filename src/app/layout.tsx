@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
-import { PageLoader } from "@/components/PageLoader";
+import type { Metadata, Viewport } from "next";
+import { ChatbotTrigger } from "@/components/ChatbotTrigger";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://mulearn-chn-v2.vercel.app"
+  ),
   title: "µLearn CHN | College of Engineering Chengannur",
   description:
     "Official website of the µLearn CHN campus chapter at College of Engineering Chengannur. Join a peer-learning community for skills, projects, events, and growth.",
@@ -17,20 +20,10 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `
-  (function() {
-    try {
-      var t = localStorage.getItem('theme');
-      if (t === 'dark' || t === 'light') {
-        document.documentElement.setAttribute('data-theme', t);
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    } catch (e) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  })();
-`;
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#1B5FD0",
+};
 
 export default function RootLayout({
   children,
@@ -40,17 +33,15 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Keep absolutely positioned media inside their frames even if the CSS bundle fails. */}
+        <style>{":where(.relative) { position: relative; }"}</style>
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="preload" href="/fonts/titanone.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bigshouldersdisplay.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        <PageLoader />
         {children}
+        <ChatbotTrigger />
       </body>
     </html>
   );

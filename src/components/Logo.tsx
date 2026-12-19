@@ -4,10 +4,16 @@ import { motion } from "framer-motion";
 
 type LogoProps = {
   className?: string;
-  variant?: "white" | "color";
+  variant?: "white" | "color" | "auto";
   animated?: boolean;
   delay?: number;
 };
+
+function resolveFill(variant: "white" | "color" | "auto") {
+  if (variant === "white") return "white";
+  if (variant === "auto") return "var(--logo-ink)";
+  return "#1B5FD0";
+}
 
 const MULEARN_PATHS = [
   "M24.1383 20.3296C25.1491 20.3296 25.9685 21.149 25.9685 22.1598V22.8523C25.9685 24.2455 24.839 25.3749 23.4458 25.3749H23.1985C20.6923 25.3749 18.9281 24.4186 17.9059 22.506C16.2571 24.8473 13.7674 26.018 10.4368 26.018C8.14779 26.018 5.34208 27.6679 5.34208 29.9569V32.5966C5.34208 34.0718 4.14622 35.2677 2.67104 35.2677C1.19587 35.2677 0 34.0718 0 32.5966V3.31407C0 1.83889 1.19587 0.643029 2.67104 0.643029C4.14622 0.643029 5.34208 1.83889 5.34208 3.31407V15.2843C5.34208 17.098 5.83672 18.5159 6.82599 19.5382C7.81527 20.5275 9.15079 21.0221 10.8326 21.0221C12.7452 21.0221 14.2785 20.445 15.4327 19.2909C16.5868 18.1037 17.1639 16.2901 17.1639 13.8499V3.31407C17.1639 1.8389 18.3598 0.643029 19.835 0.643029C21.3101 0.643029 22.506 1.83889 22.506 3.31407V18.6973C22.506 19.1919 22.6544 19.5877 22.9512 19.8844C23.248 20.1812 23.6437 20.3296 24.1383 20.3296Z",
@@ -19,7 +25,7 @@ const MULEARN_PATHS = [
 ];
 
 export function MuSymbol({ className, variant = "color" }: LogoProps) {
-  const fill = variant === "white" ? "white" : "#2E85FE";
+  const fill = resolveFill(variant);
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -40,7 +46,7 @@ export function MulearnLogo({
   animated = false,
   delay = 0,
 }: LogoProps) {
-  const fill = variant === "white" ? "white" : "#2E85FE";
+  const fill = resolveFill(variant);
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -90,12 +96,12 @@ export function MulearnLogo({
 
 export function MulearnChnLogo({
   className,
-  variant = "color",
+  variant = "auto",
 }: {
   className?: string;
-  variant?: "white" | "color";
+  variant?: "white" | "color" | "auto";
 }) {
-  const fill = variant === "white" ? "white" : "#2E85FE";
+  const fill = resolveFill(variant);
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

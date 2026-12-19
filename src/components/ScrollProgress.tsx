@@ -1,23 +1,53 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 380,
-    damping: 34,
-    restDelta: 0.001,
-  });
+  const fillRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const supportsScrollTimeline =
+      typeof CSS !== "undefined" &&
+      CSS.supports("animation-timeline", "scroll()") &&
+      window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+    if (supportsScrollTimeline) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const scrollable = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-[6px] bg-[#0B2463] shadow-[0_1px_0_rgba(255,255,255,0.18)]"
       aria-hidden="true"
     >
-      <motion.div
-        style={{ scaleX }}
-        className="h-full w-full origin-left bg-[var(--brand)] shadow-[0_0_12px_rgba(46,133,254,0.55)]"
+      <div
+        ref={fillRef}
+        className="scroll-bar-fill h-full w-full"
       />
     </div>
   );

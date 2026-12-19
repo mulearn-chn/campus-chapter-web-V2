@@ -15,11 +15,10 @@ export const chapter = {
   linkedinUrl: "https://www.linkedin.com/company/gtech-mulearn-cec/",
   email: "gtechmulearncec@gmail.com",
   stats: {
-    students: "1090",
+    students: "1099",
     learningCircles: "0",
     interestGroups: "5",
-    karma: "643K",
-    rank: "7",
+    karma: "674.7K",
   },
 };
 
@@ -27,8 +26,8 @@ export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Achievements", href: "#achievements" },
-  { label: "Events", href: "#events" },
-  { label: "Interest Groups", href: "#interest-groups" },
+  { label: "Events", href: "#upcoming" },
+  { label: "Tracks", href: "#interest-groups" },
   { label: "Gallery", href: "#gallery" },
   { label: "Team", href: "#team" },
   { label: "Connect", href: "#connect" },
@@ -46,49 +45,6 @@ export const highlights = [
   {
     title: "Growth mindset",
     text: "A culture that rewards curiosity, consistency, and showing up for the community.",
-  },
-];
-
-export const events = [
-  {
-    month: "Apr",
-    date: "06-07",
-    title: "Build with AI",
-    description:
-      "A 16-hour AI-powered hackathon where students collaborate, innovate, and transform ideas into real-world solutions.",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766717/aihackathon-1_hi4a32.png",
-    tag: "Hackathon",
-  },
-  {
-    month: "Feb",
-    date: "26",
-    title: "Behind the Hack",
-    description:
-      "A hands-on learning experience introducing students to cybersecurity fundamentals, ethical hacking, and modern security practices.",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
-    tag: "Workshop",
-  },
-  {
-    month: "Feb",
-    date: "01-28",
-    title: "µment 2.0",
-    description:
-      "A month-long learning journey where students develop practical skills, work on meaningful projects, and receive mentor guidance.",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781767092/mument_insta_1_zrzods.png",
-    tag: "Mentorship",
-  },
-  {
-    month: "Aug",
-    date: "04-13",
-    title: "Build-a-Struct",
-    description:
-      "A week-long bootcamp where students learn core Data Structures and Algorithms in C through guided sessions and problem-solving.",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766719/Build_a_Struct_img_hdwyy3.jpg",
-    tag: "Bootcamp",
   },
 ];
 
@@ -112,24 +68,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781766717/aihackathon-1_hi4a32.png",
     },
     {
-      month: "Mar",
-      date: "31",
-      title: "Build with AI: Gemini-powered YouTube Summarizer",
-      description:
-        "A technical workshop on Mar 31, 2026, where students used the Google Gemini API to build and deploy a video summarization tool.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/WhatsApp_Image_2026-06-25_at_00.15.40_zhmzvb.jpg",
-    },
-    {
-      month: "Feb",
-      date: "26",
-      title: "Behind the Hack",
-      description:
-        "A hands-on learning experience introducing students to cybersecurity fundamentals, ethical hacking, and modern security practices.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
-    },
-    {
       month: "Feb",
       date: "7-8",
       title: "Exodia 3.0",
@@ -148,6 +86,24 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781767092/mument_insta_1_zrzods.png",
     },
     {
+      month: "Jul",
+      date: "30",
+      title: "Intro to IOT Essentials",
+      description:
+        "A beginner-friendly session on Jul 30, 2025, covering smart device communication, hardware interaction, and real-world IoT applications.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328440/Intro_to_IOT_Essentials_zbk6r7.jpg",
+    },
+    {
+      month: "Feb",
+      date: "26",
+      title: "Behind the Hack",
+      description:
+        "A hands-on learning experience introducing students to cybersecurity fundamentals, ethical hacking, and modern security practices.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
+    },
+    {
       month: "Jan",
       date: "31",
       title: "From Campus to Career",
@@ -155,24 +111,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "An online career guidance session held on Jan 31, 2026, featuring Career Coach Remya Girija to discuss professional development and industry expectations.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/From_Campus_to_Career_g3nh1x.jpg",
-    },
-    {
-      month: "Jan",
-      date: "15",
-      title: "Notion Flow",
-      description:
-        "A productivity workshop conducted on Jan 15, 2026, to introduce students to workspace organization, task management, and academic workflows.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/Notion_Flow_sduhbn.jpg",
-    },
-    {
-      month: "Jan",
-      date: "8",
-      title: "Blind Coding",
-      description:
-        "A pre-event for Exodia 3.0 on Jan 08, 2026, where students tested their logical thinking by coding without screens.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328438/WhatsApp_Image_2026-06-25_at_00.17.41_n9v1bk.jpg",
     },
     {
       month: "Dec",
@@ -184,22 +122,22 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1782328438/WhatsApp_Image_2026-06-25_at_00.16.26_ze0ajs.jpg",
     },
     {
-      month: "Aug",
-      date: "4-13",
-      title: "Build a Struct",
+      month: "Mar",
+      date: "31",
+      title: "Build with AI: Gemini-powered YouTube Summarizer",
       description:
-        "A 7-day intensive workshop on Data Structures held from Aug 04–Aug 13, 2025, for students to strengthen CS foundations through hands-on tasks.",
+        "A technical workshop on Mar 31, 2026, where students used the Google Gemini API to build and deploy a video summarization tool.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766719/Build_a_Struct_img_hdwyy3.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/WhatsApp_Image_2026-06-25_at_00.15.40_zhmzvb.jpg",
     },
     {
-      month: "Jul",
-      date: "30",
-      title: "Intro to IOT Essentials",
+      month: "Jan",
+      date: "15",
+      title: "Notion Flow",
       description:
-        "A beginner-friendly session on Jul 30, 2025, covering smart device communication, hardware interaction, and real-world IoT applications.",
+        "A productivity workshop conducted on Jan 15, 2026, to introduce students to workspace organization, task management, and academic workflows.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328440/Intro_to_IOT_Essentials_zbk6r7.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/Notion_Flow_sduhbn.jpg",
     },
     {
       month: "Jul",
@@ -209,6 +147,24 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "A UI/UX session on Jul 30, 2025, that introduced participants to the fundamentals of interface design and digital layout structuring.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/WhatsApp_Image_2026-06-25_at_00.18.50_1_pebjvz.jpg",
+    },
+    {
+      month: "Aug",
+      date: "4-13",
+      title: "Build a Struct",
+      description:
+        "A 7-day intensive workshop on Data Structures held from Aug 04–Aug 13, 2025, for students to strengthen CS foundations through hands-on tasks.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766719/Build_a_Struct_img_hdwyy3.jpg",
+    },
+    {
+      month: "Jan",
+      date: "8",
+      title: "Blind Coding",
+      description:
+        "A pre-event for Exodia 3.0 on Jan 08, 2026, where students tested their logical thinking by coding without screens.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328438/WhatsApp_Image_2026-06-25_at_00.17.41_n9v1bk.jpg",
     },
     {
       month: "Jul",
@@ -222,13 +178,13 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
   ],
   "2024-25": [
     {
-      month: "Mar",
-      date: "19",
-      title: "Salt Mango Tree",
+      month: "Feb",
+      date: "15-16",
+      title: "Exodia'25",
       description:
-        "A casual Discord talk session exploring the theme of failure vs. regret to promote open communication and community connection.",
+        "An all-Kerala technical gala featuring specialized stacks in Cyber Security, Chatbot Mastery, and Robotics with IoT.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Salt_Mango_Tree_2_em543t.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Exodia_25_a4cgdd.jpg",
     },
     {
       month: "Mar",
@@ -240,6 +196,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781809618/Make_Me_2_ogvrzj.jpg",
     },
     {
+      month: "Jan",
+      date: "28",
+      title: "Sherlock'D",
+      description:
+        "An online analytical competition where participants solved complex encryption, audio, and cryptographic challenges.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781856739/Sherlock_D_bsqpjk.jpg",
+    },
+    {
       month: "Mar",
       date: "15",
       title: "Change the Look",
@@ -247,24 +212,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "A creative poster design challenge that encouraged students to transform existing designs into impactful visual narratives.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781809617/Change_the_Look_vgf0t5.jpg",
-    },
-    {
-      month: "Mar",
-      date: "5-6",
-      title: "Introduction to Figma",
-      description:
-        "A two-day offline workshop where participants gained practical design skills through hands-on Figma exercises.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809621/Introduction_to_Figma_gpxmsf.jpg",
-    },
-    {
-      month: "Feb",
-      date: "15-16",
-      title: "Exodia'25",
-      description:
-        "An all-Kerala technical gala featuring specialized stacks in Cyber Security, Chatbot Mastery, and Robotics with IoT.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Exodia_25_a4cgdd.jpg",
     },
     {
       month: "Feb",
@@ -276,6 +223,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781856748/Verbattle_sr0eoa.jpg",
     },
     {
+      month: "Mar",
+      date: "19",
+      title: "Salt Mango Tree",
+      description:
+        "A casual Discord talk session exploring the theme of failure vs. regret to promote open communication and community connection.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Salt_Mango_Tree_2_em543t.jpg",
+    },
+    {
       month: "Jan",
       date: "29-30",
       title: "Karma Fest",
@@ -285,13 +241,13 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Karma_Fest_wzsgaf.jpg",
     },
     {
-      month: "Jan",
-      date: "28",
-      title: "Sherlock'D",
+      month: "Mar",
+      date: "5-6",
+      title: "Introduction to Figma",
       description:
-        "An online analytical competition where participants solved complex encryption, audio, and cryptographic challenges.",
+        "A two-day offline workshop where participants gained practical design skills through hands-on Figma exercises.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781856739/Sherlock_D_bsqpjk.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809621/Introduction_to_Figma_gpxmsf.jpg",
     },
     {
       month: "Jan",
@@ -305,6 +261,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
   ],
   "2023-24": [
     {
+      month: "Feb",
+      date: "17-18",
+      title: "Exodia'24",
+      description:
+        "A comprehensive All-Kerala technical event held on February 17 and 18, 2024, featuring expert-led workshops on cutting-edge domains like AI, Cybersecurity, and IoT.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781799196/Exodia_r3sldl.jpg",
+    },
+    {
       month: "Dec",
       date: "17",
       title: "Exclusive Weekly Twitch (Dec)",
@@ -312,6 +277,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "A motivational year-end session held on December 17, 2024, where Abhaynath T G shared lessons on resilience and self-belief to foster a growth-oriented mindset.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781794002/Exclusive_Weekly_Twitch_lnzeh3.jpg",
+    },
+    {
+      month: "Aug",
+      date: "29",
+      title: "Keyboard Mastery Level 2",
+      description:
+        "An advanced, offline typing competition conducted on August 29, 2024, that challenged students to enhance their speed and accuracy through progressively difficult rounds.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781794761/Keyboard_Mastery_Level_2_pcysox.jpg",
     },
     {
       month: "Oct",
@@ -332,15 +306,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781794985/TechForge_2.0_ftt9mx.jpg",
     },
     {
-      month: "Aug",
-      date: "29",
-      title: "Keyboard Mastery Level 2",
-      description:
-        "An advanced, offline typing competition conducted on August 29, 2024, that challenged students to enhance their speed and accuracy through progressively difficult rounds.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781794761/Keyboard_Mastery_Level_2_pcysox.jpg",
-    },
-    {
       month: "Jun",
       date: "18",
       title: "Exclusive Weekly Twitch",
@@ -358,15 +323,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781794632/Keyboard_Mastery_2.0_tjqt8n.jpg",
     },
-    {
-      month: "Feb",
-      date: "17-18",
-      title: "Exodia'24",
-      description:
-        "A comprehensive All-Kerala technical event held on February 17 and 18, 2024, featuring expert-led workshops on cutting-edge domains like AI, Cybersecurity, and IoT.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781799196/Exodia_r3sldl.jpg",
-    },
   ],
   "2022-23": [
     {
@@ -381,49 +337,8 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
   ],
 };
 
-export const gallery = [
-  "https://res.cloudinary.com/dsyus516r/image/upload/v1793550439/IMG_5086_tm6kwh.jpg",
-  "https://res.cloudinary.com/dsyus516r/image/upload/v1793550439/IMG_7789_qyh10e.jpg",
-  "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_7834_xrr7b7.jpg",
-  "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_9798_mvknx7.jpg",
-  "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_7844_lclzmf.jpg",
-  "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_9803_ixchge.jpg",
-];
-
-export const team = [
-  {
-    name: "Geetha S",
-    role: "Staff Advisor",
-    image: "https://res.cloudinary.com/dsyus516r/image/upload/v1793550435/geetha_hebv4k.jpg",
-  },
-  {
-    name: "Nithin Jayakumar",
-    role: "Campus Lead",
-    image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781766715/Nithin_img_b8crqm.jpg",
-  },
-  {
-    name: "Divyalakshmi",
-    role: "Campus Co-Lead",
-    image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780429835/actjsiebxpl15u8comlk.jpg",
-  },
-  {
-    name: "Hanin C K",
-    role: "Operation Lead",
-    image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780430510/ltdhr7by7zuyz8taisas.jpg",
-  },
-  {
-    name: "Amanul Farhan",
-    role: "Technical Lead",
-    image: "https://res.cloudinary.com/dsyus516r/image/upload/v1793550435/amanul_ufuaq7.jpg",
-  },
-  {
-    name: "Govind J S",
-    role: "Creative Lead",
-    image: "https://cdn.jsdelivr.net/gh/AmanulFarhan/mulearn_images@main/webp/govind.webp",
-  },
-];
-
 export type ExecomMember = {
+  thumbnail?: string;
   name: string;
   role: string;
   image: string;
@@ -448,6 +363,7 @@ export const execomGroups: {
       name: "Geetha S",
       role: "Staff Advisor",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1793550435/geetha_hebv4k.jpg",
+      thumbnail: "/team/geetha-s.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -458,6 +374,7 @@ export const execomGroups: {
       name: "Nithin Jayakumar",
       role: "Campus Lead",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781766715/Nithin_img_b8crqm.jpg",
+      thumbnail: "/team/nithin-jayakumar.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -468,6 +385,7 @@ export const execomGroups: {
       name: "Divyalakshmi",
       role: "Campus Co-Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780429835/actjsiebxpl15u8comlk.jpg",
+      thumbnail: "/team/divyalakshmi.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -480,6 +398,7 @@ export const execomGroups: {
       name: "Hanin C K",
       role: "Operation Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780430510/ltdhr7by7zuyz8taisas.jpg",
+      thumbnail: "/team/hanin-c-k.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -490,6 +409,7 @@ export const execomGroups: {
       name: "Govind J S",
       role: "Creative Lead",
       image: "https://cdn.jsdelivr.net/gh/AmanulFarhan/mulearn_images@main/webp/govind.webp",
+      thumbnail: "/team/govind-j-s.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -500,6 +420,7 @@ export const execomGroups: {
       name: "Amanul Farhan",
       role: "Technical Lead",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1793550435/amanul_ufuaq7.jpg",
+      thumbnail: "/team/amanul-farhan.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -510,6 +431,7 @@ export const execomGroups: {
       name: "Pavithra A",
       role: "Media Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780432964/vwzgqokh1xwovxug33yi.jpg",
+      thumbnail: "/team/pavithra-a.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -520,6 +442,7 @@ export const execomGroups: {
       name: "Albin Thomas",
       role: "Content Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780435906/mgj3ua8d0nl84tckwetz.jpg",
+      thumbnail: "/team/albin-thomas.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -532,6 +455,7 @@ export const execomGroups: {
       name: "Melwin Shibu Mathew",
       role: "Operation Team",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780433167/go6lezj2tthikngc5dtc.jpg",
+      thumbnail: "/team/melwin-shibu-mathew.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -542,6 +466,7 @@ export const execomGroups: {
       name: "Sara Shaji",
       role: "Operation Team",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780433240/zraolggh2kl8ttmvh8ux.jpg",
+      thumbnail: "/team/sara-shaji.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -552,6 +477,7 @@ export const execomGroups: {
       name: "Afsal S",
       role: "Design Team",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434705/fsruobasrered4p7is3y.png",
+      thumbnail: "/team/afsal-s.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -562,6 +488,7 @@ export const execomGroups: {
       name: "Vismaya Gawri Krishnan",
       role: "Design Team",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781766717/Vismaya_img_e9nuzo.jpg",
+      thumbnail: "/team/vismaya-gawri-krishnan.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -572,6 +499,7 @@ export const execomGroups: {
       name: "Karthika S",
       role: "Content Team",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781770029/Karthika_img_gpvjgu.jpg",
+      thumbnail: "/team/karthika-s.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -582,6 +510,7 @@ export const execomGroups: {
       name: "Sreelakshmi M",
       role: "Content Team",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1783771656/Sreelakshmi_M..jpg_vxr1ex.jpg",
+      thumbnail: "/team/sreelakshmi-m.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -592,6 +521,7 @@ export const execomGroups: {
       name: "Parvathy Vinayan",
       role: "Media Team",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434014/xptbanvr2czx5c8sdrjp.jpg",
+      thumbnail: "/team/parvathy-vinayan.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -602,6 +532,7 @@ export const execomGroups: {
       name: "Brijith K Reji",
       role: "Media Team",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434113/usruz9vlrtmgihvjya3r.jpg",
+      thumbnail: "/team/brijith-k-reji.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -614,6 +545,7 @@ export const execomGroups: {
       name: "Adhi Narayan",
       role: "AI Interest Group Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434320/naxj9c3neuzsgwojdomq.jpg",
+      thumbnail: "/team/adhi-narayan.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -622,8 +554,9 @@ export const execomGroups: {
     },
     {
       name: "Al Ameen",
-      role: "Design Interest Group Lead",
+      role: "UI / UX IG Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434391/zcfztnktvprpwxeansph.jpg",
+      thumbnail: "/team/al-ameen.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -634,6 +567,7 @@ export const execomGroups: {
       name: "Amal S",
       role: "Cyber Security IG Lead",
       image: "https://res.cloudinary.com/dctmapb3t/image/upload/v1780434577/j4kv1hxwremkcpqqp6ok.jpg",
+      thumbnail: "/team/amal-s.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -644,6 +578,7 @@ export const execomGroups: {
       name: "Abhiram J",
       role: "Web Interest Group Lead",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781770581/Abhiram_img_nmhnad.jpg",
+      thumbnail: "/team/abhiram-j.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -654,6 +589,7 @@ export const execomGroups: {
       name: "Swathy J",
       role: "Entrepreneurship IG Lead",
       image: "https://res.cloudinary.com/dsyus516r/image/upload/v1781777411/Swathy_J_bhxuww.jpg",
+      thumbnail: "/team/swathy-j.webp",
       bio: "",
       portfolio: "",
       linkedin: "",
@@ -721,8 +657,8 @@ export const interestGroups: InterestGroupItem[] = [
     icon: "ai",
   },
   {
-    code: "DESIGN",
-    title: "UI / UX Design",
+    code: "UI / UX",
+    title: "UI / UX",
     description:
       "Practise wireframing, prototyping in Figma, and giving thoughtful product design feedback.",
     lead: "Al Ameen",
@@ -755,6 +691,7 @@ export const interestGroups: InterestGroupItem[] = [
 ];
 
 export type InstagramPost = {
+  thumbnail?: string;
   id: string;
   image: string;
   caption: string;
@@ -772,9 +709,10 @@ export const instagramPosts: InstagramPost[] = [
     id: "community-room",
     image:
       "https://res.cloudinary.com/dsyus516r/image/upload/v1793550439/IMG_5086_tm6kwh.jpg",
+    thumbnail: "/gallery/community-room.webp",
     caption:
-      "This is what a chapter looks like in motion — whiteboards full, laptops open, and everyone building something they actually care about. No spectators in this room.",
-    tag: "Campus life",
+      "The µLearn CHN community gathered in the college courtyard.",
+    tag: "Chapter photo",
     kind: "post",
     category: "campus",
     likes: "458",
@@ -783,77 +721,13 @@ export const instagramPosts: InstagramPost[] = [
     featured: true,
   },
   {
-    id: "build-with-ai",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766717/aihackathon-1_hi4a32.png",
-    caption:
-      "48 hours. One campus. Teams shipped AI products that actually solve problems — from study companions to campus utilities. Build with AI was a blur of code, coffee, and last-minute demos.",
-    tag: "Hackathon",
-    kind: "reel",
-    category: "feed",
-    likes: "1.4K",
-    comments: "62",
-    date: "Apr 2026",
-  },
-  {
-    id: "behind-the-hack",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
-    caption:
-      "Behind the Hack — where curiosity meets ethical hacking. Students explored real attack surfaces, learned defence basics, and asked the questions that matter.",
-    tag: "Workshop",
-    kind: "carousel",
-    category: "feed",
-    likes: "986",
-    comments: "41",
-    date: "Feb 2026",
-  },
-  {
-    id: "mument-2",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781767092/mument_insta_1_zrzods.png",
-    caption:
-      "µment 2.0 — a month of mentor-guided building. Small groups, honest feedback, and projects that grew from rough ideas into real proof of work.",
-    tag: "Mentorship",
-    kind: "carousel",
-    category: "feed",
-    likes: "742",
-    comments: "33",
-    date: "Feb 2026",
-  },
-  {
-    id: "build-a-struct",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781766719/Build_a_Struct_img_hdwyy3.jpg",
-    caption:
-      "Build-a-Struct: a week of DSA in C, guided problem-solving, and that moment when pointers finally click.",
-    tag: "Bootcamp",
-    kind: "post",
-    category: "feed",
-    likes: "612",
-    comments: "24",
-    date: "Aug 2025",
-  },
-  {
-    id: "postman-expert",
-    image:
-      "https://res.cloudinary.com/dsyus516r/image/upload/v1781791520/Postman_Student_Expert_wpxkma.jpg",
-    caption:
-      "API testing, collections, and scripting — the Postman Student Expert program brought real tooling into the classroom.",
-    tag: "Certification",
-    kind: "post",
-    category: "feed",
-    likes: "389",
-    comments: "12",
-    date: "Sept 2025",
-  },
-  {
     id: "new-faces",
     image:
       "https://res.cloudinary.com/dsyus516r/image/upload/v1793550439/IMG_7789_qyh10e.jpg",
+    thumbnail: "/gallery/new-faces.webp",
     caption:
-      "New faces, same energy. Welcoming the next wave of curious minds into the chapter.",
-    tag: "Campus",
+      "Students meet for a chapter session at College of Engineering Chengannur.",
+    tag: "New faces",
     kind: "post",
     category: "campus",
     likes: "521",
@@ -864,8 +738,9 @@ export const instagramPosts: InstagramPost[] = [
     id: "peer-learning",
     image:
       "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_7834_xrr7b7.jpg",
+    thumbnail: "/gallery/peer-learning.webp",
     caption:
-      "Peer learning in motion — study circles, shared notes, and the good kind of peer pressure.",
+      "Students gather around their laptops for a peer learning session.",
     tag: "Learning circle",
     kind: "post",
     category: "campus",
@@ -877,9 +752,10 @@ export const instagramPosts: InstagramPost[] = [
     id: "campus-moment-4",
     image:
       "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_9798_mvknx7.jpg",
+    thumbnail: "/gallery/campus-moment-4.webp",
     caption:
-      "Snapshots from campus gatherings and student sessions at College of Engineering Chengannur.",
-    tag: "Campus Gallery",
+      "A first look at Figma in the campus design workshop.",
+    tag: "Intro to Figma",
     kind: "post",
     category: "campus",
     date: "2026",
@@ -888,9 +764,10 @@ export const instagramPosts: InstagramPost[] = [
     id: "campus-moment-5",
     image:
       "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_7844_lclzmf.jpg",
+    thumbnail: "/gallery/campus-moment-5.webp",
     caption:
-      "Collaboration across departments — builders sharing ideas, feedback, and hands-on sessions at CEC.",
-    tag: "Campus Gallery",
+      "Chapter members share ideas during a classroom discussion.",
+    tag: "Group discussion",
     kind: "post",
     category: "campus",
     date: "2026",
@@ -899,9 +776,10 @@ export const instagramPosts: InstagramPost[] = [
     id: "campus-moment-6",
     image:
       "https://res.cloudinary.com/dsyus516r/image/upload/v1793550438/IMG_9803_ixchge.jpg",
+    thumbnail: "/gallery/campus-moment-6.webp",
     caption:
-      "Moments from the CHN community — learning in public and growing together on campus.",
-    tag: "Campus Gallery",
+      "A student leads a session with classmates at CEC.",
+    tag: "At the whiteboard",
     kind: "post",
     category: "campus",
     date: "2026",
