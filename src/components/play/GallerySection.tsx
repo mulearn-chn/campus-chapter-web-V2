@@ -6,6 +6,7 @@ import Image from "@/components/ChapterImage";
 import { chapter, instagramPosts, type InstagramPost } from "@/lib/data";
 
 const posts = instagramPosts.filter(post => post.category === "campus");
+const LIGHTBOX_SIZES = "(max-width: 767px) 94vw, (max-width: 1100px) 55vw, 580px";
 
 function Lightbox({ posts, index, onClose, onStep }: {
   posts: InstagramPost[];
@@ -16,6 +17,11 @@ function Lightbox({ posts, index, onClose, onStep }: {
   const ref = useRef<HTMLDialogElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const post = posts[index];
+  const prevPost = posts[(index - 1 + posts.length) % posts.length];
+  const nextPost = posts[(index + 1) % posts.length];
+  const neighbors = prevPost.id === nextPost.id
+    ? [prevPost]
+    : [prevPost, nextPost].filter(item => item.id !== post.id);
 
   useEffect(() => {
     const dialog = ref.current!;
@@ -46,9 +52,13 @@ function Lightbox({ posts, index, onClose, onStep }: {
             touch.current = null;
             if (Math.abs(dx) > Math.max(44, 1.5 * Math.abs(dy))) onStep(dx < 0 ? 1 : -1);
           }}>
-          {post.thumbnail && <Image src={post.thumbnail} alt="" fill className="object-contain" />}
+          {post.thumbnail && <Image src={post.thumbnail} alt="" fill loading="eager" className="object-contain" />}
           <Image key={post.id} src={post.image} alt={post.tag} fill loading="eager"
-            sizes="(max-width: 767px) 94vw, (max-width: 1100px) 55vw, 580px" className="object-contain" />
+            sizes={LIGHTBOX_SIZES} className="object-contain" />
+          {neighbors.map(item => (
+            <Image key={`preload-${item.id}`} src={item.image} alt="" aria-hidden="true" fill loading="eager"
+              sizes={LIGHTBOX_SIZES} className="pointer-events-none invisible object-contain" />
+          ))}
           <button type="button" onClick={onClose} aria-label="Close post"
             className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border-2 border-[var(--navy)] bg-[var(--cream)] hover:bg-[var(--sun)]">
             <X size={18} />
@@ -81,15 +91,54 @@ function Lightbox({ posts, index, onClose, onStep }: {
 }
 
 export function GallerySection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [preloadThumbs, setPreloadThumbs] = useState(false);
+  const [warmedIds, setWarmedIds] = useState<string[]>([]);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const photo = posts[index];
   const step = (delta: number) => setIndex(i => (i + delta + posts.length) % posts.length);
   const number = (i: number) => String(i).padStart(2, "0");
+  const warmFull = (id: string) => setWarmedIds(prev => (prev.includes(id) ? prev : [...prev, id]));
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const preloaded: HTMLImageElement[] = [];
+    const triggerPreload = () => {
+      setPreloadThumbs(true);
+      const seen = new Set<string>();
+      for (const item of posts) {
+        const src = item.thumbnail;
+        if (!src || seen.has(src)) continue;
+        seen.add(src);
+        const img = new window.Image();
+        img.src = src;
+        img.decode?.().catch(() => {});
+        preloaded.push(img);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 600) {
+          observer.disconnect();
+          triggerPreload();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      preloaded.length = 0;
+    };
+  }, []);
 
   return (
-    <section id="gallery" aria-label="Campus photo album" className="mobile-section album border-t-2 border-[var(--navy)]">
+    <section ref={sectionRef} id="gallery" aria-label="Campus photo album" className="mobile-section album border-t-2 border-[var(--navy)]">
       <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-8 lg:py-24">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3 lg:mb-10">
           <div>
@@ -112,7 +161,10 @@ export function GallerySection() {
             if (e.key === "ArrowLeft") step(-1);
           }}>
           <div className="album-print relative rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-2 sm:p-4">
-            <button type="button" onClick={() => setExpanded(true)} aria-label={`Enlarge photo, ${photo.tag}`}
+            <button type="button" onClick={() => setExpanded(true)}
+              onPointerEnter={() => warmFull(photo.id)}
+              onFocus={() => warmFull(photo.id)}
+              aria-label={`Enlarge photo, ${photo.tag}`}
               onTouchStart={e => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
               onTouchEnd={e => {
                 if (!touch.current) return;
@@ -123,10 +175,21 @@ export function GallerySection() {
               }}
               className="group relative block aspect-[4/3] w-full touch-pan-y touch-pinch-zoom overflow-hidden rounded-lg bg-[var(--navy)] sm:aspect-[3/2]">
               <span className="album-main-media absolute inset-0 block">
-                <Image key={photo.id} src={photo.thumbnail ?? photo.image} alt={photo.tag} fill
-                  sizes="(max-width: 1023px) 94vw, 720px"
-                  className="object-contain motion-safe:animate-[album-in_290ms_ease-out]" />
+                {posts.map((item, i) => {
+                  const active = i === index;
+                  return (
+                    <Image key={item.id} src={item.thumbnail ?? item.image}
+                      alt={active ? item.tag : ""} aria-hidden={!active} fill
+                      loading={preloadThumbs ? "eager" : "lazy"}
+                      sizes="(max-width: 1023px) 94vw, 720px"
+                      className={`object-contain transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${active ? "opacity-100" : "opacity-0"}`} />
+                  );
+                })}
               </span>
+              {posts.filter(item => warmedIds.includes(item.id)).map(item => (
+                <Image key={`warm-${item.id}`} src={item.image} alt="" aria-hidden="true" fill loading="eager"
+                  sizes={LIGHTBOX_SIZES} className="pointer-events-none invisible object-contain" />
+              ))}
               <span className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full border-2 border-[var(--navy)] bg-[var(--cream)] transition-colors group-hover:bg-[var(--sun)]">
                 <Expand size={18} />
               </span>
@@ -154,7 +217,7 @@ export function GallerySection() {
                   aria-pressed={index === i} onClick={() => setIndex(i)}
                   className="album-thumb relative aspect-[4/3] overflow-hidden rounded-xl border-2 border-[var(--navy)] bg-[var(--bg-elev)] p-1 lg:aspect-[3/2] lg:p-1.5">
                   <span className="relative block h-full w-full overflow-hidden rounded-md">
-                    <Image src={item.thumbnail ?? item.image} alt="" fill sizes="(max-width: 639px) 30vw, 220px" className="object-cover" />
+                    <Image src={item.thumbnail ?? item.image} alt="" fill loading={preloadThumbs ? "eager" : "lazy"} sizes="(max-width: 639px) 30vw, 220px" className="object-cover" />
                   </span>
                   <span className="absolute bottom-1 left-1 rounded-tr-md bg-[var(--navy)] px-1.5 py-0.5 font-mono text-[10px] text-white">{number(i + 1)}</span>
                 </button>
