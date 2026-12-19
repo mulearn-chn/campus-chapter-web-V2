@@ -73,9 +73,10 @@ type CardProps = {
   member: ExecomMember;
   index: number;
   tabIndex?: number;
+  eager?: boolean;
 };
 
-function LeadershipCard({ member, index, tabIndex }: CardProps) {
+function LeadershipCard({ member, index, tabIndex, eager }: CardProps) {
   const tilt = TILTS[index % TILTS.length];
   return (
     <div className="relative flex flex-col items-center pt-3">
@@ -102,6 +103,7 @@ function LeadershipCard({ member, index, tabIndex }: CardProps) {
             alt={member.name}
             width={265}
             height={278}
+            loading={eager ? "eager" : "lazy"}
             className="h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -126,7 +128,7 @@ function LeadershipCard({ member, index, tabIndex }: CardProps) {
   );
 }
 
-function LeadCard({ member, index, tabIndex }: CardProps) {
+function LeadCard({ member, index, tabIndex, eager }: CardProps) {
   const tilt = TILTS[(index + 1) % TILTS.length];
   return (
     <div className="relative flex flex-col items-center pt-3">
@@ -153,6 +155,7 @@ function LeadCard({ member, index, tabIndex }: CardProps) {
             alt={member.name}
             width={228}
             height={228}
+            loading={eager ? "eager" : "lazy"}
             className="h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -174,7 +177,7 @@ function LeadCard({ member, index, tabIndex }: CardProps) {
   );
 }
 
-function CoreHangingCard({ member, index, tabIndex }: CardProps) {
+function CoreHangingCard({ member, index, tabIndex, eager }: CardProps) {
   const tilt = TILTS[index % TILTS.length];
   return (
     <div className="relative flex flex-col items-center pt-3">
@@ -201,6 +204,7 @@ function CoreHangingCard({ member, index, tabIndex }: CardProps) {
             alt={member.name}
             width={222}
             height={222}
+            loading={eager ? "eager" : "lazy"}
             className="h-full w-full object-cover saturate-[0.94] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08] group-hover:saturate-110"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -222,7 +226,8 @@ function CoreHangingCard({ member, index, tabIndex }: CardProps) {
   );
 }
 
-function IgLeadCard({ member, index, tabIndex }: CardProps) {
+function IgLeadCard({ member, index, tabIndex, eager }: CardProps) {
+  const tilt = TILTS[(index + 2) % TILTS.length];
   const badge = IG_BADGES[member.role] ?? "IG";
   const badgeColor =
     index % 3 === 0
@@ -239,7 +244,7 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
         prefetch={false}
         tabIndex={tabIndex}
         aria-label={`View ${member.name}'s profile`}
-        className="group w-[215px] shrink-0 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-3.5 text-left shadow-[4px_4px_0_var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[6px_6px_0_var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[228px]"
+        className={`group w-[215px] shrink-0 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-3.5 text-left shadow-[4px_4px_0_var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:rotate-0 hover:shadow-[6px_6px_0_var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[228px] ${tilt}`}
       >
         <div className="mb-2.5 flex items-center justify-between gap-2">
           <span className={`rounded-full border border-[#0B2463] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] ${badgeColor}`}>
@@ -257,6 +262,7 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
               alt={member.name}
               width={200}
               height={200}
+              loading={eager ? "eager" : "lazy"}
               className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-1 group-hover:scale-[1.09]"
             />
           </div>
@@ -281,19 +287,24 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
   );
 }
 
-function MemberRow({ title, members, Card, right = false, running }: {
+function MemberRow({ title, members, Card, right = false, running, staticOnDesktop = false, preload = false }: {
   title: string;
   members: ExecomMember[];
   Card: React.ComponentType<CardProps>;
   right?: boolean;
   running: boolean;
+  staticOnDesktop?: boolean;
+  preload?: boolean;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const previousWidth = useRef(0);
+  const revealedRef = useRef(false);
 
   useEffect(() => {
     const row = scroller.current!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const isStatic = () => staticOnDesktop && desktop.matches;
     const controller = new AbortController();
     const options = { signal: controller.signal, passive: true };
     let width = previousWidth.current;
@@ -327,20 +338,34 @@ function MemberRow({ title, members, Card, right = false, running }: {
 
     function sync() {
       cancelAnimationFrame(frame);
+      if (isStatic()) {
+        row.scrollLeft = 0;
+        return;
+      }
       if (!visible || !running || reduced.matches || document.hidden) return;
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     }
 
     function measure() {
+      if (isStatic()) {
+        previousWidth.current = width = 0;
+        row.scrollLeft = 0;
+        return;
+      }
       const first = row.firstElementChild as HTMLElement;
       const size = first.offsetWidth;
-      if (size === width) return;
+      if (!size || size === width) return;
       previousWidth.current = width = size;
       // Start on the middle copy. With reduced motion only that copy is displayed.
       position = width;
       row.scrollLeft = position;
     }
+
+    const onBreakpoint = () => {
+      measure();
+      sync();
+    };
 
     const resize = new ResizeObserver(measure);
     resize.observe(row.firstElementChild!);
@@ -349,6 +374,20 @@ function MemberRow({ title, members, Card, right = false, running }: {
       sync();
     });
     observer.observe(row);
+
+    const revealObserver = !revealedRef.current
+      ? new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+              revealedRef.current = true;
+              row.dataset.revealed = "true";
+              revealObserver?.disconnect();
+            }
+          },
+          { threshold: 0.08 }
+        )
+      : null;
+    revealObserver?.observe(row);
     row.addEventListener("focusin", e => { focused = (e.target as HTMLElement).matches(":focus-visible"); }, options);
     row.addEventListener("focusout", () => { focused = false; }, options);
     row.addEventListener("pointermove", e => {
@@ -364,22 +403,30 @@ function MemberRow({ title, members, Card, right = false, running }: {
     row.addEventListener("touchcancel", release, options);
     document.addEventListener("visibilitychange", sync, options);
     reduced.addEventListener("change", sync, options);
+    desktop.addEventListener("change", onBreakpoint, options);
     return () => {
       controller.abort();
       cancelAnimationFrame(frame);
       observer.disconnect();
+      revealObserver?.disconnect();
       resize.disconnect();
     };
-  }, [right, running]);
+  }, [right, running, staticOnDesktop]);
 
   return (
     <div>
       <WireHeader title={title} count={members.length} scrollable />
-      <div ref={scroller} className="execom-marquee-group" role="region" aria-label={title}>
+      <div
+        ref={scroller}
+        data-revealed={revealedRef.current ? "true" : "false"}
+        className={staticOnDesktop ? "execom-marquee-group execom-static-desktop" : "execom-marquee-group"}
+        role="region"
+        aria-label={title}
+      >
         {Array.from({ length: members.length === 3 ? 4 : 3 }, (_, copy) => (
           <div className="team-row" key={copy} aria-hidden={copy !== 1}>
             {members.map((member, index) => (
-              <Card key={member.name} member={member} index={index} tabIndex={copy !== 1 ? -1 : undefined} />
+              <Card key={member.name} member={member} index={index} tabIndex={copy !== 1 ? -1 : undefined} eager={preload} />
             ))}
           </div>
         ))}
@@ -389,11 +436,51 @@ function MemberRow({ title, members, Card, right = false, running }: {
 }
 
 export function ExeComSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [marqueeRunning, setMarqueeRunning] = useState(true);
+  const [preloadImages, setPreloadImages] = useState(false);
   const { leadership, leads, core, igLeads } = execomGroups;
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const preloaded: HTMLImageElement[] = [];
+    const triggerPreload = () => {
+      setPreloadImages(true);
+      const seen = new Set<string>();
+      for (const group of [leadership, leads, core, igLeads]) {
+        for (const member of group) {
+          const src = member.thumbnail;
+          if (!src || seen.has(src)) continue;
+          seen.add(src);
+          const img = new window.Image();
+          img.src = src;
+          img.decode?.().catch(() => {});
+          preloaded.push(img);
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 600) {
+          observer.disconnect();
+          triggerPreload();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      preloaded.length = 0;
+    };
+  }, [leadership, leads, core, igLeads]);
 
   return (
     <section
+      ref={sectionRef}
       id="team"
       className="mobile-section lido-tile-bg relative border-t-2 border-[var(--ink)] bg-[var(--bg-soft)]"
     >
@@ -444,11 +531,11 @@ export function ExeComSection() {
 
         <div className="space-y-8 lg:space-y-14">
           <div className="space-y-6 rounded-[1.5rem] border-2 border-[var(--ink)] bg-[var(--bg)] p-3 shadow-[5px_5px_0_var(--ink)] sm:rounded-[2rem] sm:p-6 lg:space-y-12 lg:p-8">
-            <MemberRow title="Chapter leadership" members={leadership} Card={LeadershipCard} running={marqueeRunning} right />
-            <MemberRow title="Core team leads" members={leads} Card={LeadCard} running={marqueeRunning} />
+            <MemberRow title="Chapter leadership" members={leadership} Card={LeadershipCard} running={marqueeRunning} right staticOnDesktop={leadership.length <= 3} preload={preloadImages} />
+            <MemberRow title="Core team leads" members={leads} Card={LeadCard} running={marqueeRunning} preload={preloadImages} />
           </div>
-          <MemberRow title="Core team" members={core} Card={CoreHangingCard} running={marqueeRunning} right />
-          <MemberRow title="Interest group leads" members={igLeads} Card={IgLeadCard} running={marqueeRunning} />
+          <MemberRow title="Core team" members={core} Card={CoreHangingCard} running={marqueeRunning} right preload={preloadImages} />
+          <MemberRow title="Interest group leads" members={igLeads} Card={IgLeadCard} running={marqueeRunning} preload={preloadImages} />
         </div>
       </div>
     </section>
