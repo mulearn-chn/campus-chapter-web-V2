@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ChapterImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -232,23 +232,24 @@ export default async function MemberProfilePage({
                 </div>
 
                 <div className="relative aspect-[4/4.5] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)]">
+                  {member.thumbnail && <Image src={member.thumbnail} alt="" fill className="object-cover" />}
                   <Image
                     src={member.image}
                     alt={member.name}
                     fill
                     priority
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    sizes="(max-width: 1024px) 92vw, 460px"
+                    sizes="(max-width: 640px) min(84vw, 306px), (max-width: 1024px) 386px, 426px"
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
                 </div>
 
-                <div className="mt-4 flex items-end justify-between gap-4 px-1 pb-1">
+                <div className="mt-4 flex flex-wrap items-start justify-between gap-2 px-1 pb-1">
                   <div className="min-w-0">
-                    <p className="truncate font-display text-[20px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                    <p className="font-display text-[20px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
                       {member.name}
                     </p>
-                    <p className="mt-1 truncate text-[12px] font-medium text-[var(--brand)]">
+                    <p className="mt-1 text-[12px] font-medium text-[var(--brand)]">
                       {member.role}
                     </p>
                   </div>
@@ -443,7 +444,7 @@ export default async function MemberProfilePage({
             >
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[var(--line)] bg-[var(--bg-soft)]">
                 <Image
-                  src={item.entry.member.image}
+                  src={item.entry.member.thumbnail ?? item.entry.member.image}
                   alt={item.entry.member.name}
                   fill
                   className="object-cover"

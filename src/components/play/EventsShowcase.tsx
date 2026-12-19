@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import Image from "@/components/ChapterImage";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -28,21 +28,37 @@ function getCircularOffset(index: number, active: number, length: number) {
   return diff;
 }
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function EventsShowcase() {
+  const stage = useRef<HTMLDivElement>(null);
+  const visible = useInView(stage);
+  const prefersReduced = useReducedMotion();
   const years = Object.keys(eventArchive);
   const [activeYear, setActiveYear] = useState(years[0]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
   const [showFullArchive, setShowFullArchive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
 
   const items = eventArchive[activeYear] ?? [];
   const activeEvent = items[activeIndex] ?? items[0];
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) setIsPlaying(false);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setIsPlaying(!reduced.matches);
+    const updateTab = () => setTabHidden(document.hidden);
+    updateMotion();
+    updateTab();
+    reduced.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateTab);
+    return () => {
+      reduced.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateTab);
+    };
   }, []);
 
   useEffect(() => {
@@ -54,14 +70,16 @@ export function EventsShowcase() {
   }, []);
 
   useEffect(() => {
-    if (isMobile || !isPlaying || isPausedByHover || items.length <= 1) return;
-    const timer = window.setInterval(() => {
+    if (!visible || tabHidden || !isPlaying || isPausedByHover || items.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      setDirection(1);
       setActiveIndex((prev) => (prev + 1) % items.length);
     }, 3200);
-    return () => window.clearInterval(timer);
-  }, [isMobile, isPlaying, isPausedByHover, items.length]);
+    return () => window.clearTimeout(timer);
+  }, [visible, tabHidden, isPlaying, isPausedByHover, items.length, activeIndex, activeYear]);
 
   const handleYearChange = (year: string) => {
+    setDirection(1);
     setActiveYear(year);
     setActiveIndex(0);
     setShowFullArchive(false);
@@ -69,11 +87,13 @@ export function EventsShowcase() {
 
   const goPrev = () => {
     if (items.length <= 1) return;
+    setDirection(-1);
     setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
   };
 
   const goNext = () => {
     if (items.length <= 1) return;
+    setDirection(1);
     setActiveIndex((prev) => (prev + 1) % items.length);
   };
 
@@ -86,7 +106,7 @@ export function EventsShowcase() {
     >
       <div className="mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         {/* Header + Academic Year Tabs */}
-        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-6 flex flex-col gap-4 sm:mb-10 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
               <span className="h-2 w-2 rounded-full bg-[var(--coral)]" aria-hidden="true" />
@@ -140,8 +160,13 @@ export function EventsShowcase() {
         {/* Navy Lido Coverflow Showcase Stage */}
         {activeEvent && (
           <div
-            onMouseEnter={() => setIsPausedByHover(true)}
-            onMouseLeave={() => setIsPausedByHover(false)}
+            ref={stage}
+            onPointerMove={e => setIsPausedByHover(e.pointerType === "mouse" && !!(e.target as Element).closest("a") && window.matchMedia("(hover: hover)").matches)}
+            onTouchStart={() => setIsPausedByHover(false)}
+            onPointerLeave={() => setIsPausedByHover(false)}
+            onFocus={e => {
+              if (e.target.matches(":focus-visible") && !e.target.closest("[data-playback]")) setIsPlaying(false);
+            }}
             onKeyDown={(e) => {
               if (e.key === "ArrowLeft") goPrev();
               if (e.key === "ArrowRight") goNext();
@@ -159,30 +184,40 @@ export function EventsShowcase() {
               aria-hidden="true"
             />
 
-            <div className="relative grid items-center gap-8 sm:gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12">
+            <div className="relative grid min-w-0 grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12">
               {/* Left active event details */}
               <div className="flex flex-col justify-between lg:border-r-2 lg:border-[#F7F1E3]/15 lg:pr-10">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${activeYear}-${activeEvent.title}-${activeIndex}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <p className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[var(--sun)]">
-                      {activeEvent.date} {activeEvent.month} &middot; {activeYear}
-                    </p>
-                    <h3 className="mt-4 font-display text-[clamp(32px,3.8vw,50px)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-[#F7F1E3]">
-                      {activeEvent.title}
-                    </h3>
-                    <p className="mt-4 text-[14.5px] leading-[1.8] text-[#F7F1E3]/80">
-                      {activeEvent.description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
+                <div className="min-h-[172px] lg:min-h-[248px]">
+                  <AnimatePresence initial={false} mode="wait" custom={direction}>
+                    <motion.div
+                      key={`${activeYear}-${activeEvent.title}-${activeIndex}`}
+                      custom={direction}
+                      variants={{
+                        enter: (dir: number) =>
+                          prefersReduced ? { opacity: 0 } : { opacity: 0, y: dir * 12 },
+                        center: { opacity: 1, y: 0 },
+                        exit: (dir: number) =>
+                          prefersReduced ? { opacity: 0 } : { opacity: 0, y: dir * -10 },
+                      }}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={{ duration: prefersReduced ? 0.12 : 0.24, ease: EASE }}
+                    >
+                      <p className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[var(--sun)]">
+                        {activeEvent.date} {activeEvent.month} &middot; {activeYear}
+                      </p>
+                      <h3 className="mt-3 line-clamp-2 lg:mt-4 lg:line-clamp-none font-display text-[clamp(32px,3.8vw,50px)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-[#F7F1E3]">
+                        {activeEvent.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-[14px] leading-[1.6] text-[#F7F1E3]/85 lg:mt-4 lg:line-clamp-none lg:text-[14.5px] lg:leading-[1.8]">
+                        {activeEvent.description}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
 
-                <div className="mt-8">
+                <div className="mt-4 lg:mt-8">
                   <Link
                     href={`/events/${getEventSlug(activeYear, activeEvent)}`}
                     className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#071436] bg-[var(--sun)] px-5 py-3 text-[13px] font-bold text-[#0B2463] shadow-[4px_4px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
@@ -194,75 +229,139 @@ export function EventsShowcase() {
               </div>
 
               {/* Right Coverflow Poster Stack + Controls */}
-              <div className="flex flex-col">
-                <div className="relative flex h-[285px] items-center justify-center overflow-hidden sm:h-[380px]">
-                  {items.map((item, idx) => {
-                    if (isMobile && idx !== activeIndex) return null;
-                    const diff = getCircularOffset(idx, activeIndex, items.length);
-                    const absDiff = Math.abs(diff);
-                    if (absDiff > 2) return null;
+              <div className="order-first flex flex-col lg:order-last">
+                <div className="relative flex h-[268px] items-center justify-center overflow-hidden sm:h-[380px]">
+                  <AnimatePresence initial={false} custom={direction}>
+                    {items.map((item, idx) => {
+                      const diff = getCircularOffset(idx, activeIndex, items.length);
+                      const absDiff = Math.abs(diff);
+                      const isCenter = diff === 0;
+                      const isNextPreload = visible && idx === (activeIndex + 1) % items.length;
 
-                    const isCenter = diff === 0;
-                    const xOffset = diff * 108;
-                    const scale = isCenter ? 1 : absDiff === 1 ? 0.84 : 0.7;
-                    const opacity = isCenter ? 1 : absDiff === 1 ? 0.76 : 0.36;
-                    const zIndex = isCenter ? 30 : absDiff === 1 ? 20 : 10;
+                      if (isMobile) {
+                        if (!isCenter) return null;
+                        return (
+                          <motion.a
+                            key={`${activeYear}-${item.title}-${idx}`}
+                            href={`/events/${getEventSlug(activeYear, item)}`}
+                            aria-label={`Open details for ${item.title}`}
+                            custom={direction}
+                            variants={{
+                              enter: (dir: number) =>
+                                prefersReduced ? { opacity: 0 } : { x: dir * 36, opacity: 0, scale: 0.96 },
+                              center: { x: 0, opacity: 1, scale: 1 },
+                              exit: (dir: number) =>
+                                prefersReduced ? { opacity: 0 } : { x: dir * -36, opacity: 0, scale: 0.96 },
+                            }}
+                            initial="enter"
+                            animate="center"
+                            exit="exit"
+                            transition={{ duration: prefersReduced ? 0.12 : 0.42, ease: EASE }}
+                            style={{ zIndex: 30 }}
+                            className="group absolute aspect-[4/5] h-[255px] overflow-hidden rounded-2xl border-2 border-[var(--sun)] bg-[#0F3C93] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:h-[340px]"
+                          >
+                            <Image
+                              src={item.image}
+                              loading="eager"
+                              alt={item.title}
+                              fill
+                              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                              sizes="204px"
+                            />
+                          </motion.a>
+                        );
+                      }
 
-                    return (
-                      <motion.a
-                        key={`${activeYear}-${item.title}-${idx}`}
-                        href={`/events/${getEventSlug(activeYear, item)}`}
-                        onClick={(event) => {
-                          if (!isCenter) {
-                            event.preventDefault();
-                            setActiveIndex(idx);
+                      if (absDiff > 2) return null;
+
+                      const xOffset = diff * 108;
+                      const scale = isCenter ? 1 : absDiff === 1 ? 0.84 : 0.7;
+                      const opacity = isCenter ? 1 : absDiff === 1 ? 0.76 : 0.36;
+                      const zIndex = isCenter ? 30 : absDiff === 1 ? 20 : 10;
+
+                      return (
+                        <motion.a
+                          key={`${activeYear}-${item.title}-${idx}`}
+                          href={`/events/${getEventSlug(activeYear, item)}`}
+                          onClick={(event) => {
+                            if (!isCenter) {
+                              event.preventDefault();
+                              setDirection(diff >= 0 ? 1 : -1);
+                              setActiveIndex(idx);
+                            }
+                          }}
+                          aria-label={
+                            isCenter
+                              ? `Open details for ${item.title}`
+                              : `Select ${item.title}`
                           }
-                        }}
-                        aria-label={
-                          isCenter
-                            ? `Open details for ${item.title}`
-                            : `Select ${item.title}`
-                        }
-                        initial={false}
-                        animate={{
-                          x: xOffset,
-                          scale,
-                          opacity,
-                        }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 420,
-                          damping: 32,
-                        }}
-                        style={{ zIndex }}
-                        className={`group absolute aspect-[4/5] h-[255px] overflow-hidden rounded-2xl border-2 bg-[#0F3C93] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:h-[340px] ${
-                          isCenter
-                            ? "border-[var(--sun)] cursor-zoom-in"
-                            : "hidden border-white/25 cursor-pointer md:block"
-                        }`}
-                      >
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                          sizes="(max-width: 640px) 240px, 280px"
-                        />
-                        {!isCenter && (
-                          <div className="absolute inset-0 bg-[#0B2463]/40 transition-opacity group-hover:bg-[#0B2463]/15" />
-                        )}
-                      </motion.a>
-                    );
-                  })}
+                          custom={direction}
+                          variants={{
+                            enter: (dir: number) =>
+                              prefersReduced
+                                ? { opacity: 0 }
+                                : { x: xOffset + dir * 72, scale: 0.58, opacity: 0 },
+                            center: { x: xOffset, scale, opacity },
+                            exit: (dir: number) =>
+                              prefersReduced
+                                ? { opacity: 0 }
+                                : { x: xOffset - dir * 72, scale: 0.58, opacity: 0 },
+                          }}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          transition={
+                            prefersReduced
+                              ? { duration: 0.12 }
+                              : { type: "spring", stiffness: 250, damping: 30, mass: 0.9 }
+                          }
+                          style={{ zIndex }}
+                          className={`group absolute aspect-[4/5] h-[255px] overflow-hidden rounded-2xl border-2 bg-[#0F3C93] shadow-[0_24px_50px_rgba(0,0,0,0.48)] transition-[border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:h-[340px] ${
+                            isCenter
+                              ? "border-[var(--sun)] cursor-zoom-in"
+                              : "border-white/25 cursor-pointer"
+                          }`}
+                        >
+                          <Image
+                            src={item.image}
+                            loading={visible && (absDiff <= 2 || isNextPreload) ? "eager" : "lazy"}
+                            alt={item.title}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            sizes="272px"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className={`absolute inset-0 bg-[#0B2463]/45 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                              isCenter ? "opacity-0" : "opacity-100 group-hover:opacity-35"
+                            }`}
+                          />
+                        </motion.a>
+                      );
+                    })}
+                  </AnimatePresence>
+                  {/* Preload upcoming mobile poster silently so slide-in never flashes blank */}
+                  {isMobile && visible && items.length > 1 && (
+                    <span className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
+                      <Image
+                        src={items[(activeIndex + 1) % items.length].image}
+                        alt=""
+                        width={204}
+                        height={255}
+                        loading="eager"
+                      />
+                    </span>
+                  )}
                 </div>
 
                 {/* Stage progress & controls */}
-                <div className="mt-6 flex items-center gap-4">
+                <div className={items.length > 1 ? "mt-3 flex items-center gap-3 sm:mt-6 sm:gap-4" : "hidden"}>
                   <button
                     type="button"
                     onClick={() => setIsPlaying((v) => !v)}
                     aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-                    className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:inline-flex"
+                    data-playback
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
                   >
                     {isPlaying ? (
                       <Pause className="h-4 w-4" />
@@ -271,15 +370,15 @@ export function EventsShowcase() {
                     )}
                   </button>
 
-                  <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-white/15">
+                  <div className="relative hidden h-2 flex-1 overflow-hidden rounded-full bg-white/15 min-[360px]:block">
                     <motion.div
-                      className="h-full rounded-full bg-[var(--sun)]"
-                      animate={{ width: `${progressPct}%` }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full w-full origin-left rounded-full bg-[var(--sun)]"
+                      animate={{ scaleX: progressPct / 100 }}
+                      transition={{ duration: prefersReduced ? 0 : 0.45, ease: EASE }}
                     />
                   </div>
 
-                  <span className="shrink-0 font-mono text-[12px] font-bold tracking-wider text-[var(--sun)] tabular-nums">
+                  <span className="mx-auto shrink-0 font-mono text-[12px] font-bold tracking-wider text-[var(--sun)] tabular-nums">
                     {pad2(activeIndex + 1)} / {pad2(items.length)}
                   </span>
 
@@ -288,7 +387,7 @@ export function EventsShowcase() {
                       type="button"
                       onClick={goPrev}
                       aria-label="Previous event"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -296,7 +395,7 @@ export function EventsShowcase() {
                       type="button"
                       onClick={goNext}
                       aria-label="Next event"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#F7F1E3]/25 bg-white/10 text-[#F7F1E3] transition hover:border-[var(--sun)] hover:bg-[var(--sun)] hover:text-[#0B2463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

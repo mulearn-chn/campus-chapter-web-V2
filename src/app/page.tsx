@@ -34,8 +34,8 @@ async function getPortalUpcomingEvents(): Promise<UpcomingEvent[] | undefined> {
       }>;
     };
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    // Interpret date-only events in the campus time zone even on UTC hosts.
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 
     const items = (json.events ?? [])
       .filter((ev) => ev.status === "published")
@@ -45,7 +45,7 @@ async function getPortalUpcomingEvents(): Promise<UpcomingEvent[] | undefined> {
           : null;
         const dayDiff =
           start && !Number.isNaN(start.getTime())
-            ? Math.round((start.getTime() - today.getTime()) / 86_400_000)
+            ? Math.round((start.getTime() - Date.parse(today + "T00:00:00")) / 86_400_000)
             : Number.POSITIVE_INFINITY;
 
         return { ev, dayDiff };
@@ -65,7 +65,9 @@ async function getPortalUpcomingEvents(): Promise<UpcomingEvent[] | undefined> {
           posterUrl: ev.poster_url || undefined,
           rsvpUrl: formSlug
             ? `${portalUrl}/f/${encodeURIComponent(formSlug)}`
-            : undefined,
+            : ev.registration_open && /^https?:\/\//i.test(ev.registration_url ?? "")
+              ? ev.registration_url ?? undefined
+              : undefined,
           status: dayDiff <= 0 ? "running" : "coming-soon",
         };
       });

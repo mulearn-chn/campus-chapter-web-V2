@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import Image from "@/components/ChapterImage";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { execomGroups, type ExecomMember } from "@/lib/data";
 import { memberSlug } from "@/lib/team";
@@ -39,14 +38,14 @@ function WireHeader({
   return (
     <div>
       <div className="mb-3 flex items-baseline gap-2.5">
-        <h3 className="font-display text-[22px] font-black uppercase tracking-wide text-[var(--ink)]">
+        <h3 className="font-display text-[19px] font-black uppercase tracking-wide sm:text-[22px] text-[var(--ink)]">
           {title}
         </h3>
         <span className="font-word text-[13px] tabular-nums text-[var(--coral)]">
           {pad2(count)}
         </span>
         {scrollable && (
-          <span className="ml-auto font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] md:hidden">
+          <span className="ml-auto shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--ink-muted)] lg:hidden">
             Swipe &rarr;
           </span>
         )}
@@ -79,16 +78,11 @@ type CardProps = {
 function LeadershipCard({ member, index, tabIndex }: CardProps) {
   const tilt = TILTS[index % TILTS.length];
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex flex-col items-center pt-3"
-    >
+    <div className="relative flex flex-col items-center pt-3">
       <LanyardClip />
       <Link
         href={`/team/${memberSlug(member.name)}`}
+        prefetch={false}
         tabIndex={tabIndex}
         aria-label={`View ${member.name}'s profile`}
         className={`group w-[245px] rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-3.5 text-left shadow-[5px_5px_0_var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:rotate-0 hover:shadow-[7px_7px_0_var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[265px] ${tilt}`}
@@ -104,11 +98,11 @@ function LeadershipCard({ member, index, tabIndex }: CardProps) {
 
         <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-xl border-2 border-[var(--ink)] bg-[var(--bg-soft)]">
           <Image
-            src={member.image}
+            src={member.thumbnail ?? member.image}
             alt={member.name}
-            fill
-            className="object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
-            sizes="265px"
+            width={265}
+            height={278}
+            className="h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span
@@ -120,15 +114,15 @@ function LeadershipCard({ member, index, tabIndex }: CardProps) {
         </div>
 
         <div className="mt-3.5 px-0.5">
-          <h4 className="truncate font-display text-[22px] font-black uppercase leading-none text-[var(--ink)]">
+          <h4 className="font-display text-[22px] font-black uppercase leading-none text-[var(--ink)]">
             {member.name}
           </h4>
-          <p className="mt-1.5 truncate font-mono text-[11.5px] font-semibold text-[var(--brand)]">
+          <p className="mt-1.5 font-mono text-[11.5px] font-semibold text-[var(--brand)]">
             {member.role}
           </p>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
@@ -139,6 +133,7 @@ function LeadCard({ member, index, tabIndex }: CardProps) {
       <LanyardClip />
       <Link
         href={`/team/${memberSlug(member.name)}`}
+        prefetch={false}
         tabIndex={tabIndex}
         aria-label={`View ${member.name}'s profile`}
         className={`group w-[212px] shrink-0 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-3 text-left shadow-[4px_4px_0_var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:rotate-0 hover:shadow-[6px_6px_0_var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[228px] ${tilt}`}
@@ -154,11 +149,11 @@ function LeadCard({ member, index, tabIndex }: CardProps) {
 
         <div className="relative aspect-square w-full overflow-hidden rounded-xl border-2 border-[var(--ink)] bg-[var(--bg-soft)]">
           <Image
-            src={member.image}
+            src={member.thumbnail ?? member.image}
             alt={member.name}
-            fill
-            className="object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
-            sizes="228px"
+            width={228}
+            height={228}
+            className="h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span className="pointer-events-none absolute bottom-2 right-2 inline-flex h-7 w-7 scale-90 items-center justify-center rounded-full border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] shadow-[2px_2px_0_#0B2463] transition-all duration-300 group-hover:scale-105">
@@ -167,10 +162,10 @@ function LeadCard({ member, index, tabIndex }: CardProps) {
         </div>
 
         <div className="mt-3 px-0.5">
-          <h4 className="truncate font-display text-[20px] font-black uppercase leading-none text-[var(--ink)]">
+          <h4 className="font-display text-[20px] font-black uppercase leading-none text-[var(--ink)]">
             {member.name}
           </h4>
-          <p className="mt-1 truncate font-mono text-[11px] font-semibold text-[var(--brand)]">
+          <p className="mt-1 font-mono text-[11px] font-semibold text-[var(--brand)]">
             {member.role}
           </p>
         </div>
@@ -186,6 +181,7 @@ function CoreHangingCard({ member, index, tabIndex }: CardProps) {
       <LanyardClip />
       <Link
         href={`/team/${memberSlug(member.name)}`}
+        prefetch={false}
         tabIndex={tabIndex}
         aria-label={`View ${member.name}'s profile`}
         className={`group w-[206px] shrink-0 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-3 text-left shadow-[4px_4px_0_var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:rotate-0 hover:shadow-[6px_6px_0_var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[222px] ${tilt}`}
@@ -201,11 +197,11 @@ function CoreHangingCard({ member, index, tabIndex }: CardProps) {
 
         <div className="relative aspect-square w-full overflow-hidden rounded-xl border-2 border-[var(--ink)] bg-[var(--bg-soft)]">
           <Image
-            src={member.image}
+            src={member.thumbnail ?? member.image}
             alt={member.name}
-            fill
-            className="object-cover saturate-[0.94] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08] group-hover:saturate-110"
-            sizes="222px"
+            width={222}
+            height={222}
+            className="h-full w-full object-cover saturate-[0.94] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08] group-hover:saturate-110"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span className="pointer-events-none absolute bottom-2 right-2 inline-flex h-7 w-7 scale-90 items-center justify-center rounded-full border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] shadow-[2px_2px_0_#0B2463] transition-all duration-300 group-hover:scale-105">
@@ -214,10 +210,10 @@ function CoreHangingCard({ member, index, tabIndex }: CardProps) {
         </div>
 
         <div className="mt-3 px-0.5">
-          <h4 className="truncate font-display text-[19px] font-black uppercase leading-none text-[var(--ink)]">
+          <h4 className="font-display text-[19px] font-black uppercase leading-none text-[var(--ink)]">
             {member.name}
           </h4>
-          <p className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
+          <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
             {member.role}
           </p>
         </div>
@@ -240,6 +236,7 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
       <LanyardClip />
       <Link
         href={`/team/${memberSlug(member.name)}`}
+        prefetch={false}
         tabIndex={tabIndex}
         aria-label={`View ${member.name}'s profile`}
         className="group w-[215px] shrink-0 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-3.5 text-left shadow-[4px_4px_0_var(--ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[6px_6px_0_var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] sm:w-[228px]"
@@ -256,11 +253,11 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
         <div className="relative mx-auto w-full">
           <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-2 border-[var(--ink)] bg-[var(--bg-soft)] transition-colors duration-300">
             <Image
-              src={member.image}
+              src={member.thumbnail ?? member.image}
               alt={member.name}
-              fill
-              className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-1 group-hover:scale-[1.09]"
-              sizes="200px"
+              width={200}
+              height={200}
+              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-1 group-hover:scale-[1.09]"
             />
           </div>
           <span
@@ -272,10 +269,10 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
         </div>
 
         <div className="mt-3.5 text-center">
-          <h4 className="truncate font-display text-[20px] font-black uppercase leading-none text-[var(--ink)]">
+          <h4 className="font-display text-[20px] font-black uppercase leading-none text-[var(--ink)]">
             {member.name}
           </h4>
-          <p className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
+          <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
             {member.role}
           </p>
         </div>
@@ -284,14 +281,116 @@ function IgLeadCard({ member, index, tabIndex }: CardProps) {
   );
 }
 
+function MemberRow({ title, members, Card, right = false, running }: {
+  title: string;
+  members: ExecomMember[];
+  Card: React.ComponentType<CardProps>;
+  right?: boolean;
+  running: boolean;
+}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const previousWidth = useRef(0);
+
+  useEffect(() => {
+    const row = scroller.current!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const controller = new AbortController();
+    const options = { signal: controller.signal, passive: true };
+    let width = previousWidth.current;
+    let position = row.scrollLeft;
+    let previous = 0;
+    let frame = 0;
+    let visible = false;
+    let hovered = false;
+    let touching = false;
+    let focused = false;
+    let resumeAt = 0;
+
+    // A native scroll container lets swipes and keyboard focus use browser scrolling.
+    // Keep the subpixel remainder so slow motion also works at high refresh rates.
+    function tick(now: number) {
+      const elapsed = Math.min(50, now - previous);
+      previous = now;
+      const actual = row.scrollLeft;
+      if (Math.abs(actual - position) > 1) {
+        position = actual;
+        resumeAt = now + 1200;
+      }
+      if (!touching && !hovered && now >= resumeAt && width && !focused) {
+        position += (right ? -1 : 1) * elapsed * 0.038;
+        if (position < width * 0.5) position += width;
+        if (position >= width * 1.5) position -= width;
+        row.scrollLeft = position;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      cancelAnimationFrame(frame);
+      if (!visible || !running || reduced.matches || document.hidden) return;
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function measure() {
+      const first = row.firstElementChild as HTMLElement;
+      const size = first.offsetWidth;
+      if (size === width) return;
+      previousWidth.current = width = size;
+      // Start on the middle copy. With reduced motion only that copy is displayed.
+      position = width;
+      row.scrollLeft = position;
+    }
+
+    const resize = new ResizeObserver(measure);
+    resize.observe(row.firstElementChild!);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(row);
+    row.addEventListener("focusin", e => { focused = (e.target as HTMLElement).matches(":focus-visible"); }, options);
+    row.addEventListener("focusout", () => { focused = false; }, options);
+    row.addEventListener("pointermove", e => {
+      hovered = e.pointerType === "mouse" && window.matchMedia("(hover: hover)").matches;
+    }, options);
+    row.addEventListener("pointerleave", () => { hovered = false; }, options);
+    row.addEventListener("touchstart", () => { hovered = false; touching = true; }, options);
+    const release = () => {
+      touching = false;
+      resumeAt = performance.now() + 1500;
+    };
+    row.addEventListener("touchend", release, options);
+    row.addEventListener("touchcancel", release, options);
+    document.addEventListener("visibilitychange", sync, options);
+    reduced.addEventListener("change", sync, options);
+    return () => {
+      controller.abort();
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+    };
+  }, [right, running]);
+
+  return (
+    <div>
+      <WireHeader title={title} count={members.length} scrollable />
+      <div ref={scroller} className="execom-marquee-group" role="region" aria-label={title}>
+        {Array.from({ length: members.length === 3 ? 4 : 3 }, (_, copy) => (
+          <div className="team-row" key={copy} aria-hidden={copy !== 1}>
+            {members.map((member, index) => (
+              <Card key={member.name} member={member} index={index} tabIndex={copy !== 1 ? -1 : undefined} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ExeComSection() {
   const [marqueeRunning, setMarqueeRunning] = useState(true);
   const { leadership, leads, core, igLeads } = execomGroups;
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) setMarqueeRunning(false);
-  }, []);
 
   return (
     <section
@@ -299,12 +398,12 @@ export function ExeComSection() {
       className="mobile-section lido-tile-bg relative border-t-2 border-[var(--ink)] bg-[var(--bg-soft)]"
     >
       <div className="mx-auto w-full max-w-[1400px] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-        <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-7 flex flex-col gap-4 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
               <span className="h-2 w-2 rounded-full bg-[var(--coral)]" aria-hidden="true" />
               <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em]">
-                Lifeguards &amp; Crew · <span className="normal-case">µ</span>Learn CHN
+                <span className="hidden sm:inline">Lifeguards &amp; </span>Crew · <span className="normal-case">µ</span>Learn CHN
               </p>
             </div>
             <h2 className="font-display text-[clamp(38px,5.4vw,68px)] font-black uppercase leading-[0.94] tracking-[-0.01em] text-[var(--ink)]">
@@ -312,10 +411,10 @@ export function ExeComSection() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center justify-between gap-3">
             <div className="text-left lg:text-right">
               <p className="text-[13px] text-[var(--ink-muted)]">
-                Open any pass for the full member profile.
+                Tap a pass to meet a member.
               </p>
               <Link
                 href="/#connect"
@@ -332,7 +431,7 @@ export function ExeComSection() {
                 marqueeRunning ? "Pause team scroll" : "Resume team scroll"
               }
               title={marqueeRunning ? "Pause team scroll" : "Resume team scroll"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[var(--ink)] bg-[var(--sun)] text-[#0B2463] shadow-[3px_3px_0_var(--ink)] transition hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+              className="team-scroll-toggle hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl motion-safe:inline-flex border-2 border-[var(--ink)] bg-[var(--sun)] text-[#0B2463] shadow-[3px_3px_0_var(--ink)] transition hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
             >
               {marqueeRunning ? (
                 <Pause className="h-4 w-4" />
@@ -343,120 +442,13 @@ export function ExeComSection() {
           </div>
         </div>
 
-        <div className="space-y-14">
-          <div className="space-y-12 rounded-[2rem] border-2 border-[var(--ink)] bg-[var(--bg)] p-5 shadow-[6px_6px_0_var(--ink)] sm:p-7 lg:p-8">
-            <div>
-              <WireHeader title="Chapter leadership" count={leadership.length} />
-              <div className="-mt-[3px] flex flex-wrap items-start justify-center gap-6 sm:gap-8">
-                {leadership.map((member, idx) => (
-                  <LeadershipCard
-                    key={member.name}
-                    member={member}
-                    index={idx}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div className="border-t-2 border-[var(--line)] pt-10">
-              <WireHeader title="Core team leads" count={leads.length} scrollable />
-              <div className="execom-marquee-group -mt-[3px] overflow-x-auto pb-3 pt-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <div
-                  className="execom-marquee-track-reverse gap-5 sm:gap-6"
-                  style={{
-                    animationPlayState: marqueeRunning ? "running" : "paused",
-                  }}
-                >
-                  {[0, 1].map((dup) => (
-                    <div
-                      key={dup}
-                      aria-hidden={dup === 1}
-                      className={
-                        dup === 1
-                          ? "hidden items-start gap-5 sm:gap-6 md:flex"
-                          : "flex items-start gap-5 sm:gap-6"
-                      }
-                    >
-                      {leads.map((member, idx) => (
-                        <LeadCard
-                          key={`${dup}-${member.name}`}
-                          member={member}
-                          index={idx}
-                          tabIndex={dup === 1 ? -1 : undefined}
-                        />
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+        <div className="space-y-8 lg:space-y-14">
+          <div className="space-y-6 rounded-[1.5rem] border-2 border-[var(--ink)] bg-[var(--bg)] p-3 shadow-[5px_5px_0_var(--ink)] sm:rounded-[2rem] sm:p-6 lg:space-y-12 lg:p-8">
+            <MemberRow title="Chapter leadership" members={leadership} Card={LeadershipCard} running={marqueeRunning} right />
+            <MemberRow title="Core team leads" members={leads} Card={LeadCard} running={marqueeRunning} />
           </div>
-
-          <div>
-            <WireHeader title="Core team" count={core.length} scrollable />
-            <div className="execom-marquee-group -mt-[3px] overflow-x-auto pb-3 pt-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <div
-                className="execom-marquee-track gap-5 sm:gap-6"
-                style={{
-                  animationPlayState: marqueeRunning ? "running" : "paused",
-                }}
-              >
-                {[0, 1].map((dup) => (
-                  <div
-                    key={dup}
-                    aria-hidden={dup === 1}
-                    className={
-                      dup === 1
-                        ? "hidden items-start gap-5 sm:gap-6 md:flex"
-                        : "flex items-start gap-5 sm:gap-6"
-                    }
-                  >
-                    {core.map((member, idx) => (
-                      <CoreHangingCard
-                        key={`${dup}-${member.name}`}
-                        member={member}
-                        index={idx}
-                        tabIndex={dup === 1 ? -1 : undefined}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <WireHeader title="Interest group leads" count={igLeads.length} scrollable />
-            <div className="execom-marquee-group -mt-[3px] overflow-x-auto pb-3 pt-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <div
-                className="execom-marquee-track-reverse gap-5 sm:gap-6"
-                style={{
-                  animationPlayState: marqueeRunning ? "running" : "paused",
-                }}
-              >
-                {[0, 1].map((dup) => (
-                  <div
-                    key={dup}
-                    aria-hidden={dup === 1}
-                    className={
-                      dup === 1
-                        ? "hidden items-start gap-5 sm:gap-6 md:flex"
-                        : "flex items-start gap-5 sm:gap-6"
-                    }
-                  >
-                    {igLeads.map((member, idx) => (
-                      <IgLeadCard
-                        key={`${dup}-${member.name}`}
-                        member={member}
-                        index={idx}
-                        tabIndex={dup === 1 ? -1 : undefined}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <MemberRow title="Core team" members={core} Card={CoreHangingCard} running={marqueeRunning} right />
+          <MemberRow title="Interest group leads" members={igLeads} Card={IgLeadCard} running={marqueeRunning} />
         </div>
       </div>
     </section>

@@ -12,14 +12,13 @@ export function ScrollProgress() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-[115] h-[4px] bg-transparent"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[45] h-[3px] bg-transparent"
       aria-hidden="true"
     >
       <motion.div
         style={{
           scaleX,
-          background:
-            "linear-gradient(90deg, var(--coral) 0%, var(--sun) 50%, var(--mint) 100%)",
+          background: "var(--sun)",
         }}
         className="h-full w-full origin-left"
       />

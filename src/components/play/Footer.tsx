@@ -10,17 +10,15 @@ import {
   GraduationCap,
   Heart,
   Instagram,
-  Layers,
   Linkedin,
   Mail,
   MapPin,
   Rocket,
   ShieldCheck,
-  Sparkles,
   Terminal,
   Users,
 } from "lucide-react";
-import { chapter } from "@/lib/data";
+import { chapter, interestGroups } from "@/lib/data";
 import { MuSymbol, MulearnChnLogo, MulearnLogo } from "../Logo";
 
 function DiscordIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -61,13 +59,14 @@ const tickerPillars = [
 ];
 
 const chapterLinks = [
-  { label: "About Chapter", href: "#about" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Events Corner", href: "#upcoming" },
-  { label: "Events Archive", href: "#events" },
-  { label: "Interest Groups", href: "#interest-groups" },
-  { label: "Gallery & Feed", href: "#gallery" },
-  { label: "ExeCom Team", href: "#team" },
+  { label: "About", href: "/#about" },
+  { label: "Achievements", href: "/#achievements" },
+  { label: "Upcoming events", href: "/#upcoming" },
+  { label: "Event archive", href: "/#events" },
+  { label: "Learning tracks", href: "/#interest-groups" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "ExeCom", href: "/#team" },
+  { label: "Connect", href: "/#connect" },
 ];
 
 const resourceLinks = [
@@ -81,16 +80,17 @@ const resourceLinks = [
 
 export function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (location.hash) window.history.replaceState(window.history.state, "", location.pathname + location.search);
+    window.scrollTo({ top: 0 });
   };
 
   return (
     <footer className="relative overflow-hidden border-t-2 border-[var(--ink)] bg-[var(--bg)] text-[var(--ink)]">
       {/* Top chapter crest strip */}
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-8">
+      <div className="mx-auto hidden max-w-[1400px] px-4 py-7 lg:block sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(260px,34%)_1fr] items-center gap-6">
           {/* Left: Multi-element Campus Identity Composition */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <div className="hidden flex-wrap items-center justify-start gap-3 lg:flex">
             <div className="relative inline-flex items-center gap-3 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] px-3.5 py-2.5 shadow-[4px_4px_0_var(--ink)]">
               <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#0B2463] bg-[var(--sun)]">
                 <MuSymbol className="h-4 w-auto" variant="color" />
@@ -112,7 +112,7 @@ export function Footer() {
             <div className="flex flex-col gap-1.5">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ink)] bg-[var(--bg-elev)] px-2.5 py-1 font-mono text-[10px] font-bold text-[var(--ink)]">
                 <Terminal className="h-3 w-3 text-[var(--coral)]" />
-                <span>5 Interest Groups</span>
+                <span>{interestGroups.length} Interest Groups</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ink)] bg-[var(--bg-elev)] px-2.5 py-1 font-mono text-[10px] font-bold text-[var(--ink)]">
                 <MapPin className="h-3 w-3 text-[var(--brand)]" />
@@ -125,12 +125,12 @@ export function Footer() {
           <div className="flex flex-col items-center text-center">
             <MulearnChnLogo className="h-11 sm:h-12 w-auto" variant="auto" />
             <p className="mt-3 text-sm font-medium text-[var(--ink-muted)] max-w-md leading-relaxed">
-              Students learning together. Building together. Shipping together.
+              A peer learning community at College of Engineering Chengannur.
             </p>
           </div>
 
           {/* Right: Clean geometric CEC campus emblem */}
-          <div className="flex items-center justify-center md:justify-end gap-3.5">
+          <div className="hidden items-center justify-end gap-3.5 lg:flex">
             <div className="text-center md:text-right">
               <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-[var(--coral)]">
                 Est. 1993
@@ -187,6 +187,7 @@ export function Footer() {
             return (
               <div
                 key={`${item.label}-${idx}`}
+                aria-hidden={idx >= tickerPillars.length}
                 className="flex items-center gap-3 px-6 border-r-2 border-[#0B2463]/20 whitespace-nowrap"
               >
                 <Icon className="h-4 w-4 text-[var(--coral)] shrink-0" />
@@ -218,7 +219,7 @@ export function Footer() {
           <span
             className="font-word uppercase tracking-[-0.02em] whitespace-nowrap translate-y-[18%]"
             style={{
-              fontSize: "clamp(72px, 14.5vw, 220px)",
+              fontSize: "clamp(38px, 14vw, 220px)",
               backgroundImage:
                 "linear-gradient(180deg, rgba(255,200,61,0.16) 0%, rgba(27,95,208,0.06) 78%, transparent 100%)",
               WebkitBackgroundClip: "text",
@@ -230,12 +231,12 @@ export function Footer() {
           </span>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-9 sm:pt-16 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-12 md:gap-6 xl:gap-10">
             {/* Brand column */}
-            <div className="md:col-span-5 lg:col-span-4 space-y-6">
+            <div className="col-span-2 md:col-span-5 lg:col-span-4 space-y-5">
               <div className="flex items-center gap-3">
-                <MulearnLogo className="h-5 w-auto" variant="white" />
+                <MulearnLogo className="h-7 w-auto" variant="white" />
                 <span className="h-4 w-[2px] bg-white/25" aria-hidden="true" />
                 <div className="leading-tight">
                   <p className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--sun)]">
@@ -248,14 +249,10 @@ export function Footer() {
               </div>
 
               <p className="text-sm leading-[1.8] text-[#F7F1E3]/80 max-w-sm">
-                College of Engineering Chengannur&apos;s official chapter of the GTech{" "}
-                <span className="normal-case">µ</span>Learn Foundation — empowering students through peer learning circles, hands-on workshops, and public proof of work.
+                Official GTech µLearn campus chapter at College of Engineering Chengannur, Kerala.
               </p>
 
               <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--sun)] mb-3">
-                  Socials &amp; Channels
-                </p>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={chapter.discordUrl}
@@ -263,9 +260,9 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label="Discord Community"
                     title="Discord Community"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#071436] bg-[#F7F1E3] text-[#0B2463] shadow-[2px_2px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)]"
+                    className="footer-social bg-[#5865F2]"
                   >
-                    <DiscordIcon className="h-4 w-4" />
+                    <DiscordIcon className="h-5 w-5" />
                   </a>
                   <a
                     href={chapter.whatsappUrl}
@@ -273,9 +270,9 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label="WhatsApp Official Channel"
                     title="WhatsApp Official Channel"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#071436] bg-[var(--mint)] text-[#0B2463] shadow-[2px_2px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)]"
+                    className="footer-social bg-[#128C4B]"
                   >
-                    <WhatsAppIcon className="h-4 w-4" />
+                    <WhatsAppIcon className="h-5 w-5" />
                   </a>
                   <a
                     href={chapter.instagramUrl}
@@ -283,9 +280,9 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label="Instagram"
                     title="Instagram"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#071436] bg-[#F7F1E3] text-[#0B2463] shadow-[2px_2px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
+                    className="footer-social bg-gradient-to-tr from-[#ffb72b] via-[#e1306c] to-[#833ab4]"
                   >
-                    <Instagram className="h-4 w-4" />
+                    <Instagram className="h-5 w-5" />
                   </a>
                   <a
                     href={chapter.linkedinUrl}
@@ -293,17 +290,17 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
                     title="LinkedIn"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#071436] bg-[#F7F1E3] text-[#0B2463] shadow-[2px_2px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)]"
+                    className="footer-social bg-[#0A66C2]"
                   >
-                    <Linkedin className="h-4 w-4" />
+                    <Linkedin className="h-5 w-5" />
                   </a>
                   <a
                     href={`mailto:${chapter.email}`}
                     aria-label="Email"
                     title="Email"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#071436] bg-[#F7F1E3] text-[#0B2463] shadow-[2px_2px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sun)]"
+                    className="footer-social bg-[#d64537]"
                   >
-                    <Mail className="h-4 w-4" />
+                    <Mail className="h-5 w-5" />
                   </a>
                 </div>
               </div>
@@ -311,15 +308,15 @@ export function Footer() {
 
             {/* Chapter sections column */}
             <div className="md:col-span-3 lg:col-span-2">
-              <p className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--sun)] mb-4">
+              <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-[var(--sun)] mb-1 lg:mb-4">
                 Explore
               </p>
-              <ul className="space-y-3">
+              <ul className="lg:space-y-2">
                 {chapterLinks.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="group flex items-center justify-between border-b border-white/15 pb-2 text-[13px] text-[#F7F1E3]/80 transition-colors hover:border-[var(--sun)] hover:text-[var(--sun)]"
+                      className="group flex items-center justify-between border-b border-white/15 min-h-11 text-[13px] lg:min-h-0 lg:pb-2 text-[#F7F1E3]/80 transition-colors hover:border-[var(--sun)] hover:text-[var(--sun)]"
                     >
                       <span>{item.label}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#F7F1E3]/50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--sun)]" />
@@ -331,17 +328,17 @@ export function Footer() {
 
             {/* Resources & External Links column */}
             <div className="md:col-span-4 lg:col-span-3">
-              <p className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--sun)] mb-4">
-                Network &amp; Contact
+              <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-[var(--sun)] mb-1 lg:mb-4">
+                Network
               </p>
-              <ul className="space-y-3">
+              <ul className="lg:space-y-2">
                 {resourceLinks.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between border-b border-white/15 pb-2 text-[13px] text-[#F7F1E3]/80 transition-colors hover:border-[var(--sun)] hover:text-[var(--sun)]"
+                      className="group flex items-center justify-between border-b border-white/15 min-h-11 text-[13px] lg:min-h-0 lg:pb-2 text-[#F7F1E3]/80 transition-colors hover:border-[var(--sun)] hover:text-[var(--sun)]"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-[#F7F1E3]/50 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--sun)]" />
@@ -351,67 +348,37 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${chapter.email}`}
-                    className="group flex items-center justify-between border-b border-white/15 pb-2 text-[13px] text-[#F7F1E3]/80 transition-colors hover:border-[var(--sun)] hover:text-[var(--sun)]"
+                    className="group flex items-center justify-between border-b border-white/15 min-h-11 text-[13px] lg:min-h-0 lg:pb-2 text-[#F7F1E3]/80 transition-colors hover:border-[var(--sun)] hover:text-[var(--sun)]"
                   >
-                    <span className="truncate">{chapter.email}</span>
+                    <span className="hidden [overflow-wrap:anywhere] md:inline">{chapter.email}</span>
+                    <span className="md:hidden">Email us</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#F7F1E3]/50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--sun)]" />
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Right column: Back to Top + Architectural Chapter Manifesto Card */}
-            <div className="md:col-span-12 lg:col-span-3 flex flex-col justify-between gap-5">
-              <div className="flex lg:justify-end">
-                <button
-                  type="button"
-                  onClick={scrollToTop}
-                  className="group inline-flex items-center gap-2 rounded-full border-2 border-[#071436] bg-[var(--sun)] px-4 py-2 text-xs font-bold text-[#0B2463] shadow-[3px_3px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
-                >
-                  <span>Back to Top</span>
-                  <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
-                </button>
-              </div>
-
-              <div className="rounded-3xl border-2 border-[#071436] bg-[#1B5FD0] p-5 text-[#F7F1E3] shadow-[5px_5px_0_#071436]">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-[var(--sun)]">
-                    <Sparkles className="h-3 w-3" />
-                    Chapter Ethos
-                  </span>
-                  <Layers className="h-3.5 w-3.5 text-[#F7F1E3]/70" />
-                </div>
-
-                <p className="font-display text-3xl font-black uppercase leading-[0.95] text-[#F7F1E3]">
-                  Small circles.
-                  <br />
-                  <span className="text-[var(--sun)]">Real proof of work.</span>
-                </p>
-
-                <div className="mt-4 pt-3.5 border-t border-white/20 flex items-center gap-2 font-mono text-xs text-[#F7F1E3]/85">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--sun)] shrink-0" />
-                  <span className="truncate">{chapter.name}</span>
-                </div>
-              </div>
-            </div>
+            <a href={chapter.joinUrl} target="_blank" rel="noopener noreferrer"
+              className="footer-invite group col-span-2 flex items-center justify-between gap-3 self-start rounded-3xl border-2 border-[#071436] bg-[var(--pool)] p-4 sm:p-6 md:col-span-12 lg:col-span-3 lg:flex-col lg:items-start lg:p-5">
+              <p className="font-display text-[clamp(21px,6vw,32px)] font-black uppercase leading-none lg:text-[clamp(24px,2.2vw,32px)]">
+                Learn in public.<br /><span className="text-[var(--sun)]">Build together.</span>
+              </p>
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-[var(--cream)] px-3 text-xs font-bold text-[var(--navy)] transition-colors group-hover:bg-[var(--mint)] sm:px-4 sm:text-sm lg:mt-2">
+                Join µLearn <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </a>
           </div>
 
           {/* Bottom bar */}
-          <div className="mt-14 pt-6 border-t border-white/15 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between font-mono text-[11px] text-[#F7F1E3]/75">
-            <p>
-              © {new Date().getFullYear()} <span className="normal-case">µ</span>Learn CHN Chapter. All rights reserved.
-            </p>
-
-            <p className="inline-flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[var(--mint)]" aria-hidden="true" />
-              <span>
-                Built for <span className="text-[var(--sun)] font-bold">CEC Chengannur</span>
-              </span>
-            </p>
-
-            <p className="text-[10px] tracking-[0.18em] uppercase text-[var(--sun)]">
-              Powered by GTech <span className="normal-case">µ</span>Learn
-            </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/20 pt-5 font-mono text-xs text-white/80 lg:mt-12">
+            <button type="button" onClick={scrollToTop}
+              className="order-first mx-auto mb-2 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[#071436] bg-[var(--sun)] px-4 font-sans text-sm font-bold text-[var(--navy)] shadow-[3px_3px_0_#071436] transition-transform hover:-translate-y-1 hover:bg-[var(--mint)] sm:order-last sm:mb-0 sm:ml-auto sm:mr-16">
+              Back to Top <ArrowUp size={16} />
+            </button>
+            <div className="flex w-full flex-wrap justify-center gap-x-4 gap-y-1 sm:w-auto">
+              <span>© {new Date().getFullYear()} µLearn CHN</span>
+              <span className="text-[var(--sun)]">Powered by GTech µLearn</span>
+            </div>
           </div>
         </div>
       </div>

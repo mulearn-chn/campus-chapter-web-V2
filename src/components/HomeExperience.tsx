@@ -3,8 +3,8 @@
 import type { UpcomingEvent } from "@/lib/data";
 import type { LiveChapterStats } from "@/lib/mulearn";
 import { ScrollProgress } from "./ScrollProgress";
+import { ChapterSplash } from "./ChapterSplash";
 import { Navbar } from "./Navbar";
-import { ChatbotTrigger } from "./ChatbotTrigger";
 import { HomePlay } from "./HomePlay";
 
 export function HomeExperience({
@@ -16,9 +16,9 @@ export function HomeExperience({
 }) {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <ChapterSplash reveal />
       <ScrollProgress />
       <Navbar />
-      <ChatbotTrigger />
       <HomePlay
         liveStats={liveStats}
         portalUpcomingEvents={portalUpcomingEvents}

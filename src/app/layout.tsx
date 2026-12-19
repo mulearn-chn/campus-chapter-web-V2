@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { PageLoader } from "@/components/PageLoader";
+import { ChatbotTrigger } from "@/components/ChatbotTrigger";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,16 +33,15 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Titan+One&display=swap"
-          rel="stylesheet"
-        />
+        {/* Keep absolutely positioned media inside their frames even if the CSS bundle fails. */}
+        <style>{":where(.relative) { position: relative; }"}</style>
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="preload" href="/fonts/titanone.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bigshouldersdisplay.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        <PageLoader />
         {children}
+        <ChatbotTrigger />
       </body>
     </html>
   );

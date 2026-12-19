@@ -1,10 +1,10 @@
-import { chapter } from "./data";
+import { chapter, interestGroups } from "./data";
 
 export type LiveChapterStats = {
   students: string;
   karma: string;
   interestGroups: string;
-  rank: string;
+  rank: string | null;
   monthlyRank: string | null;
   monthlyKarma: number | null;
   monthlyStudents: number | null;
@@ -65,10 +65,10 @@ type RawDashboardCollege = {
   no_of_lc?: { lc_count?: number };
 };
 
-const CHN_PATTERN = /chengannur/i;
+const CHN_PATTERN = /^college of engineering[ ,]+chengannur$/i;
 
 function isChnCollege(code?: string, title?: string): boolean {
-  return code?.toUpperCase() === "CHN" || CHN_PATTERN.test(title ?? "");
+  return code ? code.trim().toUpperCase() === chapter.code : CHN_PATTERN.test(title?.trim() ?? "");
 }
 
 function formatKarmaCompact(karma: number): string {
@@ -86,7 +86,7 @@ async function fetchJson<T>(url: string, headers?: HeadersInit): Promise<T | nul
     const res = await fetch(url, {
       headers,
       signal: AbortSignal.timeout(3000),
-      next: { revalidate: 3600 },
+      next: { revalidate: 300 },
     });
     if (!res.ok) return null;
     return (await res.json()) as T;
@@ -95,7 +95,7 @@ async function fetchJson<T>(url: string, headers?: HeadersInit): Promise<T | nul
   }
 }
 
-export async function getLiveChapterStats(): Promise<LiveChapterStats> {
+async function getCampusBoards() {
   const [collegeOverallRes, collegeMonthlyRes, dashboardCollegeRes] =
     await Promise.all([
       fetchJson<{ response?: RawCollegeEntry[] }>(
@@ -109,100 +109,61 @@ export async function getLiveChapterStats(): Promise<LiveChapterStats> {
       ),
     ]);
 
-  const rawCollegesOverall = collegeOverallRes?.response ?? [];
-  const rawCollegesMonthly = collegeMonthlyRes?.response ?? [];
+  // Keep the original board order. The public endpoint returns only the top campuses.
+  function board(rows?: RawCollegeEntry[]): CampusStanding[] {
+    if (!Array.isArray(rows)) return [];
+    return rows.flatMap((entry, index) => {
+      const students = entry?.total_students ?? entry?.students;
+      if (!entry || typeof entry.code !== "string" || !Number.isSafeInteger(entry.total_karma) ||
+          entry.total_karma < 0 || typeof students !== "number" || !Number.isSafeInteger(students) || students < 0) return [];
+      return [{
+        id: entry.id, rank: index + 1, code: entry.code, title: entry.title,
+        totalKarma: entry.total_karma, students, isChn: isChnCollege(entry.code, entry.title),
+      }];
+    });
+  }
 
-  const overallIdx = rawCollegesOverall.findIndex((c) =>
-    isChnCollege(c.code, c.title)
-  );
-  const monthlyIdx = rawCollegesMonthly.findIndex((c) =>
-    isChnCollege(c.code, c.title)
-  );
-  const chnOverall = overallIdx >= 0 ? rawCollegesOverall[overallIdx] : undefined;
-  const chnMonthly = monthlyIdx >= 0 ? rawCollegesMonthly[monthlyIdx] : undefined;
-  const chnDash = dashboardCollegeRes?.response?.data?.find((d) =>
-    CHN_PATTERN.test(d.org)
-  );
-
-  return {
-    students: chnOverall
-      ? String(chnOverall.total_students ?? chnOverall.students ?? 0)
-      : chapter.stats.students,
-    karma: chnOverall
-      ? formatKarmaCompact(chnOverall.total_karma ?? 0)
-      : chapter.stats.karma,
-    interestGroups: chapter.stats.interestGroups,
-    rank: overallIdx >= 0 ? String(overallIdx + 1) : chapter.stats.rank,
-    monthlyRank: monthlyIdx >= 0 ? String(monthlyIdx + 1) : null,
-    monthlyKarma: chnMonthly ? (chnMonthly.total_karma ?? 0) : null,
-    monthlyStudents: chnMonthly
-      ? (chnMonthly.students ?? chnMonthly.total_students ?? 0)
-      : null,
-    learningCircles: chnDash?.no_of_lc?.lc_count ?? null,
-    isLive: Boolean(chnOverall || rawCollegesOverall.length > 0),
+  const campusesOverall = board(collegeOverallRes?.response);
+  const campusesMonthly = board(collegeMonthlyRes?.response);
+  const overall = campusesOverall.find(c => c.isChn);
+  const monthly = campusesMonthly.find(c => c.isChn);
+  const colleges = dashboardCollegeRes?.response?.data;
+  const dashboard = Array.isArray(colleges) ? colleges.find(c => CHN_PATTERN.test(c?.org)) : undefined;
+  const stats: LiveChapterStats = {
+    students: overall ? String(overall.students) : chapter.stats.students,
+    karma: overall ? formatKarmaCompact(overall.totalKarma) : chapter.stats.karma,
+    interestGroups: String(interestGroups.length),
+    rank: overall ? String(overall.rank) : null,
+    monthlyRank: monthly ? String(monthly.rank) : null,
+    monthlyKarma: monthly?.totalKarma ?? null,
+    monthlyStudents: monthly?.students ?? null,
+    learningCircles: dashboard?.no_of_lc?.lc_count ?? null,
+    isLive: Boolean(overall),
     fetchedAt: new Date().toISOString(),
   };
+  return { stats, campusesOverall, campusesMonthly };
+}
+
+export async function getLiveChapterStats(): Promise<LiveChapterStats> {
+  return (await getCampusBoards()).stats;
 }
 
 export async function getMulearnData(): Promise<MulearnLeaderboardData> {
   const token = process.env.MULEARN_ACCESS_TOKEN;
   const authHeaders = token ? { Authorization: `Bearer ${token}` } : undefined;
 
-  const [
-    collegeOverallRes,
-    collegeMonthlyRes,
-    studentsOverallRes,
-    studentsMonthlyRes,
-    dashboardCollegeRes,
-  ] = await Promise.all([
-    fetchJson<{ response?: RawCollegeEntry[] }>(
-      "https://mulearn.org/api/v1/leaderboard/college/"
-    ),
-    fetchJson<{ response?: RawCollegeEntry[] }>(
-      "https://mulearn.org/api/v1/leaderboard/college-monthly/"
-    ),
+  const [boards, studentsOverallRes, studentsMonthlyRes] = await Promise.all([
+    getCampusBoards(),
     fetchJson<{ response?: RawStudentEntry[] }>(
       "https://mulearn.org/api/v1/leaderboard/students/"
     ),
     fetchJson<{ response?: RawStudentEntry[] }>(
       "https://mulearn.org/api/v1/leaderboard/students-monthly/"
     ),
-    fetchJson<{ response?: { data?: RawDashboardCollege[] } }>(
-      "https://mulearn.org/api/v1/dashboard/college/?search=COLLEGE+OF+ENGINEERING+CHENGANNUR"
-    ),
   ]);
-
-  const rawCollegesOverall = collegeOverallRes?.response ?? [];
-  const rawCollegesMonthly = collegeMonthlyRes?.response ?? [];
-  const rawStudentsOverall = studentsOverallRes?.response ?? [];
-  const rawStudentsMonthly = studentsMonthlyRes?.response ?? [];
-
-  const campusesOverall: CampusStanding[] = rawCollegesOverall.map((c, i) => ({
-    id: c.id,
-    rank: i + 1,
-    code: c.code,
-    title: c.title,
-    totalKarma: c.total_karma ?? 0,
-    students: c.total_students ?? c.students ?? 0,
-    isChn: isChnCollege(c.code, c.title),
-  }));
-
-  const campusesMonthly: CampusStanding[] = rawCollegesMonthly.map((c, i) => ({
-    id: c.id,
-    rank: i + 1,
-    code: c.code,
-    title: c.title,
-    totalKarma: c.total_karma ?? 0,
-    students: c.students ?? c.total_students ?? 0,
-    isChn: isChnCollege(c.code, c.title),
-  }));
-
-  const chnOverall = campusesOverall.find((c) => c.isChn);
-  const chnMonthly = campusesMonthly.find((c) => c.isChn);
-
-  const chnDash = dashboardCollegeRes?.response?.data?.find((d) =>
-    CHN_PATTERN.test(d.org)
-  );
+  const chnOverall = boards.campusesOverall.find(c => c.isChn);
+  const rawStudentsOverall = Array.isArray(studentsOverallRes?.response) ? studentsOverallRes.response : [];
+  const rawStudentsMonthly = Array.isArray(studentsMonthlyRes?.response) ? studentsMonthlyRes.response : [];
 
   // Optional authenticated full CHN roster when MULEARN_ACCESS_TOKEN is configured
   let fullRosterOverall: StudentStanding[] | null = null;
@@ -255,23 +216,8 @@ export async function getMulearnData(): Promise<MulearnLeaderboardData> {
   const chnStudentsOverall = fullRosterOverall ?? mapChnFromPublicBoard(rawStudentsOverall);
   const chnStudentsMonthly = mapChnFromPublicBoard(rawStudentsMonthly);
 
-  const isLive = Boolean(chnOverall || campusesOverall.length > 0);
-
   return {
-    stats: {
-      students: chnOverall ? String(chnOverall.students) : chapter.stats.students,
-      karma: chnOverall ? formatKarmaCompact(chnOverall.totalKarma) : chapter.stats.karma,
-      interestGroups: chapter.stats.interestGroups,
-      rank: chnOverall ? String(chnOverall.rank) : chapter.stats.rank,
-      monthlyRank: chnMonthly ? String(chnMonthly.rank) : null,
-      monthlyKarma: chnMonthly ? chnMonthly.totalKarma : null,
-      monthlyStudents: chnMonthly ? chnMonthly.students : null,
-      learningCircles: chnDash?.no_of_lc?.lc_count ?? null,
-      isLive,
-      fetchedAt: new Date().toISOString(),
-    },
-    campusesOverall,
-    campusesMonthly,
+    ...boards,
     chnStudentsOverall,
     chnStudentsMonthly,
     hasFullCampusRoster: Boolean(fullRosterOverall),

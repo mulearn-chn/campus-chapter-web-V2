@@ -22,7 +22,7 @@ function SectionHeading({
   description: string;
 }) {
   return (
-    <div className="mb-10 grid items-start gap-6 sm:mb-14 sm:gap-8 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
+    <div className="mb-6 grid items-start gap-4 sm:mb-14 sm:gap-8 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
       <div>
         <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
           <span className="h-2 w-2 rounded-full bg-[var(--coral)]" aria-hidden="true" />
@@ -227,12 +227,12 @@ export function HomePlay({
                 Join the <span className="normal-case">µ</span>Learn network, plug into the CHN community, and find people who build with you.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 grid gap-3 sm:mt-8 sm:flex sm:flex-wrap">
                 <a
                   href={chapter.joinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-6 py-3.5 text-[14px] font-bold text-[#0B2463] shadow-[4px_4px_0_#0B2463] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] px-6 py-3.5 text-[14px] font-bold text-[#0B2463] shadow-[4px_4px_0_#0B2463] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white"
                 >
                   Join µLearn
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -289,7 +289,6 @@ export function HomePlay({
           </div>
         </div>
       </section>
-
       <Footer />
     </>
   );

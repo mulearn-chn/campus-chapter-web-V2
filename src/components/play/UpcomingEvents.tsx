@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ChapterImage";
 import { ArrowUpRight, Calendar, CalendarOff, Sparkles } from "lucide-react";
 import { chapter, upcomingEvents, type UpcomingEvent } from "@/lib/data";
 
@@ -18,7 +18,7 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
     >
       <div className="max-w-7xl mx-auto">
         {/* Top split header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:gap-6 sm:mb-12">
           <div>
             <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--mint)] px-3.5 py-1 text-[#0B2463] shadow-[2px_2px_0_var(--ink)]">
               <span className="h-2 w-2 rounded-full bg-[#0B2463]" aria-hidden="true" />
@@ -36,7 +36,7 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 self-start md:self-auto px-4 py-2 rounded-full border-2 border-[#0B2463] bg-[var(--navy)] text-[#F7F1E3] shadow-[3px_3px_0_var(--sun)] font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">
+          <div className="hidden sm:inline-flex items-center gap-2.5 self-start md:self-auto px-4 py-2 rounded-full border-2 border-[#0B2463] bg-[var(--navy)] text-[#F7F1E3] shadow-[3px_3px_0_var(--sun)] font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">
             <span
               className={`w-2.5 h-2.5 rounded-full ${
                 runningEvents.length > 0 ? "bg-[var(--mint)] animate-pulse" : "bg-[var(--sun)]"
@@ -49,7 +49,7 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
         </div>
 
         {/* Running Events */}
-        <div className="mb-12">
+        <div className={runningEvents.length ? "mb-10" : "mb-12 hidden sm:block"}>
           <div className="flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.18em] uppercase text-[var(--coral)] mb-6">
             <span className="w-2.5 h-2.5 rounded-full bg-[var(--coral)] border border-[var(--ink)]" />
             <span>Running Events</span>
@@ -76,7 +76,7 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
           )}
         </div>
 
-        <div className="my-10 lido-rope" aria-hidden="true" />
+        <div className="my-10 hidden lido-rope sm:block" aria-hidden="true" />
 
         {/* Coming Soon */}
         <div>
@@ -103,8 +103,8 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
             </div>
           ) : (
             <div className="rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[5px_5px_0_var(--ink)]">
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3 sm:gap-4">
+                <div className="hidden sm:flex w-11 h-11 rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] items-center justify-center shrink-0">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>

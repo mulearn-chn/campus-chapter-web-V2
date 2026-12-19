@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ChapterImage";
 import { Award, Trophy } from "lucide-react";
 import { achievements } from "@/lib/data";
 

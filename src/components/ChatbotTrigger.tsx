@@ -17,7 +17,7 @@ export function ChatbotTrigger() {
   }, [open]);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end sm:bottom-6 sm:right-6">
+    <div className="fixed z-[35] bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(.875rem+env(safe-area-inset-right))] sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -27,7 +27,7 @@ export function ChatbotTrigger() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 w-72 max-w-[calc(100vw-2.5rem)] rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-4 shadow-[5px_5px_0_var(--ink)]"
+            className="absolute bottom-full right-0 mb-3 max-h-[calc(100dvh-11rem)] overflow-y-auto w-72 max-w-[calc(100vw-2.5rem)] rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-4 shadow-[5px_5px_0_var(--ink)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -64,8 +64,7 @@ export function ChatbotTrigger() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chatbot" : "Open µLearn chatbot"}
         aria-expanded={open}
-        title="µLearn Assistant (coming soon)"
-        className="group relative inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] text-[#0B2463] shadow-[4px_4px_0_var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
+        className="chatbot-toggle group relative inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] text-[#0B2463] shadow-[4px_4px_0_var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
       >
         {open ? (
           <X className="h-5 w-5" />
