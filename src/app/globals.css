@@ -232,23 +232,28 @@ button {
   }
 }
 
-/* Keep the loader, cover and reveal on the same clock, even on slow loads. */
+/* Keep the loader, 5-panel lido curtain, and reveal on the same clock, even on slow loads. */
 @keyframes complete-bar {
   from { transform: scaleX(.5); }
   to { transform: scaleX(1); }
 }
-@keyframes yellow-wipe {
-  0% { transform: translateY(100%); }
-  48%, 52% { transform: translateY(0); }
-  100% { transform: translateY(-100%); }
+@keyframes curtain-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes curtain-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(-102%); }
 }
 @keyframes finish-reveal {
   to { visibility: hidden; }
 }
 .chapter-reveal {
   --loader-time: clamp(800ms, var(--page-ready, 2200ms), 2200ms);
-  --wipe-half: 330ms;
-  animation: finish-reveal 0s calc(var(--loader-time) + 2 * var(--wipe-half)) forwards;
+  --curtain-in-dur: 320ms;
+  --curtain-hold: 520ms;
+  --curtain-out-dur: 920ms;
+  animation: finish-reveal 0s calc(var(--loader-time) + var(--curtain-hold) + 280ms + var(--curtain-out-dur)) forwards;
 }
 .chapter-reveal .chapter-progress {
   width: 100%;
@@ -256,11 +261,21 @@ button {
   animation: complete-bar 720ms ease-out both;
 }
 .chapter-reveal .chapter-loader {
-  animation: finish-reveal 0s calc(var(--loader-time) + var(--wipe-half)) forwards;
+  animation: finish-reveal 0s calc(var(--loader-time) + 500ms) forwards;
 }
-.chapter-wipe {
-  animation: yellow-wipe calc(2 * var(--wipe-half)) cubic-bezier(.6,0,.24,1) var(--loader-time) both;
+.chapter-curtain span {
+  flex: 1;
+  height: 100%;
+  transform: translateY(100%);
+  animation:
+    curtain-in var(--curtain-in-dur) cubic-bezier(.65, 0, .35, 1) calc(var(--loader-time) + var(--i) * 45ms) both,
+    curtain-out var(--curtain-out-dur) cubic-bezier(.83, 0, .17, 1) calc(var(--loader-time) + var(--curtain-hold) + var(--i) * 70ms) forwards;
 }
+.chapter-curtain span:nth-child(1) { --i: 0; background: var(--deep); }
+.chapter-curtain span:nth-child(2) { --i: 1; background: var(--coral); }
+.chapter-curtain span:nth-child(3) { --i: 2; background: var(--sun); }
+.chapter-curtain span:nth-child(4) { --i: 3; background: var(--mint); }
+.chapter-curtain span:nth-child(5) { --i: 4; background: var(--cream); }
 body:has(:target:not(#home)) .chapter-reveal,
 body:has(.site-nav[data-at-top="false"]) .chapter-reveal { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {

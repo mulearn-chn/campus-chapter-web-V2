@@ -20,12 +20,27 @@ export function ChapterSplash({ reveal = false }: { reveal?: boolean }) {
       overlay.style.setProperty("--page-ready", elapsed + "ms");
     };
 
+    const onAnimationStart = (event: AnimationEvent) => {
+      if (event.animationName !== "curtain-out") return;
+      if (document.documentElement.dataset.curtainPeeled === "1") return;
+      document.documentElement.dataset.curtainPeeled = "1";
+      window.dispatchEvent(new Event("chapter-curtain-peel"));
+    };
+
+    overlay.addEventListener("animationstart", onAnimationStart);
     if (document.readyState === "complete") {
       ready();
-      return;
+      return () => {
+        overlay.removeEventListener("animationstart", onAnimationStart);
+        delete document.documentElement.dataset.curtainPeeled;
+      };
     }
     window.addEventListener("load", ready, { once: true });
-    return () => window.removeEventListener("load", ready);
+    return () => {
+      window.removeEventListener("load", ready);
+      overlay.removeEventListener("animationstart", onAnimationStart);
+      delete document.documentElement.dataset.curtainPeeled;
+    };
   }, [reveal]);
 
   return (
@@ -42,7 +57,15 @@ export function ChapterSplash({ reveal = false }: { reveal?: boolean }) {
         </div>
         {!reveal && <span className="sr-only">Loading page</span>}
       </div>
-      {reveal && <div className="chapter-wipe absolute inset-0 bg-[var(--sun)]" />}
+      {reveal && (
+        <div className="chapter-curtain absolute inset-0 flex" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
     </div>
   );
 }

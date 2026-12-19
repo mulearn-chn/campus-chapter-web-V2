@@ -91,6 +91,71 @@ const CSS = String.raw`
 .hd-plouf .view canvas { transition: opacity .36s ease; position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
 .hd-plouf.has-gl .view canvas { opacity: 1; }
 .hd-plouf.is-offscreen :is(.word, .l, .stamp-ring, .scroll i::after) { animation-play-state: paused; }
+/* Staggered hero entrance synced to the 5-panel curtain peel (pure CSS, zero GSAP) */
+@keyframes hero-letter-in {
+  from { transform: translateY(120%) rotate(var(--enter-r, -12deg)); opacity: 0; }
+  to { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+@keyframes hero-drop-in {
+  0% { transform: translateY(-280%); opacity: 0; }
+  36% { transform: translateY(0%); opacity: 1; }
+  54% { transform: translateY(-48%); opacity: 1; }
+  72% { transform: translateY(0%); opacity: 1; }
+  84% { transform: translateY(-18%); opacity: 1; }
+  94% { transform: translateY(0%); opacity: 1; }
+  100% { transform: translateY(0%); opacity: 1; }
+}
+@keyframes hero-rope-in {
+  from { transform: translateY(-34px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes hero-foot-in {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes hero-stamp-in {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes hero-scroll-in {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+.hd-plouf.is-pre :is(.li, #drop, #rope, #foot, #stamp, #scrollHint) { opacity: 0; }
+.hd-plouf.is-pre .li { transform: translateY(120%) rotate(var(--enter-r, -12deg)); }
+.hd-plouf.is-pre #drop { transform: translateY(-280%); }
+.hd-plouf.is-pre #rope { transform: translateY(-34px); }
+.hd-plouf.is-pre #foot { transform: translateY(40px); }
+.hd-plouf.is-pre #stamp { transform: scale(0) rotate(-180deg); }
+.hd-plouf.is-pre #scrollHint { transform: translateX(-50%) translateY(20px); }
+.hd-plouf .l:nth-child(odd) .li { --enter-r: -12deg; }
+.hd-plouf .l:nth-child(even) .li { --enter-r: 12deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .hd-plouf.is-entering .li {
+    animation: hero-letter-in 1.1s cubic-bezier(.34, 1.48, .64, 1) calc(.22s + var(--li-i, 0) * .06s) both;
+  }
+  .hd-plouf.is-entering .l:nth-child(1) .li { --li-i: 0; }
+  .hd-plouf.is-entering .l:nth-child(2) .li { --li-i: 1; }
+  .hd-plouf.is-entering .l:nth-child(3) .li { --li-i: 2; }
+  .hd-plouf.is-entering .l:nth-child(4) .li { --li-i: 3; }
+  .hd-plouf.is-entering .l:nth-child(5) .li { --li-i: 4; }
+  .hd-plouf.is-entering .l:nth-child(6) .li { --li-i: 5; }
+  .hd-plouf.is-entering #drop {
+    animation: hero-drop-in .9s linear .58s both;
+  }
+  .hd-plouf.is-entering #rope {
+    animation: hero-rope-in .85s cubic-bezier(.16, 1, .3, 1) .48s both;
+  }
+  .hd-plouf.is-entering #foot {
+    animation: hero-foot-in .95s cubic-bezier(.16, 1, .3, 1) .58s both;
+  }
+  .hd-plouf.is-entering #stamp {
+    animation: hero-stamp-in 1.1s cubic-bezier(.34, 1.56, .64, 1) .68s both;
+  }
+  .hd-plouf.is-entering #scrollHint {
+    animation: hero-scroll-in .8s cubic-bezier(.16, 1, .3, 1) .95s both;
+  }
+}
 @media (max-aspect-ratio: 17/20) {
   .hd-plouf .title { top: 40%; }
 }
@@ -1000,7 +1065,35 @@ function runHero(rootEl) {
     const root = rootEl;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const $ = (selector) => root.querySelector(selector);
-    const state = { hero: { p: 0, mx: 0, my: 0, enter: 1 }, splash: null };
+    const revealEl = document.querySelector('.chapter-reveal');
+    const hasNonHomeHash = Boolean(window.location.hash && window.location.hash !== '#home');
+    const revealPending =
+      !reduced &&
+      Boolean(revealEl) &&
+      getComputedStyle(revealEl).visibility !== 'hidden' &&
+      document.documentElement.dataset.curtainPeeled !== '1' &&
+      window.scrollY < 96 &&
+      !hasNonHomeHash;
+    const state = { hero: { p: 0, mx: 0, my: 0, enter: revealPending ? 0 : 1 }, splash: null };
+    let enterStart = 0;
+    let entered = !revealPending;
+    if (revealPending) {
+      root.classList.add('is-pre');
+      const startEnter = () => {
+        if (!alive || entered) return;
+        entered = true;
+        root.classList.remove('is-pre');
+        root.classList.add('is-entering');
+        enterStart = performance.now() / 1000;
+        const doneTimer = window.setTimeout(() => {
+          if (alive) root.classList.remove('is-entering');
+        }, 2150);
+        cleanups.push(() => window.clearTimeout(doneTimer));
+      };
+      listen(window, 'chapter-curtain-peel', startEnter, { once: true });
+      const safetyTimer = window.setTimeout(startEnter, 3600);
+      cleanups.push(() => window.clearTimeout(safetyTimer));
+    }
 
     /* ---------- title fit: the word fills the width, never taller than ~56 % of the hero ---------- */
     const word = $('#word'), title = $('#title'), hero = $('.hero'), view = $('#view');
@@ -1113,6 +1206,14 @@ function runHero(rootEl) {
         const now = performance.now() / 1000;
         const dt = Math.min(0.05, now - last); last = now;
         t += dt;
+        if (enterStart > 0) {
+          const u = Math.min(1, Math.max(0, (now - enterStart - 0.3) / 1.8));
+          state.hero.enter = 1 - (1 - u) * (1 - u);
+          if (u >= 1) {
+            state.hero.enter = 1;
+            enterStart = 0;
+          }
+        }
         if (state.hero.p >= 0.999) return;
         stage?.render(dt, t);
       };
@@ -1175,6 +1276,6 @@ function runHero(rootEl) {
     alive = false
     events.abort()
     cleanups.forEach((f) => f())
-    rootEl.classList.remove('has-gl', 'no-gl', 'is-offscreen')
+    rootEl.classList.remove('has-gl', 'no-gl', 'is-offscreen', 'is-pre', 'is-entering')
   }
 }

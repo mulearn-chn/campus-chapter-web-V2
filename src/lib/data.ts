@@ -68,24 +68,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781766717/aihackathon-1_hi4a32.png",
     },
     {
-      month: "Mar",
-      date: "31",
-      title: "Build with AI: Gemini-powered YouTube Summarizer",
-      description:
-        "A technical workshop on Mar 31, 2026, where students used the Google Gemini API to build and deploy a video summarization tool.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/WhatsApp_Image_2026-06-25_at_00.15.40_zhmzvb.jpg",
-    },
-    {
-      month: "Feb",
-      date: "26",
-      title: "Behind the Hack",
-      description:
-        "A hands-on learning experience introducing students to cybersecurity fundamentals, ethical hacking, and modern security practices.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
-    },
-    {
       month: "Feb",
       date: "7-8",
       title: "Exodia 3.0",
@@ -104,6 +86,24 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781767092/mument_insta_1_zrzods.png",
     },
     {
+      month: "Jul",
+      date: "30",
+      title: "Intro to IOT Essentials",
+      description:
+        "A beginner-friendly session on Jul 30, 2025, covering smart device communication, hardware interaction, and real-world IoT applications.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328440/Intro_to_IOT_Essentials_zbk6r7.jpg",
+    },
+    {
+      month: "Feb",
+      date: "26",
+      title: "Behind the Hack",
+      description:
+        "A hands-on learning experience introducing students to cybersecurity fundamentals, ethical hacking, and modern security practices.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766749/bthwhatsappp_ajgwbu.png",
+    },
+    {
       month: "Jan",
       date: "31",
       title: "From Campus to Career",
@@ -111,24 +111,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "An online career guidance session held on Jan 31, 2026, featuring Career Coach Remya Girija to discuss professional development and industry expectations.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/From_Campus_to_Career_g3nh1x.jpg",
-    },
-    {
-      month: "Jan",
-      date: "15",
-      title: "Notion Flow",
-      description:
-        "A productivity workshop conducted on Jan 15, 2026, to introduce students to workspace organization, task management, and academic workflows.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/Notion_Flow_sduhbn.jpg",
-    },
-    {
-      month: "Jan",
-      date: "8",
-      title: "Blind Coding",
-      description:
-        "A pre-event for Exodia 3.0 on Jan 08, 2026, where students tested their logical thinking by coding without screens.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328438/WhatsApp_Image_2026-06-25_at_00.17.41_n9v1bk.jpg",
     },
     {
       month: "Dec",
@@ -140,22 +122,22 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1782328438/WhatsApp_Image_2026-06-25_at_00.16.26_ze0ajs.jpg",
     },
     {
-      month: "Aug",
-      date: "4-13",
-      title: "Build a Struct",
+      month: "Mar",
+      date: "31",
+      title: "Build with AI: Gemini-powered YouTube Summarizer",
       description:
-        "A 7-day intensive workshop on Data Structures held from Aug 04–Aug 13, 2025, for students to strengthen CS foundations through hands-on tasks.",
+        "A technical workshop on Mar 31, 2026, where students used the Google Gemini API to build and deploy a video summarization tool.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766719/Build_a_Struct_img_hdwyy3.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/WhatsApp_Image_2026-06-25_at_00.15.40_zhmzvb.jpg",
     },
     {
-      month: "Jul",
-      date: "30",
-      title: "Intro to IOT Essentials",
+      month: "Jan",
+      date: "15",
+      title: "Notion Flow",
       description:
-        "A beginner-friendly session on Jul 30, 2025, covering smart device communication, hardware interaction, and real-world IoT applications.",
+        "A productivity workshop conducted on Jan 15, 2026, to introduce students to workspace organization, task management, and academic workflows.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328440/Intro_to_IOT_Essentials_zbk6r7.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/Notion_Flow_sduhbn.jpg",
     },
     {
       month: "Jul",
@@ -165,6 +147,24 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "A UI/UX session on Jul 30, 2025, that introduced participants to the fundamentals of interface design and digital layout structuring.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1782328439/WhatsApp_Image_2026-06-25_at_00.18.50_1_pebjvz.jpg",
+    },
+    {
+      month: "Aug",
+      date: "4-13",
+      title: "Build a Struct",
+      description:
+        "A 7-day intensive workshop on Data Structures held from Aug 04–Aug 13, 2025, for students to strengthen CS foundations through hands-on tasks.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781766719/Build_a_Struct_img_hdwyy3.jpg",
+    },
+    {
+      month: "Jan",
+      date: "8",
+      title: "Blind Coding",
+      description:
+        "A pre-event for Exodia 3.0 on Jan 08, 2026, where students tested their logical thinking by coding without screens.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1782328438/WhatsApp_Image_2026-06-25_at_00.17.41_n9v1bk.jpg",
     },
     {
       month: "Jul",
@@ -178,13 +178,13 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
   ],
   "2024-25": [
     {
-      month: "Mar",
-      date: "19",
-      title: "Salt Mango Tree",
+      month: "Feb",
+      date: "15-16",
+      title: "Exodia'25",
       description:
-        "A casual Discord talk session exploring the theme of failure vs. regret to promote open communication and community connection.",
+        "An all-Kerala technical gala featuring specialized stacks in Cyber Security, Chatbot Mastery, and Robotics with IoT.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Salt_Mango_Tree_2_em543t.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Exodia_25_a4cgdd.jpg",
     },
     {
       month: "Mar",
@@ -196,6 +196,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781809618/Make_Me_2_ogvrzj.jpg",
     },
     {
+      month: "Jan",
+      date: "28",
+      title: "Sherlock'D",
+      description:
+        "An online analytical competition where participants solved complex encryption, audio, and cryptographic challenges.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781856739/Sherlock_D_bsqpjk.jpg",
+    },
+    {
       month: "Mar",
       date: "15",
       title: "Change the Look",
@@ -203,24 +212,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "A creative poster design challenge that encouraged students to transform existing designs into impactful visual narratives.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781809617/Change_the_Look_vgf0t5.jpg",
-    },
-    {
-      month: "Mar",
-      date: "5-6",
-      title: "Introduction to Figma",
-      description:
-        "A two-day offline workshop where participants gained practical design skills through hands-on Figma exercises.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809621/Introduction_to_Figma_gpxmsf.jpg",
-    },
-    {
-      month: "Feb",
-      date: "15-16",
-      title: "Exodia'25",
-      description:
-        "An all-Kerala technical gala featuring specialized stacks in Cyber Security, Chatbot Mastery, and Robotics with IoT.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Exodia_25_a4cgdd.jpg",
     },
     {
       month: "Feb",
@@ -232,6 +223,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781856748/Verbattle_sr0eoa.jpg",
     },
     {
+      month: "Mar",
+      date: "19",
+      title: "Salt Mango Tree",
+      description:
+        "A casual Discord talk session exploring the theme of failure vs. regret to promote open communication and community connection.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Salt_Mango_Tree_2_em543t.jpg",
+    },
+    {
       month: "Jan",
       date: "29-30",
       title: "Karma Fest",
@@ -241,13 +241,13 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781809616/Karma_Fest_wzsgaf.jpg",
     },
     {
-      month: "Jan",
-      date: "28",
-      title: "Sherlock'D",
+      month: "Mar",
+      date: "5-6",
+      title: "Introduction to Figma",
       description:
-        "An online analytical competition where participants solved complex encryption, audio, and cryptographic challenges.",
+        "A two-day offline workshop where participants gained practical design skills through hands-on Figma exercises.",
       image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781856739/Sherlock_D_bsqpjk.jpg",
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781809621/Introduction_to_Figma_gpxmsf.jpg",
     },
     {
       month: "Jan",
@@ -261,6 +261,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
   ],
   "2023-24": [
     {
+      month: "Feb",
+      date: "17-18",
+      title: "Exodia'24",
+      description:
+        "A comprehensive All-Kerala technical event held on February 17 and 18, 2024, featuring expert-led workshops on cutting-edge domains like AI, Cybersecurity, and IoT.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781799196/Exodia_r3sldl.jpg",
+    },
+    {
       month: "Dec",
       date: "17",
       title: "Exclusive Weekly Twitch (Dec)",
@@ -268,6 +277,15 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "A motivational year-end session held on December 17, 2024, where Abhaynath T G shared lessons on resilience and self-belief to foster a growth-oriented mindset.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781794002/Exclusive_Weekly_Twitch_lnzeh3.jpg",
+    },
+    {
+      month: "Aug",
+      date: "29",
+      title: "Keyboard Mastery Level 2",
+      description:
+        "An advanced, offline typing competition conducted on August 29, 2024, that challenged students to enhance their speed and accuracy through progressively difficult rounds.",
+      image:
+        "https://res.cloudinary.com/dsyus516r/image/upload/v1781794761/Keyboard_Mastery_Level_2_pcysox.jpg",
     },
     {
       month: "Oct",
@@ -288,15 +306,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781794985/TechForge_2.0_ftt9mx.jpg",
     },
     {
-      month: "Aug",
-      date: "29",
-      title: "Keyboard Mastery Level 2",
-      description:
-        "An advanced, offline typing competition conducted on August 29, 2024, that challenged students to enhance their speed and accuracy through progressively difficult rounds.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781794761/Keyboard_Mastery_Level_2_pcysox.jpg",
-    },
-    {
       month: "Jun",
       date: "18",
       title: "Exclusive Weekly Twitch",
@@ -313,15 +322,6 @@ export const eventArchive: Record<string, ArchiveEvent[]> = {
         "A structured 20-day online program held in April 2024, dedicated to bridging the gap between basic typing familiarity and professional-level proficiency.",
       image:
         "https://res.cloudinary.com/dsyus516r/image/upload/v1781794632/Keyboard_Mastery_2.0_tjqt8n.jpg",
-    },
-    {
-      month: "Feb",
-      date: "17-18",
-      title: "Exodia'24",
-      description:
-        "A comprehensive All-Kerala technical event held on February 17 and 18, 2024, featuring expert-led workshops on cutting-edge domains like AI, Cybersecurity, and IoT.",
-      image:
-        "https://res.cloudinary.com/dsyus516r/image/upload/v1781799196/Exodia_r3sldl.jpg",
     },
   ],
   "2022-23": [
