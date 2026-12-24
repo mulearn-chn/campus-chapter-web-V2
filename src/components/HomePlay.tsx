@@ -3,7 +3,7 @@
 import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { chapter, highlights, type UpcomingEvent } from "@/lib/data";
 import type { LiveChapterStats } from "@/lib/mulearn";
-import { HeroLidoPlayground } from "./hero-mockups/HeroLidoPlayground";
+import PoolHeaderPlouf from "./PoolHeaderPlouf";
 import { Achievements } from "./play/Achievements";
 import { UpcomingEvents } from "./play/UpcomingEvents";
 import { EventsShowcase } from "./play/EventsShowcase";
@@ -51,7 +51,7 @@ export function HomePlay({
   return (
     <>
       <div id="home">
-        <HeroLidoPlayground stats={liveStats} isHome />
+        <PoolHeaderPlouf liveStats={liveStats} />
       </div>
 
       {/* About */}
