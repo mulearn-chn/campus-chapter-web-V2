@@ -341,11 +341,11 @@ button {
     curtain-in var(--curtain-in-dur) cubic-bezier(.65, 0, .35, 1) calc(var(--loader-time) + var(--i) * 45ms) both,
     curtain-out var(--curtain-out-dur) cubic-bezier(.83, 0, .17, 1) calc(var(--loader-time) + var(--curtain-hold) + var(--i) * 70ms) forwards;
 }
-.chapter-curtain span:nth-child(1) { --i: 0; background: var(--deep); }
-.chapter-curtain span:nth-child(2) { --i: 1; background: var(--coral); }
-.chapter-curtain span:nth-child(3) { --i: 2; background: var(--sun); }
-.chapter-curtain span:nth-child(4) { --i: 3; background: var(--mint); }
-.chapter-curtain span:nth-child(5) { --i: 4; background: var(--cream); }
+.chapter-curtain span:nth-child(1) { --i: 0; background: var(--navy); }
+.chapter-curtain span:nth-child(2) { --i: 1; background: var(--navy); }
+.chapter-curtain span:nth-child(3) { --i: 2; background: var(--navy); }
+.chapter-curtain span:nth-child(4) { --i: 3; background: var(--navy); }
+.chapter-curtain span:nth-child(5) { --i: 4; background: var(--navy); }
 body:has(:target:not(#home)) .chapter-reveal,
 body:has(.site-nav[data-at-top="false"]) .chapter-reveal { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {

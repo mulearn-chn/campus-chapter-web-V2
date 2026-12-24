@@ -1,13 +1,52 @@
-import Image from "@/components/ChapterImage";
+"use client";
+
+import EventPoster from "@/components/EventPoster";
+import { campusDate } from "@/lib/campus-date";
+import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, Calendar, CalendarOff, Sparkles } from "lucide-react";
-import { chapter, upcomingEvents, type UpcomingEvent } from "@/lib/data";
+import { chapter, type UpcomingEvent } from "@/lib/data";
 
 type UpcomingEventsProps = {
   portalEvents?: UpcomingEvent[];
 };
 
 export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
-  const allEvents = portalEvents && portalEvents.length > 0 ? portalEvents : upcomingEvents;
+  const router = useRouter();
+  const registrationOpened = useRef(false);
+  const markRegistrationOpened = () => { registrationOpened.current = true; };
+
+  // The form may have closed or reached capacity while the student was away.
+  useEffect(() => {
+    function refreshAfterRegistration() {
+      if (document.hidden || !registrationOpened.current) return;
+      registrationOpened.current = false;
+      router.refresh();
+    }
+    window.addEventListener("focus", refreshAfterRegistration);
+    document.addEventListener("visibilitychange", refreshAfterRegistration);
+    return () => {
+      window.removeEventListener("focus", refreshAfterRegistration);
+      document.removeEventListener("visibilitychange", refreshAfterRegistration);
+    };
+  }, [router]);
+
+  // Refresh long-lived tabs once per campus day without polling the dashboard.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    function scheduleRefresh() {
+      const today = campusDate.format();
+      const tomorrow = Date.parse(today + "T00:00:00+05:30") + 86_400_000;
+      timer = setTimeout(() => {
+        router.refresh();
+        scheduleRefresh();
+      }, Math.max(1000, tomorrow - Date.now()));
+    }
+    scheduleRefresh();
+    return () => clearTimeout(timer);
+  }, [router]);
+
+  const allEvents = portalEvents ?? [];
   const runningEvents = allEvents.filter((event) => event.status === "running");
   const comingSoonEvents = allEvents.filter((event) => event.status === "coming-soon");
 
@@ -42,109 +81,127 @@ export function UpcomingEvents({ portalEvents }: UpcomingEventsProps) {
                 runningEvents.length > 0 ? "bg-[var(--mint)] animate-pulse" : "bg-[var(--sun)]"
               }`}
             />
-            {runningEvents.length > 0
+            {!portalEvents ? "Schedule Unavailable" : runningEvents.length > 0
               ? `${runningEvents.length} Event${runningEvents.length === 1 ? "" : "s"} Running Now`
               : "No Events Currently Running"}
           </div>
         </div>
 
-        {/* Running Events */}
-        <div className={runningEvents.length ? "mb-10" : "mb-12 hidden sm:block"}>
-          <div className="flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.18em] uppercase text-[var(--coral)] mb-6">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--coral)] border border-[var(--ink)]" />
-            <span>Running Events</span>
+        {!portalEvents ? (
+          <div role="status" className="rounded-3xl border-2 border-dashed border-[var(--ink)] bg-[var(--bg-elev)] py-14 px-6 text-center shadow-[4px_4px_0_var(--ink)]">
+            <p className="font-display text-2xl font-black uppercase tracking-tight text-[var(--ink)]">
+              We couldn&apos;t load the event schedule
+            </p>
+            <button type="button" className="mt-2 text-sm font-bold underline" onClick={() => router.refresh()}>
+              Try again
+            </button>
           </div>
-
-          {runningEvents.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {runningEvents.map((event) => (
-                <EventCard key={event.id} event={event} live />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-3xl border-2 border-dashed border-[var(--ink)] bg-[var(--bg-elev)] py-14 px-6 flex flex-col items-center justify-center text-center shadow-[4px_4px_0_var(--ink)]">
-              <div className="w-12 h-12 rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] flex items-center justify-center text-[#0B2463] mb-4 shadow-[2px_2px_0_#0B2463]">
-                <CalendarOff className="w-5 h-5" />
+        ) : (
+          <>
+            {/* Running Events */}
+            <div className={runningEvents.length ? "mb-10" : "mb-12 hidden sm:block"}>
+              <div className="flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.18em] uppercase text-[var(--coral)] mb-6">
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--coral)] border border-[var(--ink)]" />
+                <span>Running Events</span>
               </div>
-              <p className="font-display text-2xl font-black uppercase tracking-tight text-[var(--ink)]">
-                No running events right now
-              </p>
-              <p className="text-xs text-[var(--ink-muted)] mt-1.5 max-w-sm">
-                Check back soon or join our Discord channel for instant session alerts.
-              </p>
-            </div>
-          )}
-        </div>
 
-        <div className="my-10 hidden lido-rope sm:block" aria-hidden="true" />
-
-        {/* Coming Soon */}
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div className="flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.18em] uppercase text-[var(--brand)]">
-              <Calendar className="w-4 h-4" />
-              <span>Coming Soon</span>
-            </div>
-            <a
-              href={chapter.discordUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink)] hover:text-[var(--coral)] transition-colors"
-            >
-              Get notified on Discord <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {comingSoonEvents.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {comingSoonEvents.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[5px_5px_0_var(--ink)]">
-              <div className="flex items-start gap-3 sm:gap-4">
-                <div className="hidden sm:flex w-11 h-11 rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] items-center justify-center shrink-0">
-                  <Sparkles className="w-5 h-5" />
+              {runningEvents.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {runningEvents.map((event) => (
+                    <EventCard key={event.id} event={event} onRegister={markRegistrationOpened} live />
+                  ))}
                 </div>
-                <div>
-                  <h3 className="font-display text-2xl font-black uppercase tracking-tight text-[var(--ink)]">
-                    Next campus sessions are being planned
-                  </h3>
-                  <p className="text-sm text-[var(--ink-muted)] mt-1 max-w-xl">
-                    New workshops, interest group meetups, and coding sprints will appear here as soon as they open for RSVP.
+              ) : (
+                <div className="rounded-3xl border-2 border-dashed border-[var(--ink)] bg-[var(--bg-elev)] py-14 px-6 flex flex-col items-center justify-center text-center shadow-[4px_4px_0_var(--ink)]">
+                  <div className="w-12 h-12 rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] flex items-center justify-center text-[#0B2463] mb-4 shadow-[2px_2px_0_#0B2463]">
+                    <CalendarOff className="w-5 h-5" />
+                  </div>
+                  <p className="font-display text-2xl font-black uppercase tracking-tight text-[var(--ink)]">
+                    No running events right now
+                  </p>
+                  <p className="text-xs text-[var(--ink-muted)] mt-1.5 max-w-sm">
+                    Check back soon or join our Discord channel for instant session alerts.
                   </p>
                 </div>
-              </div>
-              <a
-                href={chapter.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 self-start sm:self-center shrink-0 px-5 py-2.5 rounded-full border-2 border-[#0B2463] bg-[var(--mint)] text-xs font-bold text-[#0B2463] shadow-[3px_3px_0_#0B2463] hover:-translate-y-0.5 hover:bg-[var(--sun)] transition-all"
-              >
-                Follow Updates <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              )}
             </div>
-          )}
-        </div>
+
+            <div className="my-10 hidden lido-rope sm:block" aria-hidden="true" />
+
+            {/* Coming Soon */}
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div className="flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.18em] uppercase text-[var(--brand)]">
+                  <Calendar className="w-4 h-4" />
+                  <span>Coming Soon</span>
+                </div>
+                <a
+                  href={chapter.discordUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[var(--ink)] hover:text-[var(--coral)] transition-colors"
+                >
+                  Get notified on Discord <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              {comingSoonEvents.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {comingSoonEvents.map((event) => (
+                    <EventCard key={event.id} event={event} onRegister={markRegistrationOpened} />
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-[5px_5px_0_var(--ink)]">
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="hidden sm:flex w-11 h-11 rounded-2xl border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] items-center justify-center shrink-0">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-2xl font-black uppercase tracking-tight text-[var(--ink)]">
+                        Next campus sessions are being planned
+                      </h3>
+                      <p className="text-sm text-[var(--ink-muted)] mt-1 max-w-xl">
+                        New workshops, interest group meetups, and coding sprints will appear here as soon as they open for RSVP.
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href={chapter.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 self-start sm:self-center shrink-0 px-5 py-2.5 rounded-full border-2 border-[#0B2463] bg-[var(--mint)] text-xs font-bold text-[#0B2463] shadow-[3px_3px_0_#0B2463] hover:-translate-y-0.5 hover:bg-[var(--sun)] transition-all"
+                  >
+                    Follow Updates <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
 }
 
-function EventCard({ event, live = false }: { event: UpcomingEvent; live?: boolean }) {
+function EventCard({ event, live = false, onRegister }: {
+  event: UpcomingEvent;
+  live?: boolean;
+  onRegister: () => void;
+}) {
   return (
     <div className="group rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] overflow-hidden flex flex-col shadow-[5px_5px_0_var(--ink)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--ink)] transition-all">
       {event.posterUrl &&
         (event.rsvpUrl ? (
           <a
             href={event.rsvpUrl}
+            onClick={onRegister}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open registration for ${event.title}`}
             className="relative block aspect-[16/10] w-full overflow-hidden border-b-2 border-[var(--ink)] bg-[var(--bg-soft)]"
           >
-            <Image
+            <EventPoster
               src={event.posterUrl}
               alt={event.title}
               fill
@@ -154,7 +211,7 @@ function EventCard({ event, live = false }: { event: UpcomingEvent; live?: boole
           </a>
         ) : (
           <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-[var(--ink)] bg-[var(--bg-soft)]">
-            <Image
+            <EventPoster
               src={event.posterUrl}
               alt={event.title}
               fill
@@ -184,6 +241,7 @@ function EventCard({ event, live = false }: { event: UpcomingEvent; live?: boole
         {event.rsvpUrl && (
           <a
             href={event.rsvpUrl}
+            onClick={onRegister}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border-2 border-[#0B2463] bg-[var(--sun)] text-[#0B2463] text-xs font-bold shadow-[3px_3px_0_#0B2463] hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white transition-all"

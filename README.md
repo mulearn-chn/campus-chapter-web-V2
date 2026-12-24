@@ -22,11 +22,34 @@ The homepage reads published events from the admin portal and shows a
 site at the portal with:
 
 ```bash
-NEXT_PUBLIC_PORTAL_URL=http://localhost:3001
+NEXT_PUBLIC_PORTAL_URL=https://dashboard-chn.vercel.app
 ```
 
-Local development falls back to `http://localhost:3001` when the variable is
-not set. In production, set it to the deployed portal origin.
+This origin is also the default. Set it in the website's Vercel Production
+and Preview environments before building. For a local dashboard, override it in
+`.env.local` with `http://localhost:3001` and restart Next.js.
+
+Each homepage request reads `/api/public/events` with a five-second timeout.
+Published events dated today in Asia/Kolkata appear as running. Later dates
+appear under Coming Soon. Missing or invalid dates are skipped. The dashboard
+controls availability via `registration_open`. An explicit `registration_full: true`
+also hides registration. A failed request shows a retry option.
+
+### Past events
+
+The homepage streams the schedule and archive from the same request. Open
+tabs request a refresh at midnight in Asia/Kolkata. The
+archive uses `event_sort_date` for completed published and archived rows.
+Archived rows dated today or later stay hidden. A missing academic year
+defaults to August through July. Each dashboard ID or slug appears once.
+Static records retain their URLs when a dashboard slug or normalized title
+matches on the same date. Missing descriptions and posters use historical
+values where available. The static archive remains available during outages.
+Dashboard-only detail pages offer a retry when the feed is unavailable.
+Returning from a registration link refreshes availability. The dashboard
+validates capacity and form status again when a student submits.
+
+Run `node --test tests/portal.test.mjs` with Node 24 for the integration tests.
 
 ### Backend (optional, for future dynamic data)
 ```bash

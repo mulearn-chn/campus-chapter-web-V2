@@ -1,5 +1,7 @@
+import { cache } from "react";
+import { getPortalEvents } from "@/lib/portal";
 import type { Metadata } from "next";
-import Image from "@/components/ChapterImage";
+import EventPoster from "@/components/EventPoster";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -17,16 +19,17 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { Footer } from "@/components/Footer";
 import { chapter } from "@/lib/data";
 import {
-  getAllEvents,
-  getEventBySlug,
+  mergeArchive,
   getEventMonthName,
   getEventNeighbors,
   getRelatedEvents,
 } from "@/lib/events";
 
-export function generateStaticParams() {
-  return getAllEvents().map((event) => ({ slug: event.slug }));
-}
+// Metadata and page content share one dashboard request per render.
+const getArchive = cache(async () => {
+  const schedule = await getPortalEvents();
+  return { events: mergeArchive(schedule?.past), unavailable: !schedule };
+});
 
 export async function generateMetadata({
   params,
@@ -34,8 +37,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const event = getEventBySlug(slug);
-  if (!event) return { title: "Event not found | µLearn CHN" };
+  const { events, unavailable } = await getArchive();
+  const event = events.find(entry => entry.slug === slug);
+  if (!event) return {
+    title: unavailable ? "Event temporarily unavailable | µLearn CHN" : "Event not found | µLearn CHN",
+    robots: { index: false },
+  };
 
   const title = `${event.title} — ${event.year} | µLearn CHN`;
   return {
@@ -65,14 +72,27 @@ export default async function EventDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const event = getEventBySlug(slug);
+  const { events, unavailable } = await getArchive();
+  const event = events.find(entry => entry.slug === slug);
+  if (!event && unavailable) {
+    return (
+      <main className="min-h-screen bg-[var(--bg)] px-5 py-24 text-center text-[var(--ink)]">
+        <h1 className="font-display text-4xl font-black uppercase">Event temporarily unavailable</h1>
+        <p className="mt-3">We couldn&apos;t load the event details. Please try again.</p>
+        <form method="get" className="mt-6">
+          <button className="rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-5 py-3 font-bold text-[#0B2463]">Try again</button>
+          <Link href="/#events" className="ml-5 font-bold underline">All events</Link>
+        </form>
+      </main>
+    );
+  }
   if (!event) notFound();
 
   const monthName = getEventMonthName(event);
-  const { previous, next } = getEventNeighbors(event.slug);
-  const related = getRelatedEvents(event, 3);
-  const position = getAllEvents().findIndex((entry) => entry.slug === event.slug) + 1;
-  const total = getAllEvents().length;
+  const { previous, next } = getEventNeighbors(events, event.slug);
+  const related = getRelatedEvents(events, event, 3);
+  const position = events.findIndex((entry) => entry.slug === event.slug) + 1;
+  const total = events.length;
 
   const facts = [
     {
@@ -84,7 +104,7 @@ export default async function EventDetailPage({
     { label: "Format", value: event.format, hint: "Chapter programme", icon: Sparkles },
     { label: "Venue", value: event.venue, hint: "µLearn CHN", icon: MapPin },
     { label: "Audience", value: event.audience, hint: "Who it was for", icon: Users },
-  ];
+  ].filter(fact => fact.value);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -94,11 +114,11 @@ export default async function EventDetailPage({
     image: event.image,
     startDate: event.startDate,
     eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode:
+    eventAttendanceMode: !event.venue ? undefined :
       event.venue === "Online"
         ? "https://schema.org/OnlineEventAttendanceMode"
         : "https://schema.org/OfflineEventAttendanceMode",
-    location:
+    location: !event.venue ? undefined :
       event.venue === "Online"
         ? {
             "@type": "VirtualLocation",
@@ -125,7 +145,7 @@ export default async function EventDetailPage({
     <main className="relative min-h-screen overflow-hidden bg-[var(--bg)] text-[var(--ink)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <ScrollProgress />
       <Navbar />
@@ -182,7 +202,7 @@ export default async function EventDetailPage({
               </span>
             </div>
 
-            <h1 className="mt-6 font-display text-[clamp(40px,5.8vw,74px)] font-semibold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]">
+            <h1 className="mt-6 [overflow-wrap:anywhere] font-display text-[clamp(40px,5.8vw,74px)] font-semibold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]">
               {event.title}
             </h1>
             <p className="mt-5 max-w-[620px] text-[15px] leading-[1.85] text-[var(--ink-muted)] sm:text-[16px]">
@@ -203,19 +223,21 @@ export default async function EventDetailPage({
                   </span>
                 </span>
               </div>
-              <div className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] px-4 py-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
-                  <MapPin className="h-4 w-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                    Where
+              {event.venue && (
+                <div className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] px-4 py-3">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand)]">
+                    <MapPin className="h-4 w-4" />
                   </span>
-                  <span className="mt-0.5 block truncate text-[13px] font-semibold text-[var(--ink)]">
-                    {event.venue}
+                  <span className="min-w-0">
+                    <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                      Where
+                    </span>
+                    <span className="mt-0.5 block truncate text-[13px] font-semibold text-[var(--ink)]">
+                      {event.venue}
+                    </span>
                   </span>
-                </span>
-              </div>
+                </div>
+              )}
             </div>
 
             <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -256,7 +278,7 @@ export default async function EventDetailPage({
                 </div>
 
                 <div className="relative aspect-[4/4.5] w-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)]">
-                  <Image
+                  <EventPoster
                     src={event.image}
                     alt={event.title}
                     fill
@@ -290,7 +312,7 @@ export default async function EventDetailPage({
 
         {/* Story + facts */}
         <section className="mt-14 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-4">
+          {event.context && <div className="space-y-4">
             <article className="rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] p-5 shadow-[var(--shadow)] sm:p-6">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
@@ -330,9 +352,9 @@ export default async function EventDetailPage({
                 ))}
               </div>
             </article>
-          </div>
+          </div>}
 
-          <div className="space-y-4">
+          <div className={event.context ? "space-y-4" : "grid gap-4 lg:col-span-2 lg:grid-cols-2"}>
             <article className="rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] p-5 shadow-[var(--shadow)] sm:p-6">
               <h2 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
                 At a glance
@@ -423,7 +445,7 @@ export default async function EventDetailPage({
                   className="group flex flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-elev)] shadow-[0_6px_24px_rgba(18,19,26,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(46,133,254,0.28)] hover:shadow-[0_18px_40px_rgba(18,19,26,0.08)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-soft)]">
-                    <Image
+                    <EventPoster
                       src={item.image}
                       alt={item.title}
                       fill
@@ -473,7 +495,7 @@ export default async function EventDetailPage({
                 }`}
               >
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg-soft)]">
-                  <Image
+                  <EventPoster
                     src={item.entry.image}
                     alt={item.entry.title}
                     fill

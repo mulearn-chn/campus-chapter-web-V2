@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "@/components/ChapterImage";
+import EventPoster from "@/components/EventPoster";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import {
@@ -13,8 +13,9 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import { chapter, eventArchive } from "@/lib/data";
-import { getEventSlug } from "@/lib/events";
+import { chapter, type ArchiveEvent } from "@/lib/data";
+
+type ArchiveCard = ArchiveEvent & { year: string; slug: string; format: string };
 
 function pad2(n: number) {
   return String(n).padStart(2, "0");
@@ -30,13 +31,16 @@ function getCircularOffset(index: number, active: number, length: number) {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function EventsShowcase() {
+export function EventsShowcase({ archive }: { archive: ArchiveCard[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const visible = useInView(stage);
   const prefersReduced = useReducedMotion();
-  const years = Object.keys(eventArchive);
-  const [activeYear, setActiveYear] = useState(years[0]);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const years = [...new Set(archive.map(item => item.year))].sort().reverse();
+  // Follow the latest year after a retry until the visitor selects a year.
+  const [year, setActiveYear] = useState("");
+  const activeYear = years.includes(year) ? year : years[0];
+  const [category, setCategory] = useState("");
+  const [index, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
@@ -44,7 +48,16 @@ export function EventsShowcase() {
   const [isMobile, setIsMobile] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
 
-  const items = eventArchive[activeYear] ?? [];
+  const yearItems = archive.filter(item => item.year === activeYear);
+  const categories = [...new Set(yearItems.map(item => item.format))].sort();
+  const activeCategory = categories.includes(category) ? category : "";
+  const items = yearItems.filter(item => !activeCategory || item.format === activeCategory);
+  const activeIndex = index < items.length ? index : 0;
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [activeYear]);
+
   const activeEvent = items[activeIndex] ?? items[0];
 
   useEffect(() => {
@@ -81,6 +94,7 @@ export function EventsShowcase() {
   const handleYearChange = (year: string) => {
     setDirection(1);
     setActiveYear(year);
+    setCategory("");
     setActiveIndex(0);
     setShowFullArchive(false);
   };
@@ -157,6 +171,23 @@ export function EventsShowcase() {
           </label>
         </div>
 
+        {categories.length > 1 && (
+          <label className="mb-6 inline-flex max-w-full items-center gap-3 rounded-xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] px-4 font-mono text-xs font-bold uppercase tracking-wider shadow-[3px_3px_0_var(--ink)]">
+            Category
+            <select
+              className="min-h-10 min-w-0 bg-transparent text-sm text-[var(--brand)]"
+              value={activeCategory}
+              onChange={event => {
+                setCategory(event.target.value);
+                setActiveIndex(0);
+              }}
+            >
+              <option value="">All categories</option>
+              {categories.map(name => <option key={name}>{name}</option>)}
+            </select>
+          </label>
+        )}
+
         {/* Navy Lido Coverflow Showcase Stage */}
         {activeEvent && (
           <div
@@ -205,9 +236,9 @@ export function EventsShowcase() {
                       transition={{ duration: prefersReduced ? 0.12 : 0.24, ease: EASE }}
                     >
                       <p className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-[var(--sun)]">
-                        {activeEvent.date} {activeEvent.month} &middot; {activeYear}
+                        {activeEvent.date} {activeEvent.month} &middot; {activeYear} &middot; {activeEvent.format}
                       </p>
-                      <h3 className="mt-3 line-clamp-2 lg:mt-4 lg:line-clamp-none font-display text-[clamp(32px,3.8vw,50px)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-[#F7F1E3]">
+                      <h3 className="mt-3 [overflow-wrap:anywhere] line-clamp-2 lg:mt-4 lg:line-clamp-none font-display text-[clamp(32px,3.8vw,50px)] font-black uppercase leading-[0.95] tracking-[-0.01em] text-[#F7F1E3]">
                         {activeEvent.title}
                       </h3>
                       <p className="mt-2 line-clamp-3 text-[14px] leading-[1.6] text-[#F7F1E3]/85 lg:mt-4 lg:line-clamp-none lg:text-[14.5px] lg:leading-[1.8]">
@@ -219,7 +250,8 @@ export function EventsShowcase() {
 
                 <div className="mt-4 lg:mt-8">
                   <Link
-                    href={`/events/${getEventSlug(activeYear, activeEvent)}`}
+                    prefetch={false}
+                    href={`/events/${activeEvent.slug}`}
                     className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#071436] bg-[var(--sun)] px-5 py-3 text-[13px] font-bold text-[#0B2463] shadow-[4px_4px_0_#071436] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--coral)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)]"
                   >
                     <span>Event details</span>
@@ -243,7 +275,7 @@ export function EventsShowcase() {
                         return (
                           <motion.a
                             key={`${activeYear}-${item.title}-${idx}`}
-                            href={`/events/${getEventSlug(activeYear, item)}`}
+                            href={`/events/${item.slug}`}
                             aria-label={`Open details for ${item.title}`}
                             custom={direction}
                             variants={{
@@ -260,7 +292,7 @@ export function EventsShowcase() {
                             style={{ zIndex: 30 }}
                             className="group absolute aspect-[4/5] h-[255px] overflow-hidden rounded-2xl border-2 border-[var(--sun)] bg-[#0F3C93] shadow-[0_24px_50px_rgba(0,0,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sun)] sm:h-[340px]"
                           >
-                            <Image
+                            <EventPoster
                               src={item.image}
                               loading="eager"
                               alt={item.title}
@@ -282,7 +314,7 @@ export function EventsShowcase() {
                       return (
                         <motion.a
                           key={`${activeYear}-${item.title}-${idx}`}
-                          href={`/events/${getEventSlug(activeYear, item)}`}
+                          href={`/events/${item.slug}`}
                           onClick={(event) => {
                             if (!isCenter) {
                               event.preventDefault();
@@ -322,7 +354,7 @@ export function EventsShowcase() {
                               : "border-white/25 cursor-pointer"
                           }`}
                         >
-                          <Image
+                          <EventPoster
                             src={item.image}
                             loading={visible && (absDiff <= 2 || isNextPreload) ? "eager" : "lazy"}
                             alt={item.title}
@@ -343,7 +375,7 @@ export function EventsShowcase() {
                   {/* Preload upcoming mobile poster silently so slide-in never flashes blank */}
                   {isMobile && visible && items.length > 1 && (
                     <span className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
-                      <Image
+                      <EventPoster
                         src={items[(activeIndex + 1) % items.length].image}
                         alt=""
                         width={204}
@@ -451,12 +483,13 @@ export function EventsShowcase() {
             >
               {items.map((item, idx) => (
                 <Link
+                  prefetch={false}
                   key={`${activeYear}-grid-${item.title}-${idx}`}
-                  href={`/events/${getEventSlug(activeYear, item)}`}
+                  href={`/events/${item.slug}`}
                   className="group flex flex-col overflow-hidden rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-elev)] shadow-[5px_5px_0_var(--ink)] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--ink)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-[var(--ink)] bg-[var(--bg-soft)]">
-                    <Image
+                    <EventPoster
                       src={item.image}
                       alt={item.title}
                       fill
@@ -471,10 +504,10 @@ export function EventsShowcase() {
                     <div className="flex items-center gap-2 font-mono text-[11.5px] font-bold text-[var(--coral)]">
                       <CalendarDays className="h-3.5 w-3.5" />
                       <span>
-                        {item.month} {item.date}
+                        {item.month} {item.date} &middot; {item.format}
                       </span>
                     </div>
-                    <h4 className="mt-2 font-display text-[24px] font-black uppercase leading-[1.02] text-[var(--ink)]">
+                    <h4 className="mt-2 [overflow-wrap:anywhere] font-display text-[24px] font-black uppercase leading-[1.02] text-[var(--ink)]">
                       {item.title}
                     </h4>
                     <p className="mt-2 text-[13.5px] leading-[1.7] text-[var(--ink-muted)]">

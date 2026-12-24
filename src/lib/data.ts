@@ -637,8 +637,6 @@ export type UpcomingEvent = {
   status: "running" | "coming-soon";
 };
 
-export const upcomingEvents: UpcomingEvent[] = [];
-
 export type InterestGroupItem = {
   code: string;
   title: string;
