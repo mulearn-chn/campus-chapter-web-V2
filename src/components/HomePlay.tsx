@@ -1,12 +1,10 @@
 "use client";
 
 import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
-import { chapter, highlights, type UpcomingEvent } from "@/lib/data";
+import { chapter, highlights } from "@/lib/data";
 import type { LiveChapterStats } from "@/lib/mulearn";
 import PoolHeaderPlouf from "./PoolHeaderPlouf";
 import { Achievements } from "./play/Achievements";
-import { UpcomingEvents } from "./play/UpcomingEvents";
-import { EventsShowcase } from "./play/EventsShowcase";
 import { InterestGroups } from "./play/InterestGroups";
 import { GallerySection } from "./play/GallerySection";
 import { ExeComSection } from "./play/ExeComSection";
@@ -43,10 +41,10 @@ function SectionHeading({
 
 export function HomePlay({
   liveStats,
-  portalUpcomingEvents,
+  eventSections,
 }: {
   liveStats: LiveChapterStats;
-  portalUpcomingEvents?: UpcomingEvent[];
+  eventSections: React.ReactNode;
 }) {
   return (
     <>
@@ -190,9 +188,7 @@ export function HomePlay({
 
       <Achievements />
 
-      <UpcomingEvents portalEvents={portalUpcomingEvents} />
-
-      <EventsShowcase />
+      {eventSections}
 
       <InterestGroups />
 

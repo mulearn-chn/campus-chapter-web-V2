@@ -1,6 +1,5 @@
 "use client";
 
-import type { UpcomingEvent } from "@/lib/data";
 import type { LiveChapterStats } from "@/lib/mulearn";
 import { ScrollProgress } from "./ScrollProgress";
 import { ChapterSplash } from "./ChapterSplash";
@@ -9,10 +8,10 @@ import { HomePlay } from "./HomePlay";
 
 export function HomeExperience({
   liveStats,
-  portalUpcomingEvents,
+  eventSections,
 }: {
   liveStats: LiveChapterStats;
-  portalUpcomingEvents?: UpcomingEvent[];
+  eventSections: React.ReactNode;
 }) {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
@@ -21,7 +20,7 @@ export function HomeExperience({
       <Navbar />
       <HomePlay
         liveStats={liveStats}
-        portalUpcomingEvents={portalUpcomingEvents}
+        eventSections={eventSections}
       />
     </main>
   );
