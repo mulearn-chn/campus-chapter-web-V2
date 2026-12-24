@@ -1,4 +1,5 @@
-import { eventArchive, type ArchiveEvent } from "./data";
+import { eventArchive, type ArchiveEvent } from "./data.ts";
+import type { PastEvent } from "./portal";
 
 export type EventRecord = ArchiveEvent & {
   year: string;
@@ -170,12 +171,18 @@ function buildContext(record: ArchiveEvent, year: string, format: string, audien
   return `Part of the ${year} chapter calendar, ${record.title} was hosted by µLearn CHN as a ${format.toLowerCase()} for ${audience.toLowerCase()}. It reflects the chapter's core belief: the fastest way to learn is to build alongside other curious people, ask questions openly, and turn practice into proof of work.`;
 }
 
-function buildEvent(record: ArchiveEvent, year: string, slug: string): EventRecord {
+function buildEvent(
+  record: ArchiveEvent, year: string, slug: string, portal?: PastEvent, legacy?: EventRecord
+): EventRecord {
   const monthIndex = MONTH_INFO[record.month]?.index ?? 0;
-  const format = detectFormat(record);
-  const audience = detectAudience(record);
-  const focus = FOCUS_BY_FORMAT[format] ?? FOCUS_BY_FORMAT["Chapter event"];
-  const calendarYear = getCalendarYear(year, monthIndex, record.description);
+  const tag = portal?.tag;
+  const format = tag
+    ? Object.keys(FOCUS_BY_FORMAT).find(key => key.toLowerCase() === tag.toLowerCase()) ?? tag
+    : detectFormat(record);
+  // The public feed has no venue, audience or session notes.
+  const audience = portal ? legacy?.audience ?? "" : detectAudience(record);
+  const focus = Object.hasOwn(FOCUS_BY_FORMAT, format) ? FOCUS_BY_FORMAT[format] : FOCUS_BY_FORMAT["Chapter event"];
+  const calendarYear = portal ? Number(portal.startDate.slice(0, 4)) : getCalendarYear(year, monthIndex, record.description);
 
   return {
     ...record,
@@ -183,12 +190,12 @@ function buildEvent(record: ArchiveEvent, year: string, slug: string): EventReco
     slug,
     format,
     audience,
-    venue: detectVenue(record),
+    venue: portal ? legacy?.venue ?? "" : detectVenue(record),
     monthIndex,
     calendarYear,
-    startDate: getStartDate(calendarYear, monthIndex, record.date),
-    focus,
-    context: buildContext(record, year, format, audience),
+    startDate: portal?.startDate ?? getStartDate(calendarYear, monthIndex, record.date),
+    focus: portal ? legacy?.focus ?? [] : focus,
+    context: audience ? buildContext(record, year, format, audience) : "",
   };
 }
 
@@ -211,26 +218,54 @@ export function getAllEvents(): EventRecord[] {
   return records;
 }
 
-export function getEventBySlug(slug: string): EventRecord | undefined {
-  return getAllEvents().find((event) => event.slug === slug);
+function academicYear({ year, startDate }: PastEvent) {
+  const match = /^(\d{4})-(?:\d{2})?(\d{2})$/.exec(year);
+  const first = Number(startDate.slice(0, 4)) - (Number(startDate.slice(5, 7)) < 8 ? 1 : 0);
+  return match && (Number(match[1]) + 1) % 100 === Number(match[2])
+    ? match[1] + "-" + match[2]
+    : first + "-" + String(first + 1).slice(-2);
 }
 
-export function getEventSlug(year: string, item: ArchiveEvent): string {
-  const match = getAllEvents().find(
-    (event) =>
-      event.year === year &&
-      event.title === item.title &&
-      event.month === item.month &&
-      event.date === item.date
-  );
-  return match?.slug ?? slugify(item.title);
+// Assign legacy slugs before sorting so bookmarked URLs survive new additions.
+export function mergeArchive(past: PastEvent[] = []): EventRecord[] {
+  const records = new Map(getAllEvents().map(item => [item.slug, item]));
+  const replaced = new Set<string>();
+  for (const event of past) {
+    const month = new Date(event.startDate).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+    const titleKey = slugify(event.title);
+    const legacy = getAllEvents().find(item =>
+      item.startDate === event.startDate &&
+      (item.slug === event.slug || (titleKey && slugify(item.title) === titleKey))
+    );
+    if (legacy && replaced.has(legacy.slug)) continue;
+    const base = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(event.slug)
+      ? event.slug : "event-" + slugify(event.id);
+    let key = legacy?.slug ?? base;
+    if (legacy) {
+      replaced.add(key);
+    } else if (records.has(key)) {
+      // A recurring event can share a title with an earlier edition.
+      key = base + "-" + slugify(event.id);
+      let suffix = 2;
+      while (records.has(key)) key = base + "-" + slugify(event.id) + "-" + suffix++;
+    }
+    const record = {
+      title: event.title,
+      month,
+      date: legacy?.date ?? String(Number(event.startDate.slice(-2))),
+      description: event.description || legacy?.description || "",
+      image: event.posterUrl || legacy?.image || "/event-placeholder.svg",
+    };
+    const year = !event.year && legacy ? legacy.year : academicYear(event);
+    records.set(key, buildEvent(record, year, key, event, legacy));
+  }
+  return [...records.values()].sort((a, b) => b.startDate.localeCompare(a.startDate));
 }
 
-export function getEventNeighbors(slug: string): {
+export function getEventNeighbors(events: EventRecord[], slug: string): {
   previous: EventRecord | null;
   next: EventRecord | null;
 } {
-  const events = getAllEvents();
   const index = events.findIndex((event) => event.slug === slug);
   if (index === -1) return { previous: null, next: null };
 
@@ -240,8 +275,7 @@ export function getEventNeighbors(slug: string): {
   };
 }
 
-export function getRelatedEvents(record: EventRecord, limit = 3): EventRecord[] {
-  const events = getAllEvents();
+export function getRelatedEvents(events: EventRecord[], record: EventRecord, limit = 3): EventRecord[] {
   const sameYear = events.filter(
     (event) => event.year === record.year && event.slug !== record.slug
   );
